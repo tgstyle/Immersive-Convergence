@@ -3,6 +3,9 @@
   "package": "com.immersiveconvergence.mixin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
+  "mixins": [
+    "world.level.levelgen.structure.templatesystem.StructureTemplateManagerMixin"
+  ],
   "client": [
     "client.renderer.block.BlockRenderDispatcherMixin"
   ],

@@ -44,9 +44,13 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState>
             this.positionInMB = new BlockPos(legacyPos.getInt("X"), legacyPos.getInt("Y"), legacyPos.getInt("Z"));
         }
         else { this.positionInMB = NbtUtils.readBlockPos(tag, "posInMB").orElseThrow(); }
+        loadPlacedBlock(tag);
     }
 
-    @Override public void saveAdditional(CompoundTag tag, Provider provider) { tag.put("posInMB", NbtUtils.writeBlockPos(this.positionInMB)); }
+    @Override public void saveAdditional(CompoundTag tag, Provider provider) {
+        tag.put("posInMB", NbtUtils.writeBlockPos(this.positionInMB));
+        savePlacedBlock(tag);
+    }
 
     @Override public CompoundTag getUpdateTag(Provider provider) {
         CompoundTag result = new CompoundTag();

@@ -99,7 +99,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
     public static void disassemble(ServerLevel serverLevel, List<StructureBlockInfo> structure, BlockPos origin, Mirror mirror, Rotation rot, BlockPos masterPos, Vec3i size, Block partBlock, boolean handleTemplateMode) { disassemble(serverLevel, structure, origin, mirror, rot, masterPos, size, partBlock, handleTemplateMode, null); }
 
-    @SuppressWarnings("deprecation") public static boolean disassemble(ServerLevel serverLevel, List<StructureBlockInfo> structure, BlockPos origin, Mirror mirror, Rotation rot, BlockPos masterPos, Vec3i size, Block partBlock, boolean handleTemplateMode, @Nullable Function<BlockPos, BlockState> cellState) {
+    public static boolean disassemble(ServerLevel serverLevel, List<StructureBlockInfo> structure, BlockPos origin, Mirror mirror, Rotation rot, BlockPos masterPos, Vec3i size, Block partBlock, boolean handleTemplateMode, @Nullable Function<BlockPos, BlockState> cellState) {
         BlockPos initiatedAt = currentlyBreakingPos;
         boolean templateMode = sneakBreaking || ICCommonConfig.disassemblyMode == DisassemblyMode.TEMPLATE_BLOCKS;
         if (templateMode && !handleTemplateMode) { return false; }
@@ -154,7 +154,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
             BlockState brokenTemplate = null;
             for (StructureBlockInfo info : structure) {
                 BlockPos actualPos = TemplateMultiblock.withSettingsAndOffset(origin, info.pos(), mirror, rot);
-                BlockState template = placedState(info, cellState).mirror(mirror).rotate(rot);
+                BlockState template = cellTemplate(serverLevel, actualPos, info, cellState, mirror, rot);
                 if (actualPos.equals(brokenPos)) { brokenTemplate = template; }
                 serverLevel.setBlockAndUpdate(actualPos, template);
             }
@@ -177,7 +177,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
             BlockPos harvestedByPlayer = handleTemplateMode ? null : initiatedAt;
             for (StructureBlockInfo info : structure) {
                 BlockPos actualPos = TemplateMultiblock.withSettingsAndOffset(origin, info.pos(), mirror, rot);
-                BlockState template = placedState(info, cellState).mirror(mirror).rotate(rot);
+                BlockState template = cellTemplate(serverLevel, actualPos, info, cellState, mirror, rot);
                 toBreak.add(actualPos);
                 if (dropItems && !template.isAir() && !actualPos.equals(harvestedByPlayer)) {
                     BlockEntity templateBE = null;
@@ -200,6 +200,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
     private static BlockState placedState(StructureBlockInfo info, @Nullable Function<BlockPos, BlockState> cellState) {
         BlockState memorized = cellState != null ? cellState.apply(info.pos()) : null;
         return memorized != null ? memorized : info.state();
+    }
+
+    @SuppressWarnings("deprecation") private static BlockState cellTemplate(ServerLevel level, BlockPos actualPos, StructureBlockInfo info, @Nullable Function<BlockPos, BlockState> cellState, Mirror mirror, Rotation rot) {
+        BlockState placed = level.getBlockEntity(actualPos) instanceof IMultiblockBE<?> part ? part.getHelper().getPlacedBlock() : null;
+        return placed != null ? placed : placedState(info, cellState).mirror(mirror).rotate(rot);
     }
 
     private static List<BlockPos> findStrayParts(ServerLevel level, List<StructureBlockInfo> structure, BlockPos origin, Mirror mirror, Rotation rot, Vec3i size, Block partBlock) {

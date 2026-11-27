@@ -29,6 +29,10 @@ import java.util.function.Function;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -59,6 +63,7 @@ public abstract class MultiblockBEHelperCommon<State extends IMultiblockState> i
     protected final MultiblockRegistration<State> multiblock;
     protected final MultiblockOrientation orientation;
     private final EnumMap<ShapeType, CachedValue<BlockPos, MultiblockOrientation, VoxelShape>> cachedShape;
+    @Nullable private BlockState placedBlock;
 
     protected MultiblockBEHelperCommon(BlockEntity be, MultiblockRegistration<State> multiblock, BlockState state) {
         this.be = be;
@@ -187,7 +192,19 @@ public abstract class MultiblockBEHelperCommon<State extends IMultiblockState> i
         }
     }
 
+    @Override @Nullable public BlockState getPlacedBlock() { return placedBlock; }
+
+    @Override public void setPlacedBlock(BlockState state) {
+        placedBlock = state;
+        be.setChanged();
+    }
+
+    protected void savePlacedBlock(CompoundTag tag) { if (placedBlock != null) { tag.put("placedBlock", NbtUtils.writeBlockState(placedBlock)); } }
+
+    protected void loadPlacedBlock(CompoundTag tag) { placedBlock = tag.contains("placedBlock", Tag.TAG_COMPOUND) ? NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("placedBlock")) : null; }
+
     @Override public BlockState getOriginalBlock(Level level) {
+        if (placedBlock != null) { return placedBlock; }
         for (StructureBlockInfo block : multiblock.getStructure().apply(level)) {
             if (block.pos().equals(getPositionInMB())) { return block.state(); }
         }
