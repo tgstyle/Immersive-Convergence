@@ -2,6 +2,7 @@ package com.immersiveconvergence.api.multiblock;
 
 import com.immersiveconvergence.api.block.ModProperties;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
+import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockBE;
 import com.immersiveconvergence.api.multiblock.blocks.registry.MultiblockBlockEntityDummy;
 import com.immersiveconvergence.api.multiblock.blocks.registry.MultiblockBlockEntityMaster;
 import com.immersiveconvergence.api.multiblock.process.QueueProcessor;
@@ -31,6 +32,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
@@ -66,6 +68,8 @@ import net.minecraftforge.data.loading.DatagenModLoader;
     private Map<BlockPos, BlockState> triggerStateMap;
     private int cacheGeneration;
     @Nullable private TemplateData cachedFor;
+    private ResourceManager templateManager;
+    private List<ICTemplateWire> wires = List.of();
 
     public record TriggerPoint(BlockPos cell, Rotation offset) {}
 
@@ -113,7 +117,12 @@ import net.minecraftforge.data.loading.DatagenModLoader;
 
     private void ensureStructureInitialized(@Nonnull Level level) {
         final StructureTemplate newTemplate;
-        if (level instanceof ServerLevel serverLevel) { newTemplate = serverLevel.getStructureManager().get(GenericShape.templateSource(serverLevel.getServer().getResourceManager(), loc)).orElse(null); }
+        ResourceManager manager = null;
+        if (level instanceof ServerLevel serverLevel) {
+            manager = serverLevel.getServer().getResourceManager();
+            if (template != null && templateManager == manager) { return; }
+            newTemplate = readTemplate(serverLevel);
+        }
         else {
             if (!DatagenModLoader.isRunningDataGen() && !level.isClientSide) { throw new RuntimeException("Unexpected level parameter: " + level); }
             newTemplate = SYNCED_CLIENT_TEMPLATES.get(loc);
@@ -131,24 +140,28 @@ import net.minecraftforge.data.loading.DatagenModLoader;
             else if (info.state().isAir()) { ICLib.IC_LOGGER.error("Found non-default air block in template {}", loc); }
         }
         Preconditions.checkState(trigger != null, "Trigger state was not found in template for " + loc);
-        List<ICTemplateWire> wires = level instanceof ServerLevel server ? readWires(server) : List.of();
-        TemplateData built = new TemplateData(newTemplate, blocksWithoutAir, trigger, wires);
+        List<ICTemplateWire> templateWires = level instanceof ServerLevel ? wires : List.of();
+        TemplateData built = new TemplateData(newTemplate, blocksWithoutAir, trigger, templateWires);
         if (level.isClientSide) { clientTemplate = built; }
-        else { template = built; }
+        else {
+            template = built;
+            templateManager = manager;
+        }
     }
 
-    private List<ICTemplateWire> readWires(ServerLevel level) {
-        ResourceManager manager = level.getServer().getResourceManager();
-        Optional<Resource> resource = manager.getResource(GenericShape.structureResource(manager, loc));
-        if (resource.isEmpty()) { return List.of(); }
+    @Nullable private StructureTemplate readTemplate(ServerLevel level) {
+        Optional<Resource> resource = level.getServer().getResourceManager().getResource(GenericShape.structureFile(loc));
+        if (resource.isEmpty()) { return null; }
         try (InputStream stream = resource.get().open()) {
-            ListTag tags = NbtIo.readCompressed(stream).getList(IICWireTemplate.TAG, Tag.TAG_COMPOUND);
-            List<ICTemplateWire> wires = new ArrayList<>();
-            for (int i = 0; i < tags.size(); i++) { wires.add(ICTemplateWire.readFromNBT(tags.getCompound(i))); }
-            return List.copyOf(wires);
+            CompoundTag nbt = NbtIo.readCompressed(stream);
+            ListTag tags = nbt.getList(IICWireTemplate.TAG, Tag.TAG_COMPOUND);
+            List<ICTemplateWire> read = new ArrayList<>();
+            for (int i = 0; i < tags.size(); i++) { read.add(ICTemplateWire.readFromNBT(tags.getCompound(i))); }
+            wires = List.copyOf(read);
+            return level.getStructureManager().readStructure(nbt);
         } catch (IOException | RuntimeException e) {
-            ICLib.IC_LOGGER.error("Could not read the stored wires of template {}", loc, e);
-            return List.of();
+            ICLib.IC_LOGGER.error("Could not read template {}", loc, e);
+            return null;
         }
     }
 
@@ -178,6 +191,7 @@ import net.minecraftforge.data.loading.DatagenModLoader;
     }
 
     protected void replaceStructureBlock(StructureBlockInfo info, Level world, BlockPos actualPos, boolean mirrored, Direction clickDirection, Vec3i offsetFromMaster) {
+        BlockState found = world.getBlockState(actualPos);
         BlockState newState = getBlock().defaultBlockState();
         newState = newState.setValue(ModProperties.MULTIBLOCKSLAVE, !offsetFromMaster.equals(Vec3i.ZERO));
         if (newState.hasProperty(ModProperties.MIRRORED)) { newState = newState.setValue(ModProperties.MIRRORED, mirrored); }
@@ -185,6 +199,7 @@ import net.minecraftforge.data.loading.DatagenModLoader;
         if (newState.hasProperty(ModProperties.ACTIVE)) { newState = newState.setValue(ModProperties.ACTIVE, false); }
         world.setBlock(actualPos, newState, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         BlockEntity curr = world.getBlockEntity(actualPos);
+        if (curr instanceof IMultiblockBE<?> part && !info.state().isAir() && found.getBlock() != info.state().getBlock()) { part.getHelper().setPlacedBlock(found); }
         if (curr instanceof MultiblockBlockEntityDummy<?> dummy) { dummy.getHelper().setPositionInMB(info.pos()); }
         else if (!(curr instanceof MultiblockBlockEntityMaster)) { ICLib.IC_LOGGER.error("Expected MB TE at {} during placement", actualPos); }
     }

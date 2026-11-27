@@ -66,6 +66,7 @@ public class MultiblockBEHelperMaster<State extends IMultiblockState> extends Mu
     @Override public void saveAdditional(CompoundTag tag) { save(tag, IMultiblockState::writeSaveNBT); }
 
     private void save(CompoundTag out, BiConsumer<IMultiblockState, CompoundTag> saveSingle) {
+        savePlacedBlock(out);
         saveSingle.accept(state, out);
         ListTag savedComponents = new ListTag();
         for (final ComponentInstance<?> component : componentInstances) {
@@ -79,6 +80,7 @@ public class MultiblockBEHelperMaster<State extends IMultiblockState> extends Mu
     }
 
     private void load(CompoundTag in, BiConsumer<IMultiblockState, CompoundTag> loadSingle) {
+        loadPlacedBlock(in);
         loadSingle.accept(state, in);
         ListTag savedComponents = in.getList("componentNBT", Tag.TAG_COMPOUND);
         int nextIndex = 0;

@@ -54,7 +54,7 @@ import net.minecraftforge.fml.common.Mod;
                 ICLib.IC_LOGGER.error("Error reading multiblock data {}", file, e);
                 continue;
             }
-            Optional<Resource> structure = manager.getResource(GenericShape.structureResource(manager, ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "multiblocks/" + id.getPath())));
+            Optional<Resource> structure = manager.getResource(GenericShape.structureFile(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "multiblocks/" + id.getPath())));
             if (structure.isEmpty()) { continue; }
             try (InputStream is = structure.get().open()) {
                 int[] size = GenericShape.readSize(is);

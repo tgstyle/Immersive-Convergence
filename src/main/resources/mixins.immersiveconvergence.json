@@ -7,6 +7,9 @@
   "injectors": {
     "defaultRequire": 1
   },
+  "mixins": [
+    "world.level.levelgen.structure.templatesystem.StructureTemplateManagerMixin"
+  ],
   "client": [
     "client.renderer.block.BlockRenderDispatcherMixin",
     "client.renderer.chunk.ChunkRenderDispatcherRenderChunkRebuildTaskMixin",

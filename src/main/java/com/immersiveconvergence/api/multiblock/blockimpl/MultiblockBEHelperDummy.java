@@ -38,9 +38,13 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState> extends Mul
     @Override public void load(CompoundTag tag) {
         final String key = tag.contains("posInMultiblock", Tag.TAG_COMPOUND) ? "posInMultiblock" : "posInMB";
         this.positionInMB = NbtUtils.readBlockPos(tag.getCompound(key));
+        loadPlacedBlock(tag);
     }
 
-    @Override public void saveAdditional(CompoundTag tag) { tag.put("posInMB", NbtUtils.writeBlockPos(this.positionInMB)); }
+    @Override public void saveAdditional(CompoundTag tag) {
+        tag.put("posInMB", NbtUtils.writeBlockPos(this.positionInMB));
+        savePlacedBlock(tag);
+    }
 
     @Override public CompoundTag getUpdateTag() {
         CompoundTag result = new CompoundTag();

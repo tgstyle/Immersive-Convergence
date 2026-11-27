@@ -61,5 +61,9 @@ import javax.annotation.Nullable;
 
     BlockState getOriginalBlock(Level level);
 
+    @Nullable BlockState getPlacedBlock();
+
+    void setPlacedBlock(BlockState state);
+
     ItemStack getPickBlock();
 }

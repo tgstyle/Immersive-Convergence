@@ -2,6 +2,7 @@ package com.immersiveconvergence.api.multiblock.shape;
 
 import com.immersiveconvergence.api.multiblock.BlockMatcher;
 import com.immersiveconvergence.api.multiblock.BlockMatcher.Result;
+import com.immersiveconvergence.api.multiblock.ICBlockTags;
 
 import com.google.common.collect.ImmutableList;
 import java.util.List;
@@ -37,6 +38,7 @@ public final class BlockMatchers {
                 for (TagKey<Block> t : genericTags) {
                     if (expected.is(t) && found.is(t)) { return Result.allow(2); }
                 }
+                if (ICBlockTags.shareTag(expected, found)) { return Result.allow(2); }
             }
             return Result.DEFAULT;
         });
