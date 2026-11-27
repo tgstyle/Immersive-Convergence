@@ -1,6 +1,5 @@
 package com.immersiveconvergence.api.multiblock;
 
-import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.wires.ICTemplateWire;
 import com.immersiveconvergence.api.wires.IICWireTemplate;
 import com.immersiveconvergence.api.util.ICLogger;
@@ -11,7 +10,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.math.BlockPos;
 import javax.annotation.Nonnull;
 import java.io.InputStream;
@@ -45,7 +43,7 @@ public final class TemplateData implements IICWireTemplate {
         if (CACHE.containsKey(key)) { return CACHE.get(key); }
         TemplateData data = null;
         String path = "structures/multiblocks/" + id + ".nbt";
-        try (InputStream stream = ICMods.immersiveEngineering() ? ICResources.open(modid, path) : ICResources.open(modid, path, "structures/multiblocks/ifab/" + id + ".nbt")) {
+        try (InputStream stream = ICResources.open(modid, path)) {
             data = parse(CompressedStreamTools.readCompressed(stream));
         } catch (Exception e) { ICLogger.error("Couldn't load structure " + key + ": " + e); }
         CACHE.put(key, data);
@@ -57,7 +55,7 @@ public final class TemplateData implements IICWireTemplate {
         int width = size.getIntAt(0), height = size.getIntAt(1), length = size.getIntAt(2);
         NBTTagList paletteTag = nbt.getTagList("palette", 10);
         IBlockState[] palette = new IBlockState[paletteTag.tagCount()];
-        for (int i = 0; i < palette.length; i++) { palette[i] = NBTUtil.readBlockState(paletteTag.getCompoundTagAt(i)); }
+        for (int i = 0; i < palette.length; i++) { palette[i] = ICBlockTags.resolve(paletteTag.getCompoundTagAt(i)); }
         IBlockState[][][] structure = new IBlockState[height][length][width];
         Set<BlockPos> airCells = new HashSet<>();
         HashMap<BlockPos, NBTTagCompound> cellData = new HashMap<>();

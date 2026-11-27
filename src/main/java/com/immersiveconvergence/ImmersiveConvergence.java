@@ -1,6 +1,7 @@
 package com.immersiveconvergence;
 
 import com.immersiveconvergence.api.ICMods;
+import com.immersiveconvergence.api.multiblock.ICBlockTags;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.common.ICContent;
 import com.immersiveconvergence.common.blocks.conveyors.ICConveyorRegistry;
@@ -51,6 +52,7 @@ import net.minecraftforge.fml.relauncher.Side;
 
     @EventHandler public void init(FMLInitializationEvent event) {
         ICToggleTools.register();
+        ICBlockTags.register();
         if (ICMods.immersiveEngineering()) {
             IEWireBridge.mirrorWireTypes();
             IEMultiblocks.alignRenderLayers();

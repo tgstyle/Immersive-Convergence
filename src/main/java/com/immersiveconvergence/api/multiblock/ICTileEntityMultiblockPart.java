@@ -36,6 +36,7 @@ import javax.annotation.Nullable;
     public boolean mirrored = false;
     public EnumFacing facing = EnumFacing.NORTH;
     public long onlyLocalDisassembly = -1;
+    public ItemStack placedBlock = ItemStack.EMPTY;
     protected final int[] structureDimensions;
     private T masterCache;
     private MultiblockFluidWrapper[] fluidWrappers;
@@ -85,6 +86,7 @@ import javax.annotation.Nullable;
         offset = nbt.getIntArray("offset");
         mirrored = nbt.getBoolean("mirrored");
         facing = EnumFacing.byIndex(nbt.getInteger("facing"));
+        placedBlock = new ItemStack(nbt.getCompoundTag("placedBlock"));
     }
 
     @Override public void writeCustomNBT(NBTTagCompound nbt, boolean descPacket) {
@@ -93,6 +95,7 @@ import javax.annotation.Nullable;
         nbt.setIntArray("offset", offset);
         nbt.setBoolean("mirrored", mirrored);
         nbt.setInteger("facing", facing.ordinal());
+        if (!placedBlock.isEmpty()) { nbt.setTag("placedBlock", placedBlock.writeToNBT(new NBTTagCompound())); }
     }
 
     @Override public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {

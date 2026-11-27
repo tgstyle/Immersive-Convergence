@@ -57,6 +57,7 @@ public abstract class MachineTemplateMultiblock<T extends ICTileEntityMultiblock
     }
 
     @Override protected void replaceStructureBlock(World world, BlockPos worldPos, BlockPos masterWorldPos, int position, boolean mirrored, EnumFacing side) {
+        IBlockState actual = world.getBlockState(worldPos);
         boolean isMaster = worldPos.equals(masterWorldPos);
         IBlockState placed = isMaster ? masterBlockState : slaveBlockState;
         world.setBlockState(worldPos, placed, 2);
@@ -69,11 +70,18 @@ public abstract class MachineTemplateMultiblock<T extends ICTileEntityMultiblock
             tile.pos = position;
             tile.offset = new int[]{worldPos.getX() - masterWorldPos.getX(), worldPos.getY() - masterWorldPos.getY(), worldPos.getZ() - masterWorldPos.getZ()};
             tile.mirrored = mirrored;
+            tile.placedBlock = placedBlock(position, actual);
             tile.invalidateStructureCaches();
             tile.markDirty();
             world.notifyBlockUpdate(worldPos, placed, placed, 2);
             world.addBlockEvent(worldPos, slaveBlockState.getBlock(), 255, 0);
             MultiblockFormationTrace.verifyWritten(world, worldPos, masterWorldPos, position, tile);
         }
+    }
+
+    private ItemStack placedBlock(int position, IBlockState found) {
+        ItemStack original = getOriginalBlock(position);
+        ItemStack actual = BlockMatcher.stackFromState(found);
+        return original.isEmpty() || ItemStack.areItemsEqual(original, actual) ? ItemStack.EMPTY : actual;
     }
 }

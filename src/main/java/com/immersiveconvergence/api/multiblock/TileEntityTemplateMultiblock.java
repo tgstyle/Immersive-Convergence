@@ -383,7 +383,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
     @Override @Nullable public BlockPos getModelOffset() { return formed ? new BlockPos(offset[0], offset[1], offset[2]) : null; }
 
-    @Override @Nonnull public ItemStack getOriginalBlock() { return ((MachineTemplateMultiblock<?>)this.multiblockInstance).getOriginalBlock(pos); }
+    @Override @Nonnull public ItemStack getOriginalBlock() { return placedBlock.isEmpty() ? ((MachineTemplateMultiblock<?>)this.multiblockInstance).getOriginalBlock(pos) : placedBlock.copy(); }
 
     @Override public void doGraphicalUpdates(int slot) { this.markDirty(); this.markContainingBlockForUpdate(null); }
 

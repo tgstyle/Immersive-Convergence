@@ -7,7 +7,8 @@
   "mixins": [
     "server.MixinMinecraftServer",
     "tileentity.MixinTileEntity",
-    "world.MixinWorld"
+    "world.MixinWorld",
+    "world.gen.structure.template.MixinTemplate"
   ],
   "client": [
     "client.resources.MixinSimpleReloadableResourceManager"
