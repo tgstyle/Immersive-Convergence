@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "Kreatives Flüssigkeitsfass",
+  "block.immersiveconvergence.barrel_metal": "Metallfass",
+  "block.immersiveconvergence.barrel_open": "Offenes Metallfass",
+  "block.immersiveconvergence.barrel_steel": "Stahl-Metallfass",
   "block.immersiveconvergence.heat_creative": "Kreativer Heizer",
   "block.immersiveconvergence.rotor_creative": "Kreativer Rotor",
+  "chat.immersiveconvergence.info.noGasAllowed": "Dieser Behälter kann keine Gase speichern!",
   "config.jade.plugin_immersiveconvergence.lines": "Maschinenanzeigen",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "Multiblock-Symbole",
   "config.jade.plugin_immersiveconvergence.status": "Maschinenstatus",
@@ -30,5 +35,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "U/min",
   "gui.immersiveconvergence.status": "Status: %s",
   "gui.immersiveconvergence.status_active": "Aktiv",
-  "gui.immersiveconvergence.status_inactive": "Inaktiv"
+  "gui.immersiveconvergence.status_inactive": "Inaktiv",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

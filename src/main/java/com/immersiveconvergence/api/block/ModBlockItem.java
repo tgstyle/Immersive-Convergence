@@ -53,7 +53,7 @@ public class ModBlockItem extends BlockItem {
         if (tag.contains("tank")) {
             CompoundTag tankTag = tag.getCompound("tank");
             Level level = context.level();
-            FluidStack fs = level != null ? FluidStack.parseOptional(level.registryAccess(), tankTag) : FluidStack.EMPTY;
+            FluidStack fs = level != null ? FluidStack.parseOptional(level.registryAccess(), tankTag.getCompound("Fluid")) : FluidStack.EMPTY;
             if (!fs.isEmpty()) { tooltipComponents.add(Component.translatable(BlockToolGates.descInfo + "fluidStored", fs.getHoverName(), fs.getAmount()).withStyle(ChatFormatting.GRAY)); }
         }
     }

@@ -41,6 +41,7 @@ public class ICBlockStates extends BlockStateProvider {
         simpleBlock(ICBlocks.HEAT_CREATIVE.get(), models().cubeAll("block/metal/heat_creative", modLoc("block/metal/heat_creative")));
 
         if (ICBlocks.CREATIVE_ENERGY_SOURCE != null) { creativeEnergySource(ICBlocks.CREATIVE_ENERGY_SOURCE.get()); }
+        new ICBarrelStates(this).register();
 
         VariantBlockStateBuilder rotorBuilder = getVariantBuilder(ICBlocks.ROTOR_CREATIVE.get());
         ModelFile rotorNorthSouth = new ModelFile.UncheckedModelFile(modLoc("dynamic/rotor_creative"));

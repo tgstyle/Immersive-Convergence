@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "Barril de Fluidos Criativo",
+  "block.immersiveconvergence.barrel_metal": "Barril de Metal",
+  "block.immersiveconvergence.barrel_open": "Barril Metálico Aberto",
+  "block.immersiveconvergence.barrel_steel": "Barril Metálico de Aço",
   "block.immersiveconvergence.heat_creative": "Aquecedor Criativo",
   "block.immersiveconvergence.rotor_creative": "Rotor Criativo",
+  "chat.immersiveconvergence.info.noGasAllowed": "Este recipiente não pode armazenar gases!",
   "config.jade.plugin_immersiveconvergence.lines": "Leituras das máquinas",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "Ícones de multiblocos",
   "config.jade.plugin_immersiveconvergence.status": "Estado das máquinas",
@@ -30,5 +35,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "RPM",
   "gui.immersiveconvergence.status": "Status: %s",
   "gui.immersiveconvergence.status_active": "Ativo",
-  "gui.immersiveconvergence.status_inactive": "Inativo"
+  "gui.immersiveconvergence.status_inactive": "Inativo",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

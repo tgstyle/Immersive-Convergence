@@ -1,0 +1,3 @@
+Baril métallique
+Il prend de tout
+Le §6Baril métallique§r est un réservoir à bloc unique. Le fluide peut y être versé à la main, et il accepte tous les fluides, gaz et fluides chauds compris. Les faces supérieure et inférieure peuvent être configurées en entrée ou en sortie avec un Marteau.

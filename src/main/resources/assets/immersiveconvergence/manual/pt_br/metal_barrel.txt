@@ -1,0 +1,3 @@
+Barril de Metal
+Cabe de tudo
+O §6Barril de Metal§r é um tanque de bloco único. Fluido pode ser colocado manualmente, e ele aceita qualquer fluido, incluindo gases e fluidos quentes. Os lados Superior e Inferior podem ser configurados para entrada ou saída com um Martelo.

@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "크리에이티브 유체 통",
+  "block.immersiveconvergence.barrel_metal": "금속 배럴",
+  "block.immersiveconvergence.barrel_open": "개방형 금속 통",
+  "block.immersiveconvergence.barrel_steel": "강철 금속 통",
   "block.immersiveconvergence.heat_creative": "크리에이티브 히터",
   "block.immersiveconvergence.rotor_creative": "크리에이티브 로터",
+  "chat.immersiveconvergence.info.noGasAllowed": "이 용기는 가스를 저장할 수 없습니다!",
   "config.jade.plugin_immersiveconvergence.lines": "기계 정보",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "멀티블록 아이콘",
   "config.jade.plugin_immersiveconvergence.status": "기계 상태",
@@ -30,5 +35,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "회전/분",
   "gui.immersiveconvergence.status": "상태: %s",
   "gui.immersiveconvergence.status_active": "작동 중",
-  "gui.immersiveconvergence.status_inactive": "정지"
+  "gui.immersiveconvergence.status_inactive": "정지",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

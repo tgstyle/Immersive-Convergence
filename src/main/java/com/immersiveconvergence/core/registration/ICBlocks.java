@@ -8,6 +8,14 @@ import com.immersiveconvergence.common.blocks.RotorCreativeBlock;
 import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
 import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.BarrelCreativeBlock;
+import com.immersiveconvergence.common.blocks.metal.barrel.BarrelMetalBlock;
+import com.immersiveconvergence.common.blocks.metal.barrel.BarrelOpenBlock;
+import com.immersiveconvergence.common.blocks.metal.barrel.BarrelSteelBlock;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 import com.immersiveconvergence.core.lib.ICLib;
 
@@ -32,6 +40,15 @@ public class ICBlocks {
             .strength(3.0F, 15.0F)
             .noOcclusion()
             .dynamicShape();
+    private static final Supplier<BlockBehaviour.Properties> BARREL_PROPERTIES = () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .sound(SoundType.METAL)
+            .strength(3.0F, 15.0F)
+            .requiresCorrectToolForDrops()
+            .noOcclusion()
+            .isRedstoneConductor((state, level, pos) -> false)
+            .isSuffocating((state, level, pos) -> false)
+            .isViewBlocking((state, level, pos) -> false);
 
     public static final ICBlockEntry<RotorCreativeBlock> ROTOR_CREATIVE = new ICBlockEntry<>(
             "rotor_creative",
@@ -49,6 +66,30 @@ public class ICBlocks {
             "creative_energy_source",
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.0F, 15.0F),
             p -> new CreativeEnergySourceBlock(CreativeEnergySourceBlockEntity::new, p)
+    ) : null;
+
+    @Nullable public static final ICBlockEntry<BarrelCreativeBlock> BARREL_CREATIVE = ICCommonConfig.barrelEnabled("creative") ? new ICBlockEntry<>(
+            "barrel_creative",
+            BARREL_PROPERTIES,
+            p -> new BarrelCreativeBlock(BarrelCreativeBlockEntity::new, p)
+    ) : null;
+
+    @Nullable public static final ICBlockEntry<BarrelOpenBlock> BARREL_OPEN = ICCommonConfig.barrelEnabled("open") ? new ICBlockEntry<>(
+            "barrel_open",
+            BARREL_PROPERTIES,
+            p -> new BarrelOpenBlock(BarrelOpenBlockEntity::new, p)
+    ) : null;
+
+    @Nullable public static final ICBlockEntry<BarrelSteelBlock> BARREL_STEEL = ICCommonConfig.barrelEnabled("steel") ? new ICBlockEntry<>(
+            "barrel_steel",
+            BARREL_PROPERTIES,
+            p -> new BarrelSteelBlock(BarrelSteelBlockEntity::new, p)
+    ) : null;
+
+    @Nullable public static final ICBlockEntry<BarrelMetalBlock> BARREL_METAL = ICCommonConfig.barrelEnabled("metal") ? new ICBlockEntry<>(
+            "barrel_metal",
+            BARREL_PROPERTIES,
+            p -> new BarrelMetalBlock(BarrelMetalBlockEntity::new, p)
     ) : null;
 
     public static void init(IEventBus bus) {

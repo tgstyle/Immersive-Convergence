@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "クリエイティブ液体バレル",
+  "block.immersiveconvergence.barrel_metal": "金属バレル",
+  "block.immersiveconvergence.barrel_open": "開いた金属バレル",
+  "block.immersiveconvergence.barrel_steel": "鋼鉄製金属バレル",
   "block.immersiveconvergence.heat_creative": "クリエイティブヒーター",
   "block.immersiveconvergence.rotor_creative": "クリエイティブローター",
+  "chat.immersiveconvergence.info.noGasAllowed": "このコンテナは気体を貯められません",
   "config.jade.plugin_immersiveconvergence.lines": "機械の表示値",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "マルチブロックアイコン",
   "config.jade.plugin_immersiveconvergence.status": "機械の状態",
@@ -30,5 +35,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "回転/分",
   "gui.immersiveconvergence.status": "状態: %s",
   "gui.immersiveconvergence.status_active": "稼働中",
-  "gui.immersiveconvergence.status_inactive": "停止中"
+  "gui.immersiveconvergence.status_inactive": "停止中",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

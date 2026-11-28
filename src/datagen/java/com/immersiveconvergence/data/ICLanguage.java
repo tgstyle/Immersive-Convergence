@@ -14,6 +14,10 @@ public class ICLanguage extends LanguageProvider {
         add(ICBlocks.ROTOR_CREATIVE.get(), "Creative Rotor");
         add(ICBlocks.HEAT_CREATIVE.get(), "Creative Heater");
         if (ICBlocks.CREATIVE_ENERGY_SOURCE != null) { add(ICBlocks.CREATIVE_ENERGY_SOURCE.get(), "Creative Energy Source"); }
+        add("block.immersiveconvergence.barrel_creative", "Creative Fluid Barrel");
+        add("block.immersiveconvergence.barrel_open", "Open Metal Barrel");
+        add("block.immersiveconvergence.barrel_steel", "Steel Metal Barrel");
+        add("block.immersiveconvergence.barrel_metal", "Metal Barrel");
         add("gui.immersiveconvergence.rotor_creative", "Creative Rotor");
         add("gui.immersiveconvergence.rotor_creative.rpm", "RPM");
         add("gui.immersiveconvergence.apply", "Apply");
@@ -56,5 +60,7 @@ public class ICLanguage extends LanguageProvider {
         add("chat.immersiveconvergence.info.wire.unloaded", "The wire's path or its other end is not loaded");
         add("chat.immersiveconvergence.info.wire.wrongCable", "This fitting does not take this wire");
         add("chat.immersiveconvergence.info.wire.wrongDimension", "The other end of this wire is in another dimension");
+        add("chat.immersiveconvergence.info.noGasAllowed", "This container can't store gasses!");
+        add("overlay.immersiveconvergence.osd.barrel.normal.firstline", "%s : %s mB");
     }
 }

@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "Kreativní sud na tekutiny",
+  "block.immersiveconvergence.barrel_metal": "Kovový sud",
+  "block.immersiveconvergence.barrel_open": "Otevřený kovový sud",
+  "block.immersiveconvergence.barrel_steel": "Ocelový kovový sud",
   "block.immersiveconvergence.heat_creative": "Kreativní ohřívač",
   "block.immersiveconvergence.rotor_creative": "Kreativní rotor",
+  "chat.immersiveconvergence.info.noGasAllowed": "Tento kontejner nemůže uchovávat plyny!",
   "config.jade.plugin_immersiveconvergence.lines": "Údaje strojů",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "Ikony multibloků",
   "config.jade.plugin_immersiveconvergence.status": "Stav strojů",
@@ -30,5 +35,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "ot/min",
   "gui.immersiveconvergence.status": "Stav: %s",
   "gui.immersiveconvergence.status_active": "Aktivní",
-  "gui.immersiveconvergence.status_inactive": "Neaktivní"
+  "gui.immersiveconvergence.status_inactive": "Neaktivní",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

@@ -4,6 +4,8 @@ import com.immersiveconvergence.api.network.MessageMenuSync;
 import com.immersiveconvergence.api.network.MessageMenuUpdate;
 import com.immersiveconvergence.api.network.MessageMultiblockData;
 import com.immersiveconvergence.api.network.MessageMultiblockTemplates;
+import com.immersiveconvergence.api.network.MessageOSDRequest;
+import com.immersiveconvergence.api.network.MessageOSDSync;
 import com.immersiveconvergence.api.network.MessageTileSync;
 import com.immersiveconvergence.core.lib.ICLib;
 
@@ -17,7 +19,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 @EventBusSubscriber(modid = ICLib.MODID) public class PacketHandler {
-    private static final String PROTOCOL_VERSION = "4";
+    private static final String PROTOCOL_VERSION = "5";
 
     @SubscribeEvent public static void register(final RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
@@ -28,6 +30,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
         registrar.playToClient(MessageMultiblockTemplates.TYPE, MessageMultiblockTemplates.STREAM_CODEC, MessageMultiblockTemplates::handle);
         registrar.playToClient(ICWireSyncPacket.TYPE, ICWireSyncPacket.STREAM_CODEC, ICWireSyncPacket::handle);
         registrar.playToClient(ICWireDeltaPacket.TYPE, ICWireDeltaPacket.STREAM_CODEC, ICWireDeltaPacket::handle);
+        registrar.playToServer(MessageOSDRequest.TYPE, MessageOSDRequest.STREAM_CODEC, MessageOSDRequest::handle);
+        registrar.playToClient(MessageOSDSync.TYPE, MessageOSDSync.STREAM_CODEC, MessageOSDSync::handle);
     }
 
     public static void sendToServer(CustomPacketPayload message) { if (message != null) { PacketDistributor.sendToServer(message); } }

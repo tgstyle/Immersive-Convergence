@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "immersiveconvergence:ie_enabled"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "immersiveconvergence:barrel_steel"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "immersiveconvergence:sheetmetal/steel"
+    },
+    "S": {
+      "tag": "immersiveconvergence:slab/sheetmetal_steel"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveconvergence:barrel_steel"
+  }
+}

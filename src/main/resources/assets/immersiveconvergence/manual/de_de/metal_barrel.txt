@@ -1,0 +1,3 @@
+Metallfass
+Fasst einfach alles
+Das §6Metallfass§r ist ein Einzelblock-Tank. Flüssigkeit kann von Hand eingefüllt werden, und es fasst jede Flüssigkeit, auch Gase und heiße Flüssigkeiten. Ober- und Unterseite können mit einem Hammer als Eingang oder Ausgang konfiguriert werden.
