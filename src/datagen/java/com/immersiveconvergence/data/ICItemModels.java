@@ -15,6 +15,10 @@ public class ICItemModels extends ItemModelProvider {
         generateBlockItem();
         generateBlockItem("creative_energy_source", "creative_energy_source", true, 0, 0, 0.625f);
         generateBlockItem("rotor_creative", "dynamic/rotor_creative", false, -8, 4, 0.7f);
+        generateBlockItem("barrel_creative", "metal/barrel_creative", true, 0, 0, 0.625f);
+        generateBlockItem("barrel_open", "metal/barrel_open", true, 0, 0, 0.625f);
+        generateBlockItem("barrel_steel", "metal/barrel_steel", true, 0, 0, 0.625f);
+        generateBlockItem("barrel_metal", "metal/barrel_metal", true, 0, 0, 0.625f);
     }
 
     private void generateBlockItem() { generateBlockItem("heat_creative", "metal/heat_creative", true, 0, 0, 0.625f); }

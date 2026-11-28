@@ -3,6 +3,10 @@ package com.immersiveconvergence.core.registration;
 import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
 import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
 import com.immersiveconvergence.core.lib.ICLib;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,6 +33,26 @@ import javax.annotation.Nullable;
     @Nullable public static final RegistryObject<BlockEntityType<CreativeEnergySourceBlockEntity>> CREATIVE_ENERGY_SOURCE = ICBlocks.CREATIVE_ENERGY_SOURCE == null ? null : REGISTER.register(
             "creative_energy_source",
             () -> BlockEntityType.Builder.of(CreativeEnergySourceBlockEntity::new, ICBlocks.CREATIVE_ENERGY_SOURCE.get()).build(null)
+    );
+
+    @Nullable public static final RegistryObject<BlockEntityType<BarrelCreativeBlockEntity>> BARREL_CREATIVE = ICBlocks.BARREL_CREATIVE == null ? null : REGISTER.register(
+            "barrel_creative",
+            () -> BlockEntityType.Builder.of(BarrelCreativeBlockEntity::new, ICBlocks.BARREL_CREATIVE.get()).build(null)
+    );
+
+    @Nullable public static final RegistryObject<BlockEntityType<BarrelOpenBlockEntity>> BARREL_OPEN = ICBlocks.BARREL_OPEN == null ? null : REGISTER.register(
+            "barrel_open",
+            () -> BlockEntityType.Builder.of(BarrelOpenBlockEntity::new, ICBlocks.BARREL_OPEN.get()).build(null)
+    );
+
+    @Nullable public static final RegistryObject<BlockEntityType<BarrelSteelBlockEntity>> BARREL_STEEL = ICBlocks.BARREL_STEEL == null ? null : REGISTER.register(
+            "barrel_steel",
+            () -> BlockEntityType.Builder.of(BarrelSteelBlockEntity::new, ICBlocks.BARREL_STEEL.get()).build(null)
+    );
+
+    @Nullable public static final RegistryObject<BlockEntityType<BarrelMetalBlockEntity>> BARREL_METAL = ICBlocks.BARREL_METAL == null ? null : REGISTER.register(
+            "barrel_metal",
+            () -> BlockEntityType.Builder.of(BarrelMetalBlockEntity::new, ICBlocks.BARREL_METAL.get()).build(null)
     );
 
     public static void init(IEventBus bus) { REGISTER.register(bus); }

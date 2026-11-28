@@ -22,6 +22,13 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
     public static final ForgeConfigSpec.IntValue PIPE_TRANSFER_RATE;
     public static final ForgeConfigSpec.IntValue PIPE_PRESSURIZED_TRANSFER_RATE;
     public static final ForgeConfigSpec.BooleanValue PIPE_LAST_SERVED;
+    public static final ForgeConfigSpec.IntValue BARREL_CREATIVE_OUTPUT_AMOUNT;
+    public static final ForgeConfigSpec.IntValue BARREL_OPEN_TANK_SIZE;
+    public static final ForgeConfigSpec.IntValue BARREL_OPEN_TRANSFER_SPEED;
+    public static final ForgeConfigSpec.IntValue BARREL_STEEL_TANK_SIZE;
+    public static final ForgeConfigSpec.IntValue BARREL_STEEL_TRANSFER_SPEED;
+    public static final ForgeConfigSpec.IntValue BARREL_METAL_TANK_SIZE;
+    public static final ForgeConfigSpec.IntValue BARREL_METAL_TRANSFER_SPEED;
     public static int pipeTransferRate = 100;
     public static int pipePressurizedTransferRate = 2500;
     public static boolean pipeLastServed = false;
@@ -31,6 +38,13 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
     public static int maxRpm = 7200;
     public static double maxHeat = 2000.0;
     public static DisassemblyMode disassemblyMode = DisassemblyMode.PROCESS_QUEUE;
+    public static int barrelCreativeOutputAmount = Integer.MAX_VALUE;
+    public static int barrelOpenTankSize = 12000;
+    public static int barrelOpenTransferSpeed = 1000;
+    public static int barrelSteelTankSize = 24000;
+    public static int barrelSteelTransferSpeed = 1000;
+    public static int barrelMetalTankSize = 12000;
+    public static int barrelMetalTransferSpeed = 40;
 
     static {
         BUILDER.comment("Mechanical system global settings").push("mechanical");
@@ -85,6 +99,46 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
                 .defineEnum("energySource", RegistrationMode.AUTO);
         BUILDER.pop();
 
+        BUILDER.push("blocks").push("barrels");
+        BUILDER
+                .comment("Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .worldRestart()
+                .define("barrel_creative_enable", true);
+        BUILDER
+                .comment("Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .worldRestart()
+                .define("barrel_open_enable", true);
+        BUILDER
+                .comment("Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .worldRestart()
+                .define("barrel_steel_enable", true);
+        BUILDER
+                .comment("Whether the Metal Barrel is registered. When false it is not registered at all, and a placed Metal Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .worldRestart()
+                .define("barrel_metal_enable", true);
+        BARREL_CREATIVE_OUTPUT_AMOUNT = BUILDER
+                .comment("How much fluid the Creative Barrel offers each neighbor per tick. Default 2147483647.")
+                .defineInRange("barrel_creative_outputAmount", Integer.MAX_VALUE, 1, Integer.MAX_VALUE);
+        BARREL_OPEN_TANK_SIZE = BUILDER
+                .comment("The capacity of the tank for the Open Barrel. Default 12000.")
+                .defineInRange("barrel_open_tankSize", 12000, 1, Integer.MAX_VALUE);
+        BARREL_OPEN_TRANSFER_SPEED = BUILDER
+                .comment("How fast can the Open Barrel push fluids out, in mB. Default 1000.")
+                .defineInRange("barrel_open_transferSpeed", 1000, 1, Integer.MAX_VALUE);
+        BARREL_STEEL_TANK_SIZE = BUILDER
+                .comment("The capacity of the tank for the Steel Barrel. Default 24000.")
+                .defineInRange("barrel_steel_tankSize", 24000, 1, Integer.MAX_VALUE);
+        BARREL_STEEL_TRANSFER_SPEED = BUILDER
+                .comment("How fast can the Steel Barrel push fluids out, in mB. Default 1000.")
+                .defineInRange("barrel_steel_transferSpeed", 1000, 1, Integer.MAX_VALUE);
+        BARREL_METAL_TANK_SIZE = BUILDER
+                .comment("The capacity of the tank for the Metal Barrel. Default 12000.")
+                .defineInRange("barrel_metal_tankSize", 12000, 1, Integer.MAX_VALUE);
+        BARREL_METAL_TRANSFER_SPEED = BUILDER
+                .comment("How fast can the Metal Barrel push fluids out, in mB. Default 40.")
+                .defineInRange("barrel_metal_transferSpeed", 40, 1, Integer.MAX_VALUE);
+        BUILDER.pop(2);
+
         BUILDER.comment("Experimental settings").push("experimental");
         BUILDER
                 .comment(
@@ -112,6 +166,8 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
         };
     }
 
+    public static boolean barrelEnabled(String type) { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "blocks.barrels.barrel_" + type + "_enable", true); }
+
     @SubscribeEvent public static void onConfig(final ModConfigEvent event) {
         if (event.getConfig().getSpec() == SPEC) {
             lvRate = LV_RATE.get();
@@ -123,6 +179,13 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
             pipeTransferRate = PIPE_TRANSFER_RATE.get();
             pipePressurizedTransferRate = PIPE_PRESSURIZED_TRANSFER_RATE.get();
             pipeLastServed = PIPE_LAST_SERVED.get();
+            barrelCreativeOutputAmount = BARREL_CREATIVE_OUTPUT_AMOUNT.get();
+            barrelOpenTankSize = BARREL_OPEN_TANK_SIZE.get();
+            barrelOpenTransferSpeed = BARREL_OPEN_TRANSFER_SPEED.get();
+            barrelSteelTankSize = BARREL_STEEL_TANK_SIZE.get();
+            barrelSteelTransferSpeed = BARREL_STEEL_TRANSFER_SPEED.get();
+            barrelMetalTankSize = BARREL_METAL_TANK_SIZE.get();
+            barrelMetalTransferSpeed = BARREL_METAL_TRANSFER_SPEED.get();
         }
     }
 }

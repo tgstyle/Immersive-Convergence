@@ -13,6 +13,12 @@ public class ICLanguage extends LanguageProvider {
         add("itemGroup." + ICLib.MODID, "Immersive Convergence");
         add(ICBlocks.ROTOR_CREATIVE.get(), "Creative Rotor");
         add(ICBlocks.HEAT_CREATIVE.get(), "Creative Heater");
+        add("block.immersiveconvergence.barrel_creative", "Creative Fluid Barrel");
+        add("block.immersiveconvergence.barrel_open", "Open Metal Barrel");
+        add("block.immersiveconvergence.barrel_steel", "Steel Metal Barrel");
+        add("block.immersiveconvergence.barrel_metal", "Metal Barrel");
+        add("chat.immersiveconvergence.info.noGasAllowed", "This container can't store gasses!");
+        add("overlay.immersiveconvergence.osd.barrel.normal.firstline", "%s : %s mB");
         add("block.immersiveconvergence.creative_energy_source", "Creative Energy Source");
         add("gui.immersiveconvergence.rotor_creative", "Creative Rotor");
         add("gui.immersiveconvergence.rotor_creative.rpm", "RPM");

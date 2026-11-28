@@ -25,6 +25,7 @@ import java.util.List;
         generator.addProvider(true, new ICDynamicModels(out, helper));
         generator.addProvider(true, new ICItemModels(out, helper));
         generator.addProvider(true, new ICLanguage(out));
+        generator.addProvider(true, new ICRecipes(out));
         generator.addProvider(true, new LootTableProvider(out, Collections.emptySet(), List.of(new LootTableProvider.SubProviderEntry(ICBlockLoot::new, LootContextParamSets.BLOCK))));
     }
 }

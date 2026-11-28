@@ -15,16 +15,21 @@ import java.util.function.Consumer;
 public final class ICIEConditional {
     private ICIEConditional() {}
 
-    public static Consumer<FinishedRecipe> wrap(Consumer<FinishedRecipe> out) { return recipe -> out.accept(new Wrapped(recipe)); }
+    public static Consumer<FinishedRecipe> wrap(Consumer<FinishedRecipe> out, ICondition... extra) { return recipe -> out.accept(new Wrapped(recipe, extra)); }
 
-    static void addConditions(JsonObject json) { json.add("conditions", CraftingHelper.serialize(new ICondition[] {ICIEEnabledCondition.INSTANCE})); }
+    static void addConditions(JsonObject json, ICondition... extra) {
+        ICondition[] all = new ICondition[extra.length + 1];
+        all[0] = ICIEEnabledCondition.INSTANCE;
+        System.arraycopy(extra, 0, all, 1, extra.length);
+        json.add("conditions", CraftingHelper.serialize(all));
+    }
 
-    private record Wrapped(FinishedRecipe recipe) implements FinishedRecipe {
+    private record Wrapped(FinishedRecipe recipe, ICondition[] extra) implements FinishedRecipe {
         @Override public void serializeRecipeData(@Nonnull JsonObject json) { recipe.serializeRecipeData(json); }
 
         @Override public @Nonnull JsonObject serializeRecipe() {
             JsonObject json = recipe.serializeRecipe();
-            addConditions(json);
+            addConditions(json, extra);
             return json;
         }
 
@@ -34,7 +39,7 @@ public final class ICIEConditional {
 
         @Override public @Nullable JsonObject serializeAdvancement() {
             JsonObject json = recipe.serializeAdvancement();
-            if (json != null) { addConditions(json); }
+            if (json != null) { addConditions(json, extra); }
             return json;
         }
 

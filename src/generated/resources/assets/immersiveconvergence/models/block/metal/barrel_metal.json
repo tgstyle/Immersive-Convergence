@@ -1,0 +1,5 @@
+{
+  "type": "vertical",
+  "base_name": "immersiveconvergence:block/metal/barrel_metal",
+  "loader": "immersiveconvergence:conf_sides"
+}

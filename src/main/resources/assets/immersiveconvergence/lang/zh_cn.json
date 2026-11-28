@@ -1,6 +1,11 @@
 {
+  "block.immersiveconvergence.barrel_creative": "创造模式流体桶",
+  "block.immersiveconvergence.barrel_metal": "金属桶",
+  "block.immersiveconvergence.barrel_open": "开放式金属桶",
+  "block.immersiveconvergence.barrel_steel": "钢制金属桶",
   "block.immersiveconvergence.heat_creative": "创造模式加热器",
   "block.immersiveconvergence.rotor_creative": "创造模式转子",
+  "chat.immersiveconvergence.info.noGasAllowed": "此容器无法盛装气体！",
   "config.jade.plugin_immersiveconvergence.lines": "机器读数",
   "config.jade.plugin_immersiveconvergence.multiblock_icon": "多方块结构图标",
   "config.jade.plugin_immersiveconvergence.status": "机器状态",
@@ -31,5 +36,6 @@
   "gui.immersiveconvergence.rotor_creative.rpm": "转/分",
   "gui.immersiveconvergence.status": "状态：%s",
   "gui.immersiveconvergence.status_active": "运作中",
-  "gui.immersiveconvergence.status_inactive": "已停止"
+  "gui.immersiveconvergence.status_inactive": "已停止",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s：%s mB"
 }

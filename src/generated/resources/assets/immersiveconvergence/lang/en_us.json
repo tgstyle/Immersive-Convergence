@@ -1,7 +1,12 @@
 {
+  "block.immersiveconvergence.barrel_creative": "Creative Fluid Barrel",
+  "block.immersiveconvergence.barrel_metal": "Metal Barrel",
+  "block.immersiveconvergence.barrel_open": "Open Metal Barrel",
+  "block.immersiveconvergence.barrel_steel": "Steel Metal Barrel",
   "block.immersiveconvergence.creative_energy_source": "Creative Energy Source",
   "block.immersiveconvergence.heat_creative": "Creative Heater",
   "block.immersiveconvergence.rotor_creative": "Creative Rotor",
+  "chat.immersiveconvergence.info.noGasAllowed": "This container can't store gasses!",
   "chat.immersiveconvergence.info.rsControl.invertedOff": "Redstone control: Not inverted",
   "chat.immersiveconvergence.info.rsControl.invertedOn": "Redstone control: Inverted",
   "chat.immersiveconvergence.info.wire.coilTooShort": "The coil does not hold enough wire",
@@ -45,5 +50,6 @@
   "gui.immersiveconvergence.status": "Status: %s",
   "gui.immersiveconvergence.status_active": "Active",
   "gui.immersiveconvergence.status_inactive": "Inactive",
-  "itemGroup.immersiveconvergence": "Immersive Convergence"
+  "itemGroup.immersiveconvergence": "Immersive Convergence",
+  "overlay.immersiveconvergence.osd.barrel.normal.firstline": "%s : %s mB"
 }

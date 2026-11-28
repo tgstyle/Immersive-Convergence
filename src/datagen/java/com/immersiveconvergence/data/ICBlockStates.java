@@ -24,6 +24,7 @@ public class ICBlockStates extends BlockStateProvider {
 
     @Override protected void registerStatesAndModels() {
         simpleBlock(ICBlocks.HEAT_CREATIVE.get(), models().cubeAll("block/metal/heat_creative", modLoc("block/metal/heat_creative")));
+        new ICBarrelStates(this).register();
 
         models().cubeAll("block/creative_energy_source", sideTexture(Enums.IOSideConfig.OUTPUT));
         if (ICBlocks.CREATIVE_ENERGY_SOURCE != null) { creativeEnergySource(ICBlocks.CREATIVE_ENERGY_SOURCE.get()); }

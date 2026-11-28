@@ -1,0 +1,3 @@
+Barile metallico
+Ci sta di tutto
+Il §6Barile metallico§r è un serbatoio a blocco singolo. Il fluido può essere versato a mano, e accetta qualsiasi fluido, compresi gas e fluidi caldi. I lati superiore e inferiore possono essere configurati come ingresso o uscita con un Martello.

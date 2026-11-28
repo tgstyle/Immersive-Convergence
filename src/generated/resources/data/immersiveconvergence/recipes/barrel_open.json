@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "immersiveconvergence:ie_enabled"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "immersiveconvergence:barrel_open"
+    }
+  ],
+  "key": {
+    "B": {
+      "tag": "immersiveconvergence:sheetmetal/iron"
+    },
+    "S": {
+      "tag": "immersiveconvergence:slab/sheetmetal_iron"
+    }
+  },
+  "pattern": [
+    "S S",
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "item": "immersiveconvergence:barrel_open"
+  },
+  "show_notification": true
+}

@@ -5,6 +5,8 @@ import com.immersiveconvergence.api.network.MessageMenuSync;
 import com.immersiveconvergence.api.network.MessageMenuUpdate;
 import com.immersiveconvergence.api.network.MessageMultiblockData;
 import com.immersiveconvergence.api.network.MessageMultiblockTemplates;
+import com.immersiveconvergence.api.network.MessageOSDRequest;
+import com.immersiveconvergence.api.network.MessageOSDSync;
 import com.immersiveconvergence.api.network.MessageTileSync;
 import com.immersiveconvergence.core.lib.ICLib;
 
@@ -18,7 +20,7 @@ import javax.annotation.Nonnull;
 import java.util.function.Function;
 
 public class PacketHandler {
-    public static final String NET_VERSION = "4";
+    public static final String NET_VERSION = "5";
     public static final SimpleChannel INSTANCE = NetworkRegistry.ChannelBuilder
             .named(ICLib.rl("main"))
             .networkProtocolVersion(() -> NET_VERSION)
@@ -36,6 +38,8 @@ public class PacketHandler {
         registerMessage(MessageMultiblockTemplates.class, MessageMultiblockTemplates::new);
         registerMessage(ICWireSyncPacket.class, ICWireSyncPacket::new);
         registerMessage(ICWireDeltaPacket.class, ICWireDeltaPacket::new);
+        registerMessage(MessageOSDRequest.class, MessageOSDRequest::new);
+        registerMessage(MessageOSDSync.class, MessageOSDSync::new);
     }
 
     public static <T extends INetworkMessage> void registerMessage(Class<T> type, Function<FriendlyByteBuf, T> decoder) {
