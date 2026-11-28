@@ -13,13 +13,15 @@ public final class ICMods {
 
     private static boolean immersiveEngineering;
     private static boolean immersivePetroleum;
+    private static boolean immersiveFabrication;
     private static boolean ieContent;
     private static boolean initialized;
 
     public static void init(boolean disableImmersiveEngineering) {
         immersiveEngineering = !disableImmersiveEngineering && Loader.isModLoaded(IMMERSIVE_ENGINEERING);
         immersivePetroleum = immersiveEngineering && Loader.isModLoaded(IMMERSIVE_PETROLEUM);
-        ieContent = immersiveEngineering || Loader.isModLoaded(IMMERSIVE_FABRICATION);
+        immersiveFabrication = Loader.isModLoaded(IMMERSIVE_FABRICATION);
+        ieContent = immersiveEngineering || immersiveFabrication;
         initialized = true;
     }
 
@@ -30,4 +32,6 @@ public final class ICMods {
     public static boolean ieContent() { ensureInitialized(); return ieContent; }
 
     public static boolean immersivePetroleum() { ensureInitialized(); return immersivePetroleum; }
+
+    public static boolean immersiveFabrication() { ensureInitialized(); return immersiveFabrication; }
 }

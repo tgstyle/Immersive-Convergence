@@ -13,10 +13,29 @@ import net.minecraftforge.common.config.Config;
     public static Petroleum petroleum = new Petroleum();
     public static Experimental experimental = new Experimental();
     public static Creative creative = new Creative();
+    public static Blocks blocks;
 
     public enum DisassemblyMode { PROCESS_QUEUE, TEMPLATE_BLOCKS }
 
     public enum RegistrationMode { AUTO, TRUE, FALSE }
+
+    public static class Blocks {
+        public static Barrels barrels = new Barrels();
+
+        public static class Barrels {
+            @Config.Comment({"Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_creative_enable = true;
+            @Config.Comment({"Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_open_enable = true;
+            @Config.Comment({"Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_steel_enable = true;
+            @Config.Comment({"Whether the Metal Barrel is registered. When false it is not registered at all, and a placed Metal Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_metal_enable = true;
+            @Config.Comment({"How much fluid the Creative Barrel offers each neighbor per tick [Default=2147483647]"}) public int barrel_creative_outputAmount = Integer.MAX_VALUE;
+            @Config.Comment({"The capacity of the tank for the Open Barrel [Default=12000]"}) public int barrel_open_tankSize = 12000;
+            @Config.Comment({"How fast can the Open Barrel push fluids out, in mB [Default=1000]"}) public int barrel_open_transferSpeed = 1000;
+            @Config.Comment({"The capacity of the tank for the Steel Barrel [Default=24000]"}) public int barrel_steel_tankSize = 24000;
+            @Config.Comment({"How fast can the Steel Barrel push fluids out, in mB [Default=1000]"}) public int barrel_steel_transferSpeed = 1000;
+            @Config.Comment({"The capacity of the tank for the Metal Barrel [Default=12000]"}) public int barrel_metal_tankSize = 12000;
+            @Config.Comment({"How fast can the Metal Barrel push fluids out, in mB [Default=40]"}) public int barrel_metal_transferSpeed = 40;
+        }
+    }
 
     public static class Creative {
         @Config.Comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode energySource = RegistrationMode.AUTO;

@@ -1,0 +1,1 @@
+{"conditions":[{"type":"immersiveconvergence:barrel_enabled","barrel":"barrel_open"}],"type":"forge:ore_shaped","result":{"item":"immersiveconvergence:metal_barrel","data":1},"pattern":["S S","B B","BBB"],"key":{"B":{"type":"forge:ore_dict","ore":"blockSheetmetalIron"},"S":{"type":"forge:ore_dict","ore":"slabSheetmetalIron"}}}

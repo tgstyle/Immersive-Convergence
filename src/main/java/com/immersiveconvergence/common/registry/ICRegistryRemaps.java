@@ -5,7 +5,8 @@ import com.immersiveconvergence.api.util.ICLogger;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.registries.IForgeRegistryEntry;
+import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.RegistryManager;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -42,16 +43,16 @@ import java.util.Set;
     @SuppressWarnings({"rawtypes", "unchecked"}) @SubscribeEvent public static void onMissingMappings(RegistryEvent.MissingMappings event) {
         Map<ResourceLocation, ResourceLocation> target = REMAPS.get(event.getName());
         if (target == null) { return; }
+        IForgeRegistry active = RegistryManager.ACTIVE.getRegistry(event.getName());
         for (Object raw : event.getAllMappings()) {
             RegistryEvent.MissingMappings.Mapping mapping = (RegistryEvent.MissingMappings.Mapping)raw;
             ResourceLocation renamed = follow(target, mapping.key);
             if (renamed == null) { continue; }
-            IForgeRegistryEntry value = mapping.registry.getValue(renamed);
-            if (value == null) {
+            if (!active.containsKey(renamed)) {
                 ICLogger.error("Registry rename sends " + mapping.key + " to " + renamed + " in " + event.getName() + ", but nothing is registered under that name");
                 continue;
             }
-            mapping.remap(value);
+            mapping.remap(active.getValue(renamed));
             ICLogger.info("Remapped " + mapping.key + " to " + renamed + " in " + event.getName());
         }
     }

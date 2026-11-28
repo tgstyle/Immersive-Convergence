@@ -1,22 +1,32 @@
 package com.immersiveconvergence.common;
 
 import com.immersiveconvergence.ImmersiveConvergence;
+import com.immersiveconvergence.api.ICIntegration;
 import com.immersiveconvergence.api.ICMods;
+import com.immersiveconvergence.api.multiblock.ICBlockTags;
 import com.immersiveconvergence.common.blocks.ICBlockCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.ICBlockDevice;
+import com.immersiveconvergence.common.blocks.ICBlockMetalBarrel;
+import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelCreative;
+import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelMetal;
+import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelOpen;
+import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelSteel;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityHeatCreative;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
+import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,15 +36,26 @@ import java.util.List;
     public static final List<Item> registeredICItems = new ArrayList<>();
     public static ICBlockDevice blockDevice;
     public static ICBlockCreativeEnergySource creativeEnergySource;
+    public static ICBlockMetalBarrel blockMetalBarrel;
 
     public static void preInit() {
         blockDevice = new ICBlockDevice();
         registerTile(TileEntityRotorCreative.class);
         registerTile(TileEntityHeatCreative.class);
+        if (ICBlockType_MetalBarrel.anyEnabled()) { blockMetalBarrel = new ICBlockMetalBarrel(); }
+        if (ICBlockType_MetalBarrel.BARREL.enabled()) { registerTile(TileEntityBarrelCreative.class); }
+        if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { registerTile(TileEntityBarrelOpen.class); }
+        if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { registerTile(TileEntityBarrelSteel.class); }
+        if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { registerTile(TileEntityBarrelMetal.class); }
+        ICIntegration.putManualInt("barrel_creative_outputAmount", ICCommonConfig.Blocks.barrels.barrel_creative_outputAmount);
         if (creativeEnergySourceEnabled()) {
             creativeEnergySource = new ICBlockCreativeEnergySource();
             registerTile(TileEntityCreativeEnergySource.class);
         }
+    }
+
+    public static void registerOres() {
+        if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { OreDictionary.registerOre(ICBlockTags.BARREL_METAL, new ItemStack(blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_METAL.getMeta())); }
     }
 
     private static boolean creativeEnergySourceEnabled() {

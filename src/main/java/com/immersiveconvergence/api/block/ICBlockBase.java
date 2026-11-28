@@ -205,7 +205,7 @@ import java.util.*;
     }
 
     @SuppressWarnings("unchecked") protected IBlockState getInitDefaultState() {
-        IBlockState state = this.blockState.getBaseState().withProperty(this.property, enumValues[0]);
+        IBlockState state = this.blockState.getBaseState().withProperty(this.property, this.property.getAllowedValues().iterator().next());
         for (IProperty additionalProperty : this.additionalProperties)
             if (additionalProperty != null && !additionalProperty.getAllowedValues().isEmpty()) { state = applyProperty(state, additionalProperty, additionalProperty.getAllowedValues().iterator().next()); }
         return state;
@@ -237,7 +237,7 @@ import java.util.*;
     }
 
     protected E fromMeta(int meta) {
-        if (meta < 0 || meta >= enumValues.length) { meta = 0; }
+        if (meta < 0 || meta >= enumValues.length || !property.getAllowedValues().contains(enumValues[meta])) { return property.getAllowedValues().iterator().next(); }
         return enumValues[meta];
     }
 

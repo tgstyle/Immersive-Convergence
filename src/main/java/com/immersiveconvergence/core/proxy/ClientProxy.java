@@ -1,6 +1,7 @@
 package com.immersiveconvergence.core.proxy;
 
 import com.immersiveconvergence.ImmersiveConvergence;
+import com.immersiveconvergence.api.ICIntegration;
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.client.IICOBJModelCallback;
@@ -16,7 +17,9 @@ import com.immersiveconvergence.client.IEModelSupport;
 import com.immersiveconvergence.client.event.ICClientEventHandler;
 import com.immersiveconvergence.client.gui.GuiRotorCreative;
 import com.immersiveconvergence.client.models.ICConnectionLoader;
+import com.immersiveconvergence.client.models.ModelConfigurableSides;
 import com.immersiveconvergence.client.renderer.IEParticleTextures;
+import com.immersiveconvergence.client.renderer.TileRenderBarrelOpen;
 import com.immersiveconvergence.client.renderer.TileRenderRotorCreative;
 import com.immersiveconvergence.client.renderer.ip.IPPumpjackSupport;
 import com.immersiveconvergence.client.util.ICClientBridge;
@@ -24,13 +27,16 @@ import com.immersiveconvergence.client.util.ICWireClientView;
 import com.immersiveconvergence.client.util.IEClientOBJCallbackAdapter;
 import com.immersiveconvergence.client.util.IEWireClientView;
 import com.immersiveconvergence.common.ICContent;
+import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelOpen;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
+import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEMultiblockRegistry;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -55,6 +61,9 @@ import net.minecraftforge.fml.relauncher.Side;
         else { ModelLoaderRegistry.registerLoader(ICConnectionLoader.INSTANCE); }
         MultiblockTextureHandler.register(ImmersiveConvergence.MODID);
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityRotorCreative.class, new TileRenderRotorCreative());
+        if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBarrelOpen.class, new TileRenderBarrelOpen()); }
+        ICIntegration.addRenderCacheClearer(ModelConfigurableSides.modelCache::clear);
+        ModelLoaderRegistry.registerLoader(new ModelConfigurableSides.Loader());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ICClientEventHandler());
         if (ICMods.immersiveEngineering()) { registerSplitModels(); }
         IEParticleTextures.register();
@@ -65,6 +74,10 @@ import net.minecraftforge.fml.relauncher.Side;
         if (ICMods.immersivePetroleum()) { IPPumpjackSupport.bindRenderer(); }
         ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
         ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
+        if (ICBlockType_MetalBarrel.BARREL.enabled()) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
+        if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_OPEN.getMeta())), ICManual.text("openBarrel1")); }
+        if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICContent.blockMetalBarrel, 2, ICBlockType_MetalBarrel.BARREL_STEEL.getMeta()))); }
+        if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { ICManual.addEntry("metalBarrel", ICManual.CAT_GENERAL, ICManual.crafting("metalBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_METAL.getMeta()))); }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST) public static void registerPetroleumModels(ModelRegistryEvent event) { if (ICMods.immersivePetroleum()) { IPPumpjackSupport.registerStateMapper(); } }

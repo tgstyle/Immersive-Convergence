@@ -17,6 +17,7 @@ import java.util.Map;
 
 public final class ICBlockTags {
     public static final String TAG_ID = "immersiveconvergence:tag";
+    public static final String BARREL_METAL = "icBarrelMetal";
     private static final String IE = ICMods.IMMERSIVE_ENGINEERING + ":";
     private static final String IFAB = ICMods.IMMERSIVE_FABRICATION + ":";
     private static final String[][] ROWS = {
@@ -40,7 +41,8 @@ public final class ICBlockTags {
         {"icFluidPlacer", IE + "metal_device0", "fluid_placer", IFAB + "structure", "fluid_placer"},
         {"icConcrete", IE + "stone_decoration", "concrete", IFAB + "concrete", "concrete"},
         {"icHempcrete", IE + "stone_decoration", "hempcrete", IFAB + "concrete", "hempcrete"},
-        {"icFenceTreatedWood", IE + "wooden_decoration", "fence", IFAB + "treated_wood_fence", "treated_wood"}
+        {"icFenceTreatedWood", IE + "wooden_decoration", "fence", IFAB + "treated_wood_fence", "treated_wood"},
+        {BARREL_METAL, IE + "metal_device0", "barrel"}
     };
     private static final Map<String, String[]> BY_TAG = new HashMap<>();
 

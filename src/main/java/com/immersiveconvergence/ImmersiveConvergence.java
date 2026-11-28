@@ -53,6 +53,7 @@ import net.minecraftforge.fml.relauncher.Side;
     @EventHandler public void init(FMLInitializationEvent event) {
         ICToggleTools.register();
         ICBlockTags.register();
+        ICContent.registerOres();
         if (ICMods.immersiveEngineering()) {
             IEWireBridge.mirrorWireTypes();
             IEMultiblocks.alignRenderLayers();

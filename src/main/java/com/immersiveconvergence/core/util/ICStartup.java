@@ -8,10 +8,12 @@ import com.immersiveconvergence.api.multiblock.QueueProcessor;
 import com.immersiveconvergence.api.util.ICLogger;
 import com.immersiveconvergence.api.util.ICResources;
 import com.immersiveconvergence.api.wires.ICWires;
+import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
 import com.immersiveconvergence.common.bridge.ICBridgeService;
 import com.immersiveconvergence.common.energy.wires.ICWireService;
 import com.immersiveconvergence.common.event.ICTickingService;
 import com.immersiveconvergence.common.registry.ICRegistryRemaps;
+import com.immersiveconvergence.common.registry.ICTileRemaps;
 import com.immersiveconvergence.common.util.RdplBridge;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 import net.minecraftforge.common.MinecraftForge;
@@ -34,6 +36,8 @@ public class ICStartup {
         ICWires.install(new ICWireService());
         QueueProcessor.queueEnabled = () -> ICCommonConfig.multiblocks.disassemblyMode == ICCommonConfig.DisassemblyMode.PROCESS_QUEUE;
         MinecraftForge.EVENT_BUS.register(ICRegistryRemaps.class);
+        if (ICBlockType_MetalBarrel.anyEnabled()) { ICRegistryRemaps.renameBlockAndItem("immersivetech:metal_barrel", "immersiveconvergence:metal_barrel"); }
+        ICTileRemaps.register();
         ICTickingService ticking = new ICTickingService();
         ICTickingRegistry.install(ticking);
         MinecraftForge.EVENT_BUS.register(ticking);
