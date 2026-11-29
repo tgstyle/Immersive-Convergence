@@ -1,3 +1,0 @@
-Metal Barrel
-Holds it all
-The §6Metal Barrel§r is a single block tank. Fluid can be put in by hand, and it holds any fluid, gases and hot fluids included. The Top and Bottom sides can be configured for input or output with a Hammer.

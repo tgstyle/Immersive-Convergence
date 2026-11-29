@@ -13,6 +13,7 @@ public class ICItemModels extends ItemModelProvider {
 
     @Override protected void registerModels() {
         generateBlockItem();
+        getBuilder("manual").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/manual")).texture("layer1", modLoc("item/manual_cover"));
         generateBlockItem("creative_energy_source", "creative_energy_source", true, 0, 0, 0.625f);
         generateBlockItem("rotor_creative", "dynamic/rotor_creative", false, -8, 4, 0.7f);
         generateBlockItem("barrel_creative", "metal/barrel_creative", true, 0, 0, 0.625f);

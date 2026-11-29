@@ -5,8 +5,10 @@ import com.immersiveconvergence.api.block.BlockInterfaces;
 import com.immersiveconvergence.api.client.ConfigurableSidesModel;
 import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.client.StandaloneModel;
+import com.immersiveconvergence.api.manual.ICBook;
 import com.immersiveconvergence.api.manual.ICManual;
-import com.immersiveconvergence.api.manual.ICManualCategory;
+import com.immersiveconvergence.api.manual.ICManualEvents;
+import com.immersiveconvergence.api.manual.ICManualTokens;
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.client.gui.RotorCreativeScreen;
@@ -19,9 +21,12 @@ import com.immersiveconvergence.client.util.IEWireClientView;
 import com.immersiveconvergence.client.util.IfabLookPackInstaller;
 import com.immersiveconvergence.common.gui.RotorCreativeMenu;
 import com.immersiveconvergence.core.config.ICCommonConfig;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualCompiler;
 import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
+import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,6 +37,7 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -39,6 +45,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -46,8 +53,6 @@ import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-
-import java.util.List;
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = ICLib.MODID, bus = Mod.EventBusSubscriber.Bus.MOD) public class ClientProxy extends CommonProxy {
     public static final IGuiOverlay OVERLAY_TEXT = (gui, guiGraphics, partialTick, screenWidth, screenHeight) -> {
@@ -64,22 +69,22 @@ import java.util.List;
         }
     };
 
-    private static final List<String> MANUAL_ENTRIES = List.of("multiblock_disassembly", "clearing_tanks");
-
     @SubscribeEvent public static void onClientSetup(FMLClientSetupEvent event) {
         ICBridges.installClient(new ICClientBridge());
         if (ICMods.immersiveEngineering()) { ICWires.installClient(new IEWireClientView()); }
         else { ICWires.installClient(new ICWireClientView()); }
         event.enqueueWork(() -> {
             MenuScreens.register(ICMenuTypes.ROTOR_CREATIVE.getType(), (RotorCreativeMenu menu, Inventory inv, Component title) -> new RotorCreativeScreen(menu, inv));
-            ICManualCategory construction = ICManual.ieCategory(ICManual.CAT_CONSTRUCTION, 0);
-            for (String name : MANUAL_ENTRIES) { ICManual.addEntry(construction, ICLib.rl(name)); }
-            if (ICBlocks.BARREL_CREATIVE != null) { ICManual.addEntry(construction, ICLib.rl("barrel_creative")); }
-            if (ICBlocks.BARREL_OPEN != null) { ICManual.addEntry(construction, ICLib.rl("open_barrel")); }
-            if (ICBlocks.BARREL_STEEL != null) { ICManual.addEntry(construction, ICLib.rl("steel_barrel")); }
-            if (ICBlocks.BARREL_METAL != null) { ICManual.addEntry(construction, ICLib.rl("metal_barrel")); }
-            ICManual.addConfigGetter(key -> "barrel_creative.output_amount".equals(key) ? ICCommonConfig.barrelCreativeOutputAmount : null);
-            MultiblockDataLoader.onReload(() -> Minecraft.getInstance().execute(ICManual::reload));
+            ICManual.registerBook(ICBook.builder(ICLib.MODID).title("manual.immersiveconvergence.title").landing("manual.immersiveconvergence.landing").color(0x8B4513).build());
+            ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
+            ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
+            if (ICBlocks.BARREL_CREATIVE != null) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
+            if (ICBlocks.BARREL_OPEN != null) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICBlocks.BARREL_OPEN.get(), 1)), ICManual.text("openBarrel1")); }
+            if (ICBlocks.BARREL_STEEL != null) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICBlocks.BARREL_STEEL.get(), 2))); }
+            if (ICBlocks.BARREL_METAL != null) { ICManual.addEntry("metalBarrel", ICManual.CAT_GENERAL, ICManual.crafting("metalBarrel0", new ItemStack(ICBlocks.BARREL_METAL.get(), 1))); }
+            ICManualTokens.registerConfigGetter(ICLib.MODID, key -> "barrel_creative_outputAmount".equals(key) ? ICCommonConfig.barrelCreativeOutputAmount : null);
+            if (ICMods.immersiveEngineering()) { ICManualEvents.onReload(IEManualCompiler::compileAll); }
+            MultiblockDataLoader.onReload(() -> Minecraft.getInstance().execute(() -> ManualRegistry.get().reload()));
         });
     }
 
@@ -92,6 +97,13 @@ import java.util.List;
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ICBlockEntities.ROTOR_CREATIVE.get(), context -> new RotorCreativeRenderer());
         if (ICBlockEntities.BARREL_OPEN != null) { event.registerBlockEntityRenderer(ICBlockEntities.BARREL_OPEN.get(), context -> new BarrelOpenRenderer()); }
+    }
+
+    @SubscribeEvent public static void registerItemColors(RegisterColorHandlersEvent.Item event) { event.register((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICItems.MANUAL.get()); }
+
+    private static int bookColor() {
+        ICBook book = ManualRegistry.get().book(ICLib.MODID);
+        return book == null ? 0xFFFFFF : book.color();
     }
 
     @SubscribeEvent public static void registerOverlays(RegisterGuiOverlaysEvent event) { event.registerAbove(VanillaGuiOverlay.ITEM_NAME.id(), "overlay_text", OVERLAY_TEXT); }

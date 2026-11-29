@@ -4,7 +4,6 @@ import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.IICIntegrationBridge;
 import com.immersiveconvergence.api.crafting.ICCokeOvenRecipe;
 import com.immersiveconvergence.api.crafting.ICRecipeType;
-import com.immersiveconvergence.api.manual.ICManualCategory;
 import com.immersiveconvergence.core.integration.immersiveengineering.IECokeOvenBridge;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEFluidPipeBridge;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEHeaterBridge;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.List;
-import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -29,13 +27,7 @@ public final class ICIntegrationBridge implements IICIntegrationBridge {
 
     @Override public boolean isWireCoil(@Nonnull ItemStack stack) { return IEWireBridge.isWireCoil(stack); }
 
-    @Override public void addManualEntry(@Nonnull ICManualCategory category, @Nonnull ResourceLocation file) { IEManualBridge.addEntry(category, file); }
-
-    @Override public void addManualConfigGetter(@Nonnull Function<String, Object> getter) { IEManualBridge.addConfigGetter(getter); }
-
-    @Override public void resetManual() { IEManualBridge.reset(); }
-
-    @Override public void reloadManual() { IEManualBridge.reload(); }
+    @Override public void openManual(@Nullable String bookId, @Nullable String entry, @Nullable String anchor) { IEManualBridge.open(bookId, entry, anchor); }
 
     @Override @Nonnull public List<ICCokeOvenRecipe> cokeOvenRecipes(@Nonnull Level level) { return IECokeOvenBridge.recipes(level); }
 

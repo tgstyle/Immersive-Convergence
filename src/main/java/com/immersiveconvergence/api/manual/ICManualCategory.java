@@ -1,8 +1,23 @@
 package com.immersiveconvergence.api.manual;
 
-import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
-public record ICManualCategory(@Nullable ICManualCategory parent, ResourceLocation id, int priority) {
-    public ICManualCategory sub(ResourceLocation subId, int subPriority) { return new ICManualCategory(this, subId, subPriority); }
+public final class ICManualCategory {
+    private final String id;
+    private final int order;
+    private final String iconItemId;
+
+    public ICManualCategory(String id, int order, @Nullable String iconItemId) {
+        this.id = id;
+        this.order = order;
+        this.iconItemId = iconItemId;
+    }
+
+    public static ICManualCategory of(String id) { return new ICManualCategory(id, 1000, null); }
+
+    public String id() { return id; }
+
+    public int order() { return order; }
+
+    @Nullable public String icon() { return iconItemId; }
 }

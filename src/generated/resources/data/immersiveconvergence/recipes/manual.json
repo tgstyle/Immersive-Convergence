@@ -1,0 +1,15 @@
+{
+  "type": "immersiveconvergence:manual_book",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "immersiveconvergence:tools/toggle"
+    }
+  ],
+  "result": {
+    "item": "immersiveconvergence:manual"
+  }
+}

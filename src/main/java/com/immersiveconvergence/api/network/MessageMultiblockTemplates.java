@@ -1,8 +1,8 @@
 package com.immersiveconvergence.api.network;
 
 import com.immersiveconvergence.ImmersiveConvergence;
-import com.immersiveconvergence.api.manual.ICManual;
 import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
+import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -36,7 +36,7 @@ public final class MessageMultiblockTemplates implements INetworkMessage {
                 template.load(blocks, entry.getValue());
                 TemplateMultiblock.SYNCED_CLIENT_TEMPLATES.put(entry.getKey(), template);
             }
-            ICManual.reset();
+            ManualRegistry.get().reload();
         });
     }
 }

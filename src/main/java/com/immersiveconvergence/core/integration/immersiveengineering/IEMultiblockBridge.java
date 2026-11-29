@@ -36,7 +36,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class IEMultiblockBridge {
     private IEMultiblockBridge() {}
 
-    public static void register(IMultiblock multiblock) { MultiblockHandler.registerMultiblock(multiblock instanceof com.immersiveconvergence.api.multiblock.TemplateMultiblock template ? new TemplateAdapter(template) : new Adapter(multiblock)); }
+    public static void register(IMultiblock multiblock) { MultiblockHandler.registerMultiblock(adapt(multiblock)); }
+
+    public static MultiblockHandler.IMultiblock adapt(IMultiblock multiblock) { return multiblock instanceof com.immersiveconvergence.api.multiblock.TemplateMultiblock template ? new TemplateAdapter(template) : new Adapter(multiblock); }
 
     public static ItemStack pickBlock(BlockState state) { return Utils.getPickBlock(state); }
 
