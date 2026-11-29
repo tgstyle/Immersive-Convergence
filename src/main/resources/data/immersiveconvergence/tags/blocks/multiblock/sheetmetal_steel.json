@@ -1,1 +1,1 @@
-{"replace": false, "values": [{"id": "immersiveengineering:sheetmetal_steel", "required": false}, {"id": "immersivefabrication:steel_sheetmetal", "required": false}]}
+{"replace": false, "values": [{"id": "immersiveengineering:sheetmetal_steel", "required": false}, {"id": "immersivefabrication:steel_cladding", "required": false}]}

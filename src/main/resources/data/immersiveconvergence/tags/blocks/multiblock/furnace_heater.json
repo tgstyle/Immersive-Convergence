@@ -1,1 +1,1 @@
-{"replace": false, "values": [{"id": "immersiveengineering:furnace_heater", "required": false}, {"id": "immersivefabrication:furnace_heater", "required": false}]}
+{"replace": false, "values": [{"id": "immersiveengineering:furnace_heater", "required": false}, {"id": "immersivefabrication:heating_element", "required": false}]}
