@@ -48,7 +48,7 @@ public final class TabStrip {
             int x = sx + (active ? ACTIVE_X : TAB_X);
             if (active) { ctx.painter().blit(ManualTextures.TAB_ACTIVE, x, y); }
             else { ctx.painter().blit(i == hovered ? ManualTextures.TAB_HOVER : ManualTextures.TAB_INACTIVE, x, y); }
-            drawIcon(c, category, x + (active ? 12 : 8), y + 4);
+            drawIcon(c, category, x + 8, y + 4);
         }
         if (tabs.size() > VISIBLE) {
             ctx.painter().blitState(ManualTextures.TAB_ARROW_UP, arrowState(first > 0, inArrow(mx, my, ARROW_UP_Y)), 3, sx + ARROW_X, sy + ARROW_UP_Y);

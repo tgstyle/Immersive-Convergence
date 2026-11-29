@@ -11,13 +11,9 @@ import java.util.List;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
 import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
-import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,8 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
         int before = bufferBuilderIn.getVertexCount();
         boolean rendered = dispatcher.renderBlock(state, pos, blockAccess, bufferBuilderIn);
         if (rendered && immersiveconvergence$isTrigger(pos)) {
-            int added = bufferBuilderIn.getVertexCount() - before;
-            for (int i = 1; i <= added; i++) { bufferBuilderIn.putColorMultiplier(ICManualHighlight.RED, ICManualHighlight.GREEN, ICManualHighlight.BLUE, i); }
+            ICManualHighlight.tint(bufferBuilderIn, bufferBuilderIn.getVertexCount() - before);
             if (!state.isFullCube()) { immersiveconvergence$pendingVolumes.add(pos); }
         }
         return rendered;
@@ -57,55 +52,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
     @Inject(method = "renderPage", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlStateManager;popMatrix()V", ordinal = 0, remap = true), remap = false) private void drawTriggerVolumes(CallbackInfo ci) {
         if (immersiveconvergence$pendingVolumes.isEmpty()) { return; }
-        for (BlockPos cell : immersiveconvergence$pendingVolumes) {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(cell.getX(), cell.getY(), cell.getZ());
-            immersiveconvergence$renderVolume();
-            GlStateManager.popMatrix();
-        }
+        for (BlockPos cell : immersiveconvergence$pendingVolumes) { ICManualHighlight.drawVolume(cell); }
         immersiveconvergence$pendingVolumes.clear();
-    }
-
-    @Unique private void immersiveconvergence$renderVolume() {
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.getBuffer();
-        GlStateManager.disableTexture2D();
-        GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-        GlStateManager.disableCull();
-        GlStateManager.depthMask(false);
-        float lo = -0.002f, hi = 1.002f;
-        float r = ICManualHighlight.RED, g = ICManualHighlight.GREEN, b = ICManualHighlight.BLUE, a = ICManualHighlight.VOLUME_ALPHA;
-        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-        buffer.pos(lo, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, hi).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, hi).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(lo, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(lo, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, hi).color(r, g, b, a).endVertex();
-        buffer.pos(lo, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, hi).color(r, g, b, a).endVertex();
-        buffer.pos(hi, lo, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, lo).color(r, g, b, a).endVertex();
-        buffer.pos(hi, hi, hi).color(r, g, b, a).endVertex();
-        tessellator.draw();
-        GlStateManager.depthMask(true);
-        GlStateManager.enableCull();
-        GlStateManager.disableBlend();
-        GlStateManager.enableTexture2D();
     }
 
     @Unique private boolean immersiveconvergence$isTriggerIndex(int iterator) {

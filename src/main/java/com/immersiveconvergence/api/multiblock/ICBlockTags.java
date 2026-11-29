@@ -40,7 +40,7 @@ public final class ICBlockTags {
         {"icFurnaceHeater", IE + "metal_device1", "furnace_heater", IFAB + "structure", "heating_element"},
         {"icFluidPlacer", IE + "metal_device0", "fluid_placer", IFAB + "structure", "fluid_placer"},
         {"icConcrete", IE + "stone_decoration", "concrete", IFAB + "concrete", "concrete"},
-        {"icHempcrete", IE + "stone_decoration", "hempcrete", IFAB + "concrete", "hempcrete"},
+        {"icHempcrete", IE + "stone_decoration", "hempcrete", IFAB + "concrete", "flaxcrete"},
         {"icFenceTreatedWood", IE + "wooden_decoration", "fence", IFAB + "treated_wood_fence", "treated_wood"},
         {BARREL_METAL, IE + "metal_device0", "barrel"}
     };

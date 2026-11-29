@@ -4,7 +4,9 @@ import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.api.manual.ICManualMultiblock;
 import com.immersiveconvergence.api.multiblock.ICMaterial;
 import com.immersiveconvergence.api.multiblock.ICMultiblock;
+import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.ArrayList;
@@ -64,6 +66,8 @@ public final class ICMultiblockAdapter {
         }
 
         @Override public float scale() { return wrapped.getManualScale(); }
+
+        @Override public BlockPos triggerPos() { return wrapped instanceof TemplateMultiblock ? ((TemplateMultiblock)wrapped).primaryTrigger() : null; }
 
         private static ICManualMaterial adaptMaterial(ICMaterial material) {
             String oreName = material.oreName();

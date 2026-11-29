@@ -4,6 +4,7 @@ import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.api.manual.ICManualMultiblock;
 import com.immersiveconvergence.api.multiblock.ICMultiblock;
 import com.immersiveconvergence.api.util.ICLogger;
+import com.immersiveconvergence.client.ICManualHighlight;
 import com.immersiveconvergence.core.manual.multiblock.ViewState;
 import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 import net.minecraft.block.state.IBlockState;
@@ -82,6 +83,8 @@ public final class MultiblockRender {
                 Tessellator tessellator = Tessellator.getInstance();
                 BufferBuilder buffer = tessellator.getBuffer();
                 int counted = 0;
+                BlockPos trigger = mb.triggerPos();
+                boolean volume = false;
                 access.view(state, highlighted);
                 for (int by = 0; by < sizeY; by++) {
                     for (int bx = 0; bx < sizeX; bx++) {
@@ -92,20 +95,33 @@ public final class MultiblockRender {
                             ItemStack stack = mb.stackAt(bx, by, bz);
                             int iterator = counted++;
                             if (access.hidden(bx, by, bz)) { continue; }
+                            boolean isTrigger = trigger != null && trigger.getX() == bx && trigger.getY() == by && trigger.getZ() == bz;
+                            if (isTrigger && !blockState.isFullCube()) { volume = true; }
                             if (wrapped != null) {
+                                boolean overwritten;
                                 GlStateManager.translate(bx, by, bz);
-                                boolean overwritten = wrapped.overwriteBlockRender(stack, iterator);
-                                GlStateManager.translate(-bx, -by, -bz);
-                                if (overwritten) { continue; }
+                                if (isTrigger) { ICManualHighlight.set(true); }
+                                try { overwritten = wrapped.overwriteBlockRender(stack, iterator); }
+                                finally {
+                                    if (isTrigger) { ICManualHighlight.set(false); }
+                                    GlStateManager.translate(-bx, -by, -bz);
+                                }
+                                if (overwritten) {
+                                    if (isTrigger) { volume = true; }
+                                    continue;
+                                }
                             }
                             buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
                             openBuffer = true;
+                            int before = buffer.getVertexCount();
                             dispatcher.renderBlock(blockState, pos, access, buffer);
+                            if (isTrigger) { ICManualHighlight.tint(buffer, buffer.getVertexCount() - before); }
                             tessellator.draw();
                             openBuffer = false;
                         }
                     }
                 }
+                if (volume) { ICManualHighlight.drawVolume(trigger); }
             }
             GlStateManager.popMatrix();
             RenderHelper.disableStandardItemLighting();
