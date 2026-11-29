@@ -1,3 +1,0 @@
-Barril metálico
-Le cabe de todo
-El §6Barril metálico§r es un tanque de un solo bloque. El fluido puede verterse a mano, y admite cualquier fluido, incluidos gases y fluidos calientes. Las caras superior e inferior pueden configurarse como entrada o salida con un Martillo.

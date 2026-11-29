@@ -2,6 +2,7 @@ package com.immersiveconvergence.api.multiblock;
 
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
+import com.immersiveconvergence.api.manual.ICManualMultiblocks;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
 import com.immersiveconvergence.api.multiblock.blockimpl.MultiblockBEHelperDummy;
 import com.immersiveconvergence.api.multiblock.blockimpl.MultiblockBEHelperMaster;
@@ -9,6 +10,7 @@ import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockBEHelperDum
 import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockBEHelperMaster;
 import com.immersiveconvergence.api.multiblock.shape.BlockMatchers;
 import com.immersiveconvergence.api.multiblock.util.MultiblockAdvancementTrigger;
+import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +44,7 @@ public class MultiblockRegistry {
     public static <T extends IMultiblock> T register(T multiblock) {
         MultiblockHandler.registerMultiblock(multiblock);
         if (ICMods.immersiveEngineering()) { registerWithIE(multiblock); }
+        ICManualMultiblocks.register(multiblock.getUniqueName(), ICMultiblockAdapter.adapt(multiblock));
         return multiblock;
     }
 

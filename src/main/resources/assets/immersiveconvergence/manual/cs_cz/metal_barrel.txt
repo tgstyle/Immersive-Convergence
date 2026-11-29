@@ -1,3 +1,0 @@
-Kovový sud
-Pojme cokoli
-§6Kovový sud§r je jednobloková nádrž. Tekutinu lze nalévat ručně a pojme jakoukoli tekutinu, včetně plynů a horkých tekutin. Horní i spodní stranu lze kladivem nastavit jako vstup nebo výstup.

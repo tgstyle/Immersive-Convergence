@@ -1,8 +1,8 @@
 package com.immersiveconvergence.api.network;
 
-import com.immersiveconvergence.api.manual.ICManual;
 import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
 import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +30,7 @@ public record MessageMultiblockTemplates(Map<ResourceLocation, CompoundTag> temp
                 template.load(BuiltInRegistries.BLOCK.asLookup(), entry.getValue());
                 TemplateMultiblock.SYNCED_CLIENT_TEMPLATES.put(entry.getKey(), template);
             }
-            ICManual.reset();
+            ManualRegistry.get().reload();
         });
     }
 }
