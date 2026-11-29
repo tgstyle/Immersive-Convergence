@@ -8,11 +8,9 @@ import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.client.manual.view.ManualContext;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -145,19 +143,12 @@ public final class TabStrip {
     }
 
     private void drawIcon(ManualCanvas c, ICManualCategory category, int x, int y) {
-        ItemStack stack = stackOf(category.icon());
+        ItemStack stack = ManualRecipes.icon(category.icon());
         if (!stack.isEmpty()) {
             c.drawItem(stack, x, y);
             return;
         }
         String name = ManualText.categoryName(ctx.book().book().id(), category.id());
         if (!name.isEmpty()) { c.drawCentered(name.substring(0, 1).toUpperCase(), x + 8, y + 4, ManualColors.TEXT); }
-    }
-
-    private static ItemStack stackOf(String itemId) {
-        if (itemId == null) { return ItemStack.EMPTY; }
-        Item item = Item.REGISTRY.getObject(new ResourceLocation(itemId));
-        if (item == null || item == Items.AIR) { return ItemStack.EMPTY; }
-        return new ItemStack(item);
     }
 }

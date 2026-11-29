@@ -1,5 +1,6 @@
 package com.immersiveconvergence.core.manual.registry;
 
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
@@ -22,6 +23,7 @@ public final class ManualRecipes {
     private static final char META = '@';
     private static final char TAG = '#';
     private static final Map<String, IRecipe> FOUND = new HashMap<>();
+    private static final Map<String, ItemStack> ICONS = new HashMap<>();
 
     private ManualRecipes() {}
 
@@ -30,6 +32,17 @@ public final class ManualRecipes {
         NBTTagCompound tag = stack.getTagCompound();
         if (tag != null) { out.append(TAG).append(Base64.getUrlEncoder().withoutPadding().encodeToString(tag.toString().getBytes(StandardCharsets.UTF_8))); }
         return out.toString();
+    }
+
+    public static ItemStack icon(@Nullable String reference) {
+        if (reference == null || reference.isEmpty()) { return ItemStack.EMPTY; }
+        return ICONS.computeIfAbsent(reference, ManualRecipes::readIcon);
+    }
+
+    private static ItemStack readIcon(String reference) {
+        if (reference.indexOf(META) >= 0) { return stack(reference); }
+        Item item = Item.REGISTRY.getObject(new ResourceLocation(reference));
+        return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
     @Nullable
