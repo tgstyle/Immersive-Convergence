@@ -11,6 +11,7 @@ import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedBook;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
@@ -39,12 +40,14 @@ public final class LandingView implements SpreadView {
     private static final int PITCH_X = 60;
     private static final int PITCH_Y = 32;
     private static final int NAME_X = 24;
-    private static final int NAME_WIDTH = 29;
-    private static final float NAME_SCALE = 2F / 3F;
+    private static final int NAME_WIDTH = 30;
+    private static final int NAME_LINES = 3;
+    private static final float[] NAME_SCALES = {1F, 2F / 3F, 1F / 2F, 0.47F};
 
     private final ManualContext ctx;
     private final List<ICManualCategory> categories = new ArrayList<>();
     private final List<ItemStack> icons = new ArrayList<>();
+    private final boolean[] trimmedNames;
     private int page;
 
     public LandingView(ManualContext ctx, int page) {
@@ -53,9 +56,10 @@ public final class LandingView implements SpreadView {
         for (ICManualCategory category : book.categories()) {
             if (hasEnabledEntry(book, category.id())) {
                 categories.add(category);
-                icons.add(ManualText.stack(category.icon()));
+                icons.add(ManualRecipes.icon(category.icon()));
             }
         }
+        trimmedNames = new boolean[categories.size()];
         this.page = clampPage(page);
     }
 
@@ -108,9 +112,8 @@ public final class LandingView implements SpreadView {
     public List<String> tooltip(int sx, int sy, int mouseX, int mouseY) {
         int hit = cellAt(sx, sy, mouseX, mouseY);
         if (hit < 0) { return Collections.emptyList(); }
-        String name = nameOf(categories.get(hit));
-        if (ctx.font().width(name) <= NAME_WIDTH / NAME_SCALE) { return Collections.emptyList(); }
-        return Collections.singletonList(name);
+        if (!trimmedNames[hit]) { return Collections.emptyList(); }
+        return Collections.singletonList(nameOf(categories.get(hit)));
     }
 
     @Override
@@ -133,21 +136,61 @@ public final class LandingView implements SpreadView {
         ctx.painter().blitState(ManualTextures.CATEGORY_CELL, hoverState(inside(mouseX, mouseY, x, y, CELL_W, CELL_H)), 3, x, y);
         ItemStack icon = icons.get(index);
         if (!icon.isEmpty()) { canvas.drawItem(icon, x + 6, y + 6); }
-        drawName(canvas, nameOf(categories.get(index)), x + NAME_X, y);
+        drawName(canvas, index, x + NAME_X, y);
     }
 
-    private void drawName(ManualCanvas canvas, String name, int x, int y) {
-        if (canvas.stringWidth(name) <= NAME_WIDTH) {
-            canvas.drawString(name, x, y + (CELL_H - canvas.fontHeight()) / 2, ManualColors.TEXT);
-            return;
+    private void drawName(ManualCanvas canvas, int index, int x, int y) {
+        NameLayout layout = layout(canvas, nameOf(categories.get(index)));
+        trimmedNames[index] = layout.trimmed();
+        float lineHeight = canvas.fontHeight() * layout.scale();
+        float top = y + (CELL_H - lineHeight * layout.lines().size()) / 2F;
+        for (int i = 0; i < layout.lines().size(); i++) {
+            float lineY = top + i * lineHeight;
+            if (layout.scale() == 1F) { canvas.drawString(layout.lines().get(i), x, (int) lineY, ManualColors.TEXT); }
+            else { canvas.drawScaled(layout.lines().get(i), x, lineY, layout.scale(), ManualColors.TEXT); }
         }
-        String text = canvas.trim(name, Math.round(NAME_WIDTH / NAME_SCALE));
-        canvas.graphics().pose().pushPose();
-        canvas.translate(x, y + (CELL_H - canvas.fontHeight() * NAME_SCALE) / 2);
-        canvas.scale(NAME_SCALE);
-        canvas.drawString(text, 0, 0, ManualColors.TEXT);
-        canvas.graphics().pose().popPose();
     }
+
+    private static NameLayout layout(ManualCanvas canvas, String name) {
+        String[] words = name.trim().split("\\s+");
+        for (int i = 0; i < NAME_SCALES.length - 1; i++) {
+            NameLayout fit = wrap(canvas, words, NAME_SCALES[i], false);
+            if (fit != null) { return fit; }
+        }
+        return wrap(canvas, words, NAME_SCALES[NAME_SCALES.length - 1], true);
+    }
+
+    private static NameLayout wrap(ManualCanvas canvas, String[] words, float scale, boolean last) {
+        int maxWidth = Math.round(NAME_WIDTH / scale);
+        int maxLines = Math.min(NAME_LINES, (int) (CELL_H / (canvas.fontHeight() * scale)));
+        List<String> lines = new ArrayList<>();
+        boolean trimmed = false;
+        String current = "";
+        for (String word : words) {
+            if (canvas.stringWidth(word) > maxWidth) {
+                if (!last) { return null; }
+                word = canvas.trim(word, maxWidth);
+                trimmed = true;
+            }
+            String joined = current.isEmpty() ? word : current + " " + word;
+            if (current.isEmpty() || canvas.stringWidth(joined) <= maxWidth) { current = joined; }
+            else {
+                lines.add(current);
+                current = word;
+            }
+        }
+        lines.add(current);
+        if (lines.size() > maxLines) {
+            if (!last) { return null; }
+            String rest = String.join(" ", lines.subList(maxLines - 1, lines.size()));
+            lines = new ArrayList<>(lines.subList(0, maxLines - 1));
+            lines.add(canvas.trim(rest, maxWidth));
+            trimmed = true;
+        }
+        return new NameLayout(lines, scale, trimmed);
+    }
+
+    private record NameLayout(List<String> lines, float scale, boolean trimmed) {}
 
     private int cellAt(int sx, int sy, double mouseX, double mouseY) {
         int relX = (int) Math.floor(mouseX - sx - RIGHT_X);

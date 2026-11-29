@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -28,8 +29,21 @@ public final class ManualRecipes {
     private static final char TAG = '#';
     private static final char REFERENCE = '@';
     private static final Map<String, Optional<CraftingRecipe>> FOUND = new HashMap<>();
+    private static final Map<String, ItemStack> ICONS = new HashMap<>();
 
     private ManualRecipes() {}
+
+    public static ItemStack icon(@Nullable String reference) {
+        if (reference == null || reference.isEmpty()) { return ItemStack.EMPTY; }
+        return ICONS.computeIfAbsent(reference, ManualRecipes::readIcon);
+    }
+
+    private static ItemStack readIcon(String reference) {
+        if (reference.indexOf(REFERENCE) >= 0) { return stack(reference); }
+        ResourceLocation id = ResourceLocation.tryParse(reference);
+        Optional<Holder<Item>> holder = id == null ? Optional.empty() : ForgeRegistries.ITEMS.getHolder(id);
+        return holder.isEmpty() || holder.get().value() == Items.AIR ? ItemStack.EMPTY : new ItemStack(holder.get().value());
+    }
 
     public static String reference(ItemStack stack) {
         StringBuilder out = new StringBuilder().append(ForgeRegistries.ITEMS.getKey(stack.getItem())).append(REFERENCE);
@@ -48,7 +62,10 @@ public final class ManualRecipes {
         return FOUND.computeIfAbsent(argument, key -> Optional.ofNullable(search(key, manager, access))).orElse(null);
     }
 
-    public static void clear() { FOUND.clear(); }
+    public static void clear() {
+        FOUND.clear();
+        ICONS.clear();
+    }
 
     public static String label(String argument) {
         if (argument.indexOf(REFERENCE) < 0) { return argument; }

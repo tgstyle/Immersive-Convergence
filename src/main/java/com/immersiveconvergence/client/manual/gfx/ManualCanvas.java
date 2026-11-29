@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Optional;
 
 public final class ManualCanvas implements ICCanvas {
+    private static final float MIN_FIT_SCALE = 2F / 3F;
     private final Minecraft mc;
     private GuiGraphics graphics;
     private List<String> pending = new ArrayList<>();
@@ -65,6 +66,39 @@ public final class ManualCanvas implements ICCanvas {
     public static String trim(Font font, String text, int maxWidth) {
         if (font.width(text) <= maxWidth) { return text; }
         return text.substring(0, font.getSplitter().formattedIndexByWidth(text, Math.max(0, maxWidth - font.width("...")), Style.EMPTY)) + "...";
+    }
+
+    public void drawScaled(String text, float x, float y, float scale, int color) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.pose().scale(scale, scale, 1);
+        drawString(text, 0, 0, color);
+        graphics.pose().popPose();
+    }
+
+    public boolean drawFitted(String text, int x, int y, int width, int color) { return drawFitted(text, x, y, width, color, false); }
+
+    public void drawFittedCentered(String text, int centerX, int y, int width, int color) { drawFitted(text, centerX, y, width, color, true); }
+
+    private boolean drawFitted(String text, int anchor, int y, int width, int color, boolean centered) {
+        int full = stringWidth(text);
+        float scale = 1F;
+        String shown = text;
+        boolean trimmed = false;
+        if (full > width) {
+            scale = Math.max(MIN_FIT_SCALE, (float) width / full);
+            if (full * scale > width + 0.01F) {
+                shown = trim(text, (int) (width / scale));
+                trimmed = true;
+            }
+        }
+        if (scale == 1F) {
+            drawString(shown, centered ? anchor - full / 2 : anchor, y, color);
+            return false;
+        }
+        float drawnWidth = stringWidth(shown) * scale;
+        drawScaled(shown, centered ? anchor - drawnWidth / 2F : anchor, y + fontHeight() * (1F - scale) / 2F, scale, color);
+        return trimmed;
     }
 
     public void drawItemScaled(ItemStack stack, int x, int y, float scale) {

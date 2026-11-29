@@ -33,6 +33,7 @@ public final class CodeEntryDocuments {
 
     public static CodeContent build(String bookId, List<ICManualEntry> entries) {
         Map<String, ICManualCategory> categories = new LinkedHashMap<>();
+        Map<String, String> categoryIcons = new LinkedHashMap<>();
         Map<String, ManualDocument> documents = new LinkedHashMap<>();
         for (int i = 0; i < entries.size(); i++) {
             ICManualEntry entry = entries.get(i);
@@ -44,7 +45,10 @@ public final class CodeEntryDocuments {
                 continue;
             }
             categories.computeIfAbsent(category, id -> new ICManualCategory(id, CodeCategories.weight(entry.category()), ICON));
+            String icon = icon(entry);
+            if (icon != null) { categoryIcons.putIfAbsent(category, icon); }
         }
+        categoryIcons.forEach((id, icon) -> categories.computeIfPresent(id, (key, plain) -> new ICManualCategory(key, plain.order(), icon)));
         return new CodeContent(new ArrayList<>(categories.values()), documents);
     }
 
@@ -53,9 +57,22 @@ public final class CodeEntryDocuments {
         String id = entry.id();
         text.append(I18n.exists(ENTRY_KEY + id + ".name") ? I18n.get(ENTRY_KEY + id + ".name") : id).append('\n');
         if (I18n.exists(ENTRY_KEY + id + ".subtext")) { text.append("subtitle: ").append(I18n.get(ENTRY_KEY + id + ".subtext")).append('\n'); }
+        String icon = icon(entry);
+        if (icon != null) { text.append("icon: ").append(icon).append('\n'); }
         text.append("category: ").append(category).append("\norder: ").append(entry.order() + index).append("\n---");
         for (ICManualPage page : entry.pages()) { page(entry, page, text); }
         return text.append('\n').toString();
+    }
+
+    private static String icon(ICManualEntry entry) {
+        for (ICManualPage page : entry.pages()) {
+            if (page.kind() != ICManualPage.Kind.CRAFTING) { continue; }
+            for (Object argument : page.arguments()) {
+                if (argument instanceof ItemStack stack && !stack.isEmpty()) { return ManualRecipes.reference(stack); }
+            }
+            return null;
+        }
+        return null;
     }
 
     private static void page(ICManualEntry entry, ICManualPage page, StringBuilder text) {
