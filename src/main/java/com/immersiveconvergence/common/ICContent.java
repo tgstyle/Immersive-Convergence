@@ -15,6 +15,7 @@ import com.immersiveconvergence.common.blocks.tileentities.TileEntityCreativeEne
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityHeatCreative;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
+import com.immersiveconvergence.common.items.ManualItem;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 
 import net.minecraft.block.Block;
@@ -37,8 +38,10 @@ import java.util.List;
     public static ICBlockDevice blockDevice;
     public static ICBlockCreativeEnergySource creativeEnergySource;
     public static ICBlockMetalBarrel blockMetalBarrel;
+    public static ManualItem itemManual;
 
     public static void preInit() {
+        itemManual = new ManualItem(ICBlockContext.CONTEXT);
         blockDevice = new ICBlockDevice();
         registerTile(TileEntityRotorCreative.class);
         registerTile(TileEntityHeatCreative.class);

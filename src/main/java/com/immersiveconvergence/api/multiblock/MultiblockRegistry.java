@@ -1,10 +1,13 @@
 package com.immersiveconvergence.api.multiblock;
 
 import com.immersiveconvergence.api.bridge.ICBridges;
+import com.immersiveconvergence.api.manual.ICManualMultiblocks;
+import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.Loader;
@@ -22,6 +25,7 @@ import java.util.function.Predicate;
     public static <T extends ICMultiblock> T register(T multiblock) {
         MULTIBLOCKS.add(multiblock);
         if (immersiveEngineering()) { ICBridges.multiblock().register(multiblock); }
+        if (multiblock.getUniqueName().indexOf(':') > 0) { ICManualMultiblocks.register(new ResourceLocation(multiblock.getUniqueName()), ICMultiblockAdapter.adapt(multiblock)); }
         return multiblock;
     }
 

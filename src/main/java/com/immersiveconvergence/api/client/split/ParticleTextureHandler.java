@@ -19,8 +19,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,12 +32,12 @@ import java.util.Map;
     @SubscribeEvent public static void onModelBake(ModelBakeEvent event) {
         IRegistry<ModelResourceLocation, IBakedModel> registry = event.getModelRegistry();
         TextureMap atlas = Minecraft.getMinecraft().getTextureMapBlocks();
-        List<ModelResourceLocation> keys = new ArrayList<>();
+        Map<ModelResourceLocation, String> sprites = new LinkedHashMap<>();
         for (ModelResourceLocation mrl : registry.getKeys()) {
-            if (mrl.getVariant().contains("inventory") || spriteFor(mrl) == null) { continue; }
-            keys.add(mrl);
+            String sprite = mrl.getVariant().contains("inventory") ? null : spriteFor(mrl);
+            if (sprite != null) { sprites.put(mrl, sprite); }
         }
-        for (ModelResourceLocation mrl : keys) { registry.putObject(mrl, new ParticleModel(registry.getObject(mrl), atlas.getAtlasSprite(spriteFor(mrl)))); }
+        for (Map.Entry<ModelResourceLocation, String> entry : sprites.entrySet()) { registry.putObject(entry.getKey(), new ParticleModel(registry.getObject(entry.getKey()), atlas.getAtlasSprite(entry.getValue()))); }
     }
 
     @Nullable private static String spriteFor(ModelResourceLocation mrl) {

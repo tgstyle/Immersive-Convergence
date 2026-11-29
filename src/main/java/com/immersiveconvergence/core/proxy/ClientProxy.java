@@ -7,7 +7,9 @@ import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.client.IICOBJModelCallback;
 import com.immersiveconvergence.api.client.split.MultiblockTextureHandler;
 import com.immersiveconvergence.api.client.split.SplitModelHandler;
+import com.immersiveconvergence.api.manual.ICBook;
 import com.immersiveconvergence.api.manual.ICManual;
+import com.immersiveconvergence.api.manual.ICManualEvents;
 import com.immersiveconvergence.api.network.BinaryTileSyncMessage;
 import com.immersiveconvergence.api.network.MessageStopSound;
 import com.immersiveconvergence.api.network.TileSyncMessage;
@@ -16,6 +18,8 @@ import com.immersiveconvergence.client.ICModelSupport;
 import com.immersiveconvergence.client.IEModelSupport;
 import com.immersiveconvergence.client.event.ICClientEventHandler;
 import com.immersiveconvergence.client.gui.GuiRotorCreative;
+import com.immersiveconvergence.client.manual.ManualClientLoader;
+import com.immersiveconvergence.client.manual.ManualCommand;
 import com.immersiveconvergence.client.models.ICConnectionLoader;
 import com.immersiveconvergence.client.models.ModelConfigurableSides;
 import com.immersiveconvergence.client.renderer.IEParticleTextures;
@@ -31,10 +35,13 @@ import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelOpen;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEMultiblockRegistry;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualCompiler;
+import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -49,6 +56,8 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import net.minecraftforge.fml.relauncher.Side;
+
+import java.util.Objects;
 
 @SuppressWarnings("unused") @Mod.EventBusSubscriber(modid = ImmersiveConvergence.MODID, value = Side.CLIENT) public class ClientProxy extends CommonProxy {
 
@@ -72,12 +81,7 @@ import net.minecraftforge.fml.relauncher.Side;
 
     @Override public void loadComplete() {
         if (ICMods.immersivePetroleum()) { IPPumpjackSupport.bindRenderer(); }
-        ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
-        ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
-        if (ICBlockType_MetalBarrel.BARREL.enabled()) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
-        if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_OPEN.getMeta())), ICManual.text("openBarrel1")); }
-        if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICContent.blockMetalBarrel, 2, ICBlockType_MetalBarrel.BARREL_STEEL.getMeta()))); }
-        if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { ICManual.addEntry("metalBarrel", ICManual.CAT_GENERAL, ICManual.crafting("metalBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_METAL.getMeta()))); }
+        ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(manager -> ManualRegistry.get().reload());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST) public static void registerPetroleumModels(ModelRegistryEvent event) { if (ICMods.immersivePetroleum()) { IPPumpjackSupport.registerStateMapper(); } }
@@ -94,6 +98,11 @@ import net.minecraftforge.fml.relauncher.Side;
         if (ICMods.immersivePetroleum()) { SplitModelHandler.register("immersivepetroleum", "metal_multiblock_distillationtowerparent", null, "metal_multiblock", "distillation_tower", true, false, () -> IEMultiblockRegistry.get("IP:DistillationTower")); }
     }
 
+    private static int bookColor() {
+        ICBook book = ManualRegistry.get().book(ImmersiveConvergence.MODID);
+        return book == null ? 0xFFFFFF : book.color();
+    }
+
     @SubscribeEvent public static void registerModels(ModelRegistryEvent event) {
         for (Block block : ICContent.registeredICBlocks) {
             ResourceLocation loc = Block.REGISTRY.getNameForObject(block);
@@ -101,6 +110,7 @@ import net.minecraftforge.fml.relauncher.Side;
             if (ICModelSupport.isMetaBlock(block)) { ICModelSupport.registerMetaBlock(block, loc, blockItem); }
             else { ModelLoader.setCustomModelResourceLocation(blockItem, 0, new ModelResourceLocation(loc, "inventory")); }
         }
+        ModelLoader.setCustomModelResourceLocation(ICContent.itemManual, 0, new ModelResourceLocation(Objects.requireNonNull(ICContent.itemManual.getRegistryName()), "inventory"));
     }
 
     @Override public void init() {
@@ -109,9 +119,23 @@ import net.minecraftforge.fml.relauncher.Side;
         ImmersiveConvergence.packetHandler.registerMessage(MessageStopSound.HandlerClient.class, MessageStopSound.class, 1, Side.CLIENT);
         ImmersiveConvergence.packetHandler.registerMessage(BinaryTileSyncMessage.HandlerClient.class, BinaryTileSyncMessage.class, 3, Side.CLIENT);
         ImmersiveConvergence.packetHandler.registerMessage(BinaryTileSyncMessage.HandlerServer.class, BinaryTileSyncMessage.class, 3, Side.SERVER);
+        ICManual.registerBook(ICBook.builder(ImmersiveConvergence.MODID).title("manual.immersiveconvergence.title").landing("manual.immersiveconvergence.landing").color(0x8B4513).build());
+        Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICContent.itemManual);
+        ManualClientLoader.install();
+        if (IEManualCompiler.enabled()) { ICManualEvents.onReload(IEManualCompiler::compileAll); }
+        if (ICManual.ownBook()) { ManualCommand.install(); }
+        ManualRegistry.get().reload();
     }
 
-    @Override public void postInit() { super.postInit(); }
+    @Override public void postInit() {
+        super.postInit();
+        ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
+        ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
+        if (ICBlockType_MetalBarrel.BARREL.enabled()) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
+        if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_OPEN.getMeta())), ICManual.text("openBarrel1")); }
+        if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICContent.blockMetalBarrel, 2, ICBlockType_MetalBarrel.BARREL_STEEL.getMeta()))); }
+        if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { ICManual.addEntry("metalBarrel", ICManual.CAT_GENERAL, ICManual.crafting("metalBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_METAL.getMeta()))); }
+    }
 
     @Override public boolean isMultiplayerClient() { return !Minecraft.getMinecraft().isSingleplayer(); }
 

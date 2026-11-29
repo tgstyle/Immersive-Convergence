@@ -44,7 +44,7 @@ import java.util.List;
         if (event.getType() != RenderGameOverlayEvent.ElementType.TEXT) { return; }
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayer player = mc.player;
-        if (player == null || mc.objectMouseOver == null || mc.objectMouseOver.getBlockPos() == null) { return; }
+        if (player == null || mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != RayTraceResult.Type.BLOCK) { return; }
         TileEntity tile = player.world.getTileEntity(mc.objectMouseOver.getBlockPos());
         if (drawVoltmeter(event, player, tile)) { return; }
         if (!(tile instanceof IBlockOverlayText)) { return; }

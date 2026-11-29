@@ -1,10 +1,9 @@
 package com.immersiveconvergence.common.bridge;
 
 import com.immersiveconvergence.api.bridge.IICIntegrationBridge;
-import com.immersiveconvergence.api.manual.ICManualPage;
 import com.immersiveconvergence.common.IEIntegrationBridge;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEChatBridge;
-import com.immersiveconvergence.core.integration.immersiveengineering.IEManualBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualOpener;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -32,5 +31,5 @@ public final class ICIntegrationBridge implements IICIntegrationBridge {
 
     @Override public void sendServerNoSpamMessages(@Nonnull EntityPlayer player, @Nonnull ITextComponent... messages) { IEChatBridge.sendServerNoSpamMessages(player, messages); }
 
-    @Override public void addManualEntry(@Nonnull String name, @Nonnull String category, @Nonnull ICManualPage... pages) { IEManualBridge.addEntry(name, category, pages); }
+    @Override public void openManual(@Nullable String bookId, @Nullable String entryId, @Nullable String anchor) { IEManualOpener.open(bookId, entryId, anchor); }
 }

@@ -1,7 +1,5 @@
 package com.immersiveconvergence.api.bridge;
 
-import com.immersiveconvergence.api.manual.ICManualPage;
-
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.ITextComponent;
@@ -28,5 +26,5 @@ public interface IICIntegrationBridge {
 
     void sendServerNoSpamMessages(@Nonnull EntityPlayer player, @Nonnull ITextComponent... messages);
 
-    void addManualEntry(@Nonnull String name, @Nonnull String category, @Nonnull ICManualPage... pages);
+    void openManual(@Nullable String bookId, @Nullable String entryId, @Nullable String anchor);
 }
