@@ -32,6 +32,7 @@ public final class ManualRecipes {
     private static final char SEPARATOR = '@';
     private static final char COMPONENTS = '#';
     private static final Map<String, Optional<CraftingRecipe>> FOUND = new HashMap<>();
+    private static final Map<String, ItemStack> ICONS = new HashMap<>();
 
     private ManualRecipes() {}
 
@@ -54,7 +55,22 @@ public final class ManualRecipes {
         return FOUND.computeIfAbsent(argument, key -> Optional.ofNullable(search(key, manager, registries))).orElse(null);
     }
 
-    public static void clear() { FOUND.clear(); }
+    public static void clear() {
+        FOUND.clear();
+        ICONS.clear();
+    }
+
+    public static ItemStack icon(@Nullable String reference, Supplier<HolderLookup.Provider> registries) {
+        if (reference == null || reference.isEmpty()) { return ItemStack.EMPTY; }
+        return ICONS.computeIfAbsent(reference, key -> readIcon(key, registries));
+    }
+
+    private static ItemStack readIcon(String reference, Supplier<HolderLookup.Provider> registries) {
+        if (reference.indexOf(SEPARATOR) >= 0) { return stack(reference, registries.get()); }
+        ResourceLocation id = ResourceLocation.tryParse(reference);
+        Optional<Item> item = id == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(id);
+        return item.map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
 
     public static String label(String argument, HolderLookup.Provider registries) {
         if (argument.indexOf(SEPARATOR) < 0) { return argument; }

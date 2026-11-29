@@ -111,8 +111,8 @@ public final class PageRenderer {
         String subtitle = item.subtitle();
         boolean hasSubtitle = subtitle != null && !subtitle.isEmpty();
         int titleY = hasSubtitle ? y + 4 : y + (PageGeometry.TITLE_BOX_H - canvas.fontHeight()) / 2;
-        canvas.drawCentered(canvas.trim("§l" + title, PAGE_W - 8), x + PAGE_W / 2, titleY, ManualColors.TEXT);
-        if (hasSubtitle) { canvas.drawCentered(canvas.trim(subtitle, PAGE_W - 8), x + PAGE_W / 2, y + 13, ManualColors.DIM); }
+        canvas.drawFittedCentered("§l" + title, x + PAGE_W / 2, titleY, PAGE_W - 8, ManualColors.TEXT);
+        if (hasSubtitle) { canvas.drawFittedCentered(subtitle, x + PAGE_W / 2, y + 13, PAGE_W - 8, ManualColors.DIM); }
         painter.blit(ManualTextures.TITLE_SEPARATOR, x + (PAGE_W - ManualTextures.TITLE_SEPARATOR.w()) / 2, y + PageGeometry.TITLE_BOX_H);
         if (!entry.enabled()) {
             painter.blit(ManualTextures.STATUS_DISABLED, x + 105, y + 2);

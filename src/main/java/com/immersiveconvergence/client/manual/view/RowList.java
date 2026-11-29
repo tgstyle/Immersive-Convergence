@@ -1,12 +1,13 @@
 package com.immersiveconvergence.client.manual.view;
 
-import com.immersiveconvergence.client.manual.ManualText;
+import com.immersiveconvergence.client.manual.CodeEntryDocuments;
 import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
 import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.nav.RowPager;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +28,7 @@ public final class RowList {
         public String sublabel;
         public String tooltip;
         private int hitStart, hitEnd;
+        private boolean labelTrimmed;
 
         public Row(String label, String iconItem, SpreadRef target) {
             this.label = label;
@@ -90,8 +92,10 @@ public final class RowList {
 
     public List<String> tooltip(int sx, int sy, int spread, int mouseX, int mouseY) {
         int index = rowAt(sx, sy, spread, mouseX, mouseY);
-        if (index < 0 || rows.get(index).tooltip == null) { return Collections.emptyList(); }
-        return Collections.singletonList(rows.get(index).tooltip);
+        if (index < 0) { return Collections.emptyList(); }
+        Row row = rows.get(index);
+        if (row.tooltip != null) { return Collections.singletonList(row.tooltip); }
+        return row.labelTrimmed ? Collections.singletonList(row.label) : Collections.emptyList();
     }
 
     private int rowAt(int sx, int sy, int spread, double mouseX, double mouseY) {
@@ -112,12 +116,12 @@ public final class RowList {
             for (int bar = 0; bar < rowHeight; bar += 9) { ctx.painter().blit(ManualTextures.ROW_HOVER, x, y + bar); }
         }
         drawIcon(c, row.iconItem, x + 1, y + 1);
-        c.drawString(c.trim(row.label, TEXT_W), x + TEXT_X, y + 1, ManualColors.TEXT);
+        row.labelTrimmed = c.drawFitted(row.label, x + TEXT_X, y + 1, TEXT_W, ManualColors.TEXT);
         if (row.sublabel != null && rowHeight > 9) { drawSublabel(c, row, x + TEXT_X, y + 10); }
     }
 
     private static void drawIcon(ManualCanvas c, String iconItem, int x, int y) {
-        ItemStack stack = ManualText.stack(iconItem);
+        ItemStack stack = ManualRecipes.icon(iconItem, CodeEntryDocuments::registries);
         if (!stack.isEmpty()) { c.drawItemScaled(stack, x, y, 0.5F); }
     }
 

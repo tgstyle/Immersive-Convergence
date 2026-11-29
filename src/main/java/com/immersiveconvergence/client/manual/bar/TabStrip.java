@@ -1,6 +1,7 @@
 package com.immersiveconvergence.client.manual.bar;
 
 import com.immersiveconvergence.api.manual.ICManualCategory;
+import com.immersiveconvergence.client.manual.CodeEntryDocuments;
 import com.immersiveconvergence.client.manual.ManualText;
 import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
@@ -8,6 +9,7 @@ import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.client.manual.view.ManualContext;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -144,7 +146,7 @@ public final class TabStrip {
     }
 
     private void drawIcon(ManualCanvas c, ICManualCategory category, int x, int y) {
-        ItemStack stack = ManualText.stack(category.icon());
+        ItemStack stack = ManualRecipes.icon(category.icon(), CodeEntryDocuments::registries);
         if (!stack.isEmpty()) {
             c.drawItem(stack, x, y);
             return;
