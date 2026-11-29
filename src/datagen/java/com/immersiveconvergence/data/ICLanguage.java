@@ -64,9 +64,9 @@ public class ICLanguage extends LanguageProvider {
         add("chat.immersiveconvergence.info.wire.unloaded", "The wire's path or its other end is not loaded");
         add("chat.immersiveconvergence.info.wire.wrongCable", "This fitting does not take this wire");
         add("chat.immersiveconvergence.info.wire.wrongDimension", "The other end of this wire is in another dimension");
-        add(ICItems.MANUAL.get(), "Immersive Convergence Handbook");
-        add("manual.immersiveconvergence.title", "Immersive Convergence Handbook");
-        add("manual.immersiveconvergence.landing", "Welcome to the Immersive Convergence handbook.");
+        add(ICItems.MANUAL.get(), "Immersive Manual");
+        add("manual.immersiveconvergence.title", "Immersive Manual");
+        add("manual.immersiveconvergence.landing", "Welcome to the Immersive Manual.");
         add("manual.immersiveconvergence.category.general", "General");
         add("manual.immersiveconvergence.category.construction", "Construction");
         add("manual.immersiveconvergence.category.energy", "Energy");
@@ -94,7 +94,7 @@ public class ICLanguage extends LanguageProvider {
         add("manual.ui.link.dead", "Dead link");
         add("manual.ui.widget.missing", "%s");
         add("manual.ui.page", "%d / %d");
-        add("manual.ui.nobook", "No handbook found");
+        add("manual.ui.nobook", "No manual found");
         add("manual.widget.box.tip", "Tip");
         add("manual.widget.box.warning", "Warning");
         add("manual.widget.image.missing", "Image not found");
