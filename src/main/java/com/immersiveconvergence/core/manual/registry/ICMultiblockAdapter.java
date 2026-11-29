@@ -4,6 +4,7 @@ import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.api.manual.ICManualMultiblock;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
+import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
 import com.immersiveconvergence.api.multiblock.client.ClientMultiblocks;
 import com.immersiveconvergence.api.multiblock.util.MultiblockItemUtils;
 
@@ -63,6 +64,8 @@ public final class ICMultiblockAdapter {
         }
 
         @Override public float scale() { return wrapped.getManualScale(); }
+
+        @Nullable @Override public BlockPos triggerPos() { return wrapped instanceof TemplateMultiblock template ? template.getTriggerOffset() : null; }
 
         private Vec3i size() {
             Level level = level();

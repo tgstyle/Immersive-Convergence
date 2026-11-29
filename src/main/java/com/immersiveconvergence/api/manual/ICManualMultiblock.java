@@ -1,7 +1,9 @@
 package com.immersiveconvergence.api.manual;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 public interface ICManualMultiblock {
@@ -18,4 +20,6 @@ public interface ICManualMultiblock {
     List<ICManualMaterial> materials();
 
     float scale();
+
+    @Nullable default BlockPos triggerPos() { return null; }
 }

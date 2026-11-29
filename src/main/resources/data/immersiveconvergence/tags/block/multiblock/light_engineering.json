@@ -1,1 +1,1 @@
-{"replace": false, "values": [{"id": "immersiveengineering:light_engineering", "required": false}, {"id": "immersivefabrication:light_engineering", "required": false}]}
+{"replace": false, "values": [{"id": "immersiveengineering:light_engineering", "required": false}, {"id": "immersivefabrication:light_fabrication", "required": false}]}

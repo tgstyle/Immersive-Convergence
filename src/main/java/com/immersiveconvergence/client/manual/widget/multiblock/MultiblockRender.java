@@ -4,6 +4,7 @@ import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.api.manual.ICManualMultiblock;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
 import com.immersiveconvergence.api.multiblock.client.ClientMultiblocks;
+import com.immersiveconvergence.client.ICManualHighlight;
 import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
 import com.immersiveconvergence.core.manual.multiblock.ViewState;
 import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
@@ -11,6 +12,7 @@ import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -21,6 +23,7 @@ import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
@@ -75,6 +78,8 @@ public final class MultiblockRender {
     private void drawBlocks(StructureAccess access, ViewState state, ICManualMultiblock mb, @Nullable ICManualMaterial highlighted, PoseStack stack, MultiBufferSource.BufferSource buffers) {
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         RandomSource random = RandomSource.create(42L);
+        BlockPos trigger = state.formed() ? null : mb.triggerPos();
+        boolean volume = false;
         access.view(state, highlighted);
         for (int by = 0; by < mb.sizeY(); by++) {
             for (int bx = 0; bx < mb.sizeX(); bx++) {
@@ -82,15 +87,22 @@ public final class MultiblockRender {
                     pos.set(bx, by, bz);
                     BlockState blockState = access.structureState(pos);
                     if (blockState.isAir() || access.hidden(bx, by, bz)) { continue; }
+                    boolean isTrigger = pos.equals(trigger);
+                    if (isTrigger && !Block.isShapeFullBlock(blockState.getShape(access, pos))) { volume = true; }
                     BakedModel model = dispatcher.getBlockModel(blockState);
                     stack.pushPose();
                     stack.translate(bx, by, bz);
                     for (RenderType type : model.getRenderTypes(blockState, random, ModelData.EMPTY)) {
-                        dispatcher.renderBatched(blockState, pos, access, stack, buffers.getBuffer(type), true, random, ModelData.EMPTY, type);
+                        VertexConsumer consumer = buffers.getBuffer(type);
+                        dispatcher.renderBatched(blockState, pos, access, stack, isTrigger ? ICManualHighlight.tint(consumer) : consumer, true, random, ModelData.EMPTY, type);
                     }
                     stack.popPose();
                 }
             }
+        }
+        if (volume) {
+            buffers.endBatch();
+            ICManualHighlight.drawVolume(stack, buffers, trigger);
         }
     }
 
