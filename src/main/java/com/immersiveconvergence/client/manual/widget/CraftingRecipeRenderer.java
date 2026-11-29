@@ -5,6 +5,7 @@ import com.immersiveconvergence.api.manual.client.ICLayout;
 import com.immersiveconvergence.api.manual.client.ICRecipeFrame;
 import com.immersiveconvergence.api.manual.client.ICRecipeRenderer;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -12,11 +13,9 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.crafting.IShapedRecipe;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -43,9 +42,9 @@ public class CraftingRecipeRenderer implements ICRecipeRenderer {
 
     @Override
     public void render(ICCanvas canvas, ICLayout layout, String recipeId, int x, int y, int mouseX, int mouseY) {
-        IRecipe recipe = CraftingManager.REGISTRY.getObject(new ResourceLocation(recipeId));
+        IRecipe recipe = ManualRecipes.find(recipeId);
         if (recipe == null || recipe.getRecipeOutput().isEmpty()) {
-            missing(canvas, x, y, recipeId);
+            missing(canvas, x, y, ManualRecipes.label(recipeId));
             return;
         }
         long second = System.currentTimeMillis() / 1000;

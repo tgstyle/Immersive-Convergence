@@ -12,9 +12,9 @@ import com.immersiveconvergence.core.manual.format.ManualParser;
 import com.immersiveconvergence.core.manual.registry.CodeCategories;
 import com.immersiveconvergence.core.manual.registry.CodeContent;
 import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.client.resources.I18n;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
@@ -89,7 +89,7 @@ public final class CodeEntryDocuments {
     }
 
     private static void crafting(ICManualEntry entry, Object argument, StringBuilder text) {
-        if (argument instanceof ItemStack) { text.append(BREAK).append("{recipe crafting ").append(Item.REGISTRY.getNameForObject(((ItemStack) argument).getItem())).append('}'); }
+        if (argument instanceof ItemStack) { text.append(BREAK).append("{recipe crafting ").append(ManualRecipes.reference((ItemStack) argument)).append('}'); }
         else { ICLogger.warn("Manual entry " + entry.id() + " has a crafting argument that is not an item stack: " + argument); }
     }
 
