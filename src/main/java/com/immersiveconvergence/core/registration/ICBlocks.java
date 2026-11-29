@@ -86,7 +86,7 @@ public class ICBlocks {
             p -> new BarrelSteelBlock(BarrelSteelBlockEntity::new, p)
     ) : null;
 
-    @Nullable public static final ICBlockEntry<BarrelMetalBlock> BARREL_METAL = ICCommonConfig.barrelEnabled("metal") ? new ICBlockEntry<>(
+    @Nullable public static final ICBlockEntry<BarrelMetalBlock> BARREL_METAL = ICCommonConfig.metalBarrelEnabled() ? new ICBlockEntry<>(
             "barrel_metal",
             BARREL_PROPERTIES,
             p -> new BarrelMetalBlock(BarrelMetalBlockEntity::new, p)

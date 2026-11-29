@@ -114,9 +114,9 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
                 .gameRestart()
                 .define("barrel_steel_enable", true);
         BUILDER
-                .comment("Whether the Metal Barrel is registered. When false it is not registered at all, and a placed Metal Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
                 .gameRestart()
-                .define("barrel_metal_enable", true);
+                .defineEnum("barrel_metal_registration", RegistrationMode.AUTO);
         BARREL_CREATIVE_OUTPUT_AMOUNT = BUILDER
                 .comment("How much fluid the Creative Barrel offers each neighbor per tick. Default 2147483647.")
                 .defineInRange("barrel_creative_outputAmount", Integer.MAX_VALUE, 1, Integer.MAX_VALUE);
@@ -155,16 +155,24 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
-    public static boolean creativeEnergySourceEnabled() {
+    private static boolean registers(String path) {
         if (DatagenModLoader.isRunningDataGen()) {
             return true;
         }
-        String mode = ICMods.earlyValue(ICLib.MODID + "-common.toml", "creative.energySource", RegistrationMode.AUTO.name());
+        String mode = ICMods.earlyValue(ICLib.MODID + "-common.toml", path, RegistrationMode.AUTO.name());
         return switch (Enums.getIfPresent(RegistrationMode.class, mode).or(RegistrationMode.AUTO)) {
             case TRUE -> true;
             case FALSE -> false;
             case AUTO -> !ICMods.immersiveEngineering();
         };
+    }
+
+    public static boolean creativeEnergySourceEnabled() {
+        return registers("creative.energySource");
+    }
+
+    public static boolean metalBarrelEnabled() {
+        return registers("blocks.barrels.barrel_metal_registration");
     }
 
     public static boolean barrelEnabled(String type) { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "blocks.barrels.barrel_" + type + "_enable", true); }
