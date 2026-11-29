@@ -92,6 +92,12 @@ public final class ManualCanvas implements ICCanvas {
     }
 
     @Override
+    public void drawItemDecorations(ItemStack stack, int x, int y) {
+        graphics.renderItemDecorations(font(), stack, x, y);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+    }
+
+    @Override
     public void drawString(String text, int x, int y, int color) { graphics.drawString(font(), text, x, y, color, false); }
 
     @Override

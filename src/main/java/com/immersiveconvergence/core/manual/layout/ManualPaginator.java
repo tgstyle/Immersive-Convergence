@@ -17,7 +17,12 @@ public final class ManualPaginator {
     }
 
     public static PaginatedEntry paginate(ManualDocument doc, FontMetrics metrics, WidgetSizer sizer, boolean hasSeeAlso, int seeRowLines, Function<ManualSpan, String> display) {
-        Run run = new Run(doc, metrics, sizer, display);
+        PaginatedEntry whole = run(doc, metrics, sizer, hasSeeAlso, seeRowLines, display, PageGeometry.PAGE_HEIGHT);
+        return whole.spreadCount() > 1 ? run(doc, metrics, sizer, hasSeeAlso, seeRowLines, display, PageGeometry.NAV_TOP_PX) : whole;
+    }
+
+    private static PaginatedEntry run(ManualDocument doc, FontMetrics metrics, WidgetSizer sizer, boolean hasSeeAlso, int seeRowLines, Function<ManualSpan, String> display, int limit) {
+        Run run = new Run(doc, metrics, sizer, display, limit);
         run.layout();
         return run.finish(hasSeeAlso, seeRowLines);
     }
@@ -46,6 +51,7 @@ public final class ManualPaginator {
         private final WidgetSizer sizer;
         private final Function<ManualSpan, String> display;
         private final List<ManualBlock> blocks;
+        private final int limit;
         private final List<ManualPage> pages = new ArrayList<>();
         private final Map<String, Integer> anchors = new LinkedHashMap<>();
         private int page;
@@ -53,7 +59,8 @@ public final class ManualPaginator {
         private boolean fresh;
         private int prevBelow = NO_GAP;
 
-        Run(ManualDocument doc, FontMetrics metrics, WidgetSizer sizer, Function<ManualSpan, String> display) {
+        Run(ManualDocument doc, FontMetrics metrics, WidgetSizer sizer, Function<ManualSpan, String> display, int limit) {
+            this.limit = limit;
             this.doc = doc;
             this.metrics = metrics;
             this.sizer = sizer;
@@ -89,7 +96,7 @@ public final class ManualPaginator {
             }
             else if (seeRowLines > 0) {
                 ManualPage last = pages.get(pages.size() - 1);
-                if (last.usedHeight() + PageGeometry.WIDGET_ABOVE_PX + PageGeometry.LINE_HEIGHT * seeRowLines <= PageGeometry.PAGE_HEIGHT) { last.seeRow(last.usedHeight() + PageGeometry.WIDGET_ABOVE_PX); }
+                if (last.usedHeight() + PageGeometry.WIDGET_ABOVE_PX + PageGeometry.LINE_HEIGHT * seeRowLines <= limit) { last.seeRow(last.usedHeight() + PageGeometry.WIDGET_ABOVE_PX); }
             }
             return new PaginatedEntry(pages, anchors);
         }
@@ -122,7 +129,7 @@ public final class ManualPaginator {
             int start = 0;
             while (start < total) {
                 int top = y + gapBefore(block.kind());
-                int fit = Math.max(0, (PageGeometry.PAGE_HEIGHT - top) / PageGeometry.LINE_HEIGHT);
+                int fit = Math.max(0, (limit - top) / PageGeometry.LINE_HEIGHT);
                 int remaining = total - start;
                 int take = remaining;
                 if (remaining > fit) {
@@ -164,36 +171,36 @@ public final class ManualPaginator {
 
         private boolean headingFits(int index, int height) {
             int end = y + gapBefore(ManualBlock.Kind.HEADING) + height;
-            if (end > PageGeometry.PAGE_HEIGHT) { return false; }
+            if (end > limit) { return false; }
             if (index + 1 >= blocks.size()) { return true; }
             ManualBlock next = blocks.get(index + 1);
             if (next.kind() == ManualBlock.Kind.WIDGET) {
                 int widgetHeight = sizer.height(next.widget(), next.body());
                 if (widgetHeight == WidgetSizer.FULL_PAGE || widgetHeight == WidgetSizer.SPREAD) { return true; }
                 int widgetTop = end + PageGeometry.gap(PageGeometry.HEADING_BELOW_PX, PageGeometry.WIDGET_ABOVE_PX);
-                return WidgetPlacer.place(widgetHeight, page, widgetTop).page() == page;
+                return WidgetPlacer.place(widgetHeight, page, widgetTop, limit).page() == page;
             }
             int keep = Math.min(PageGeometry.HEADING_KEEP_LINES, lines(next).size());
             if (keep == 0) { return true; }
             int gap = PageGeometry.gap(PageGeometry.HEADING_BELOW_PX, above(next.kind()));
-            return end + gap + keep * PageGeometry.LINE_HEIGHT <= PageGeometry.PAGE_HEIGHT;
+            return end + gap + keep * PageGeometry.LINE_HEIGHT <= limit;
         }
 
         private void placeWidget(int index, ManualBlock block) {
             int heightPx = sizer.height(block.widget(), block.body());
             int top = y + gapBefore(ManualBlock.Kind.WIDGET);
-            WidgetPlacer.Placement placed = WidgetPlacer.place(heightPx, page, top);
+            WidgetPlacer.Placement placed = WidgetPlacer.place(heightPx, page, top, limit);
             ensure(placed.page());
             if (heightPx == WidgetSizer.SPREAD) { ensure(placed.page() + 1); }
             if (placed.reserveRightBlank()) { pages.get(page + 1).reserveBlank(); }
             pages.get(placed.page()).add(PageItem.widget(placed.y(), placed.height(), index, block.widget(), block.body()));
             if (heightPx == WidgetSizer.FULL_PAGE) {
                 page = placed.page();
-                y = PageGeometry.PAGE_HEIGHT;
+                y = limit;
             }
             else if (heightPx == WidgetSizer.SPREAD) {
                 page = placed.page() + 1;
-                y = PageGeometry.PAGE_HEIGHT;
+                y = limit;
             }
             else {
                 page = placed.page();

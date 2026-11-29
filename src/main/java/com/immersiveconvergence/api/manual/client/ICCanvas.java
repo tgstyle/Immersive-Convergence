@@ -10,6 +10,8 @@ public interface ICCanvas {
 
     void drawItem(ItemStack stack, int x, int y);
 
+    void drawItemDecorations(ItemStack stack, int x, int y);
+
     void drawString(String text, int x, int y, int color);
 
     void drawWrapped(String text, int x, int y, int width, int color);
