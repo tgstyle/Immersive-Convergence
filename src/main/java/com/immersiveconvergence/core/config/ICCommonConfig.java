@@ -1,6 +1,7 @@
 package com.immersiveconvergence.core.config;
 
 import com.immersiveconvergence.ImmersiveConvergence;
+import com.immersiveconvergence.api.ICMods;
 
 import net.minecraftforge.common.config.Config;
 
@@ -17,7 +18,17 @@ import net.minecraftforge.common.config.Config;
 
     public enum DisassemblyMode { PROCESS_QUEUE, TEMPLATE_BLOCKS }
 
-    public enum RegistrationMode { AUTO, TRUE, FALSE }
+    public enum RegistrationMode {
+        AUTO, TRUE, FALSE;
+
+        public boolean registers() {
+            switch (this) {
+                case TRUE: { return true; }
+                case FALSE: { return false; }
+                default: { return !ICMods.immersiveEngineering(); }
+            }
+        }
+    }
 
     public static class Blocks {
         public static Barrels barrels = new Barrels();
@@ -26,7 +37,7 @@ import net.minecraftforge.common.config.Config;
             @Config.Comment({"Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_creative_enable = true;
             @Config.Comment({"Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_open_enable = true;
             @Config.Comment({"Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_steel_enable = true;
-            @Config.Comment({"Whether the Metal Barrel is registered. When false it is not registered at all, and a placed Metal Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_metal_enable = true;
+            @Config.Comment({"Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads [Default=AUTO]"}) @Config.RequiresMcRestart public RegistrationMode barrel_metal_registration = RegistrationMode.AUTO;
             @Config.Comment({"How much fluid the Creative Barrel offers each neighbor per tick [Default=2147483647]"}) public int barrel_creative_outputAmount = Integer.MAX_VALUE;
             @Config.Comment({"The capacity of the tank for the Open Barrel [Default=12000]"}) public int barrel_open_tankSize = 12000;
             @Config.Comment({"How fast can the Open Barrel push fluids out, in mB [Default=1000]"}) public int barrel_open_transferSpeed = 1000;

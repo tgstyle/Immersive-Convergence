@@ -2,7 +2,6 @@ package com.immersiveconvergence.common;
 
 import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.ICIntegration;
-import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.multiblock.ICBlockTags;
 import com.immersiveconvergence.common.blocks.ICBlockCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.ICBlockDevice;
@@ -51,7 +50,7 @@ import java.util.List;
         if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { registerTile(TileEntityBarrelSteel.class); }
         if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { registerTile(TileEntityBarrelMetal.class); }
         ICIntegration.putManualInt("barrel_creative_outputAmount", ICCommonConfig.Blocks.barrels.barrel_creative_outputAmount);
-        if (creativeEnergySourceEnabled()) {
+        if (ICCommonConfig.creative.energySource.registers()) {
             creativeEnergySource = new ICBlockCreativeEnergySource();
             registerTile(TileEntityCreativeEnergySource.class);
         }
@@ -59,14 +58,6 @@ import java.util.List;
 
     public static void registerOres() {
         if (ICBlockType_MetalBarrel.BARREL_METAL.enabled()) { OreDictionary.registerOre(ICBlockTags.BARREL_METAL, new ItemStack(blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_METAL.getMeta())); }
-    }
-
-    private static boolean creativeEnergySourceEnabled() {
-        switch (ICCommonConfig.creative.energySource) {
-            case TRUE: { return true; }
-            case FALSE: { return false; }
-            default: { return !ICMods.immersiveEngineering(); }
-        }
     }
 
     private static void registerTile(Class<? extends TileEntity> tile) {
