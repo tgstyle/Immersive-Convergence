@@ -5,18 +5,16 @@ import com.immersiveconvergence.api.manual.client.ICLayout;
 import com.immersiveconvergence.api.manual.client.ICRecipeFrame;
 import com.immersiveconvergence.api.manual.client.ICRecipeRenderer;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.ArrayList;
@@ -30,8 +28,6 @@ public class CraftingRecipeRenderer implements ICRecipeRenderer {
     private static final int MISSING_TOP = 8;
     private static final int MISSING_WIDTH = 100;
     private static final int MISSING_LINE = 9;
-    private static final int COUNT_RIGHT = 17;
-    private static final int COUNT_TOP = 9;
     private final boolean small;
 
     public CraftingRecipeRenderer(boolean small) { this.small = small; }
@@ -44,11 +40,10 @@ public class CraftingRecipeRenderer implements ICRecipeRenderer {
 
     @Override
     public void render(ICCanvas canvas, ICLayout layout, String recipeId, int x, int y, int mouseX, int mouseY) {
-        ResourceLocation id = ResourceLocation.tryParse(recipeId);
         Minecraft mc = Minecraft.getInstance();
-        Recipe<?> found = id == null || mc.level == null ? null : mc.level.getRecipeManager().byKey(id).map(RecipeHolder::value).orElse(null);
-        if (!(found instanceof CraftingRecipe recipe) || recipe.getResultItem(mc.level.registryAccess()).isEmpty()) {
-            missing(canvas, x, y, recipeId);
+        CraftingRecipe recipe = mc.level == null ? null : ManualRecipes.find(recipeId, mc.level.getRecipeManager(), mc.level.registryAccess());
+        if (recipe == null || recipe.getResultItem(mc.level.registryAccess()).isEmpty()) {
+            missing(canvas, x, y, mc.level == null ? recipeId : ManualRecipes.label(recipeId, mc.level.registryAccess()));
             return;
         }
         ItemStack output = recipe.getResultItem(mc.level.registryAccess());
@@ -116,10 +111,7 @@ public class CraftingRecipeRenderer implements ICRecipeRenderer {
 
     public static void stack(ICCanvas canvas, ItemStack stack, int x, int y, int mouseX, int mouseY) {
         canvas.drawItem(stack, x, y);
-        if (stack.getCount() > 1) {
-            String count = String.valueOf(stack.getCount());
-            canvas.drawString(count, x + COUNT_RIGHT - canvas.stringWidth(count), y + COUNT_TOP, 0xFFFFFF);
-        }
+        canvas.drawItemDecorations(stack, x, y);
         if (mouseX >= x && mouseX < x + ITEM_SIZE && mouseY >= y && mouseY < y + ITEM_SIZE) {
             Minecraft mc = Minecraft.getInstance();
             List<String> lines = new ArrayList<>();

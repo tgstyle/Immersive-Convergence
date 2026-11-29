@@ -9,9 +9,13 @@ import com.immersiveconvergence.core.manual.format.ManualDocument;
 import com.immersiveconvergence.core.manual.format.ManualParser;
 import com.immersiveconvergence.core.manual.registry.CodeCategories;
 import com.immersiveconvergence.core.manual.registry.CodeContent;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -83,8 +87,13 @@ public final class CodeEntryDocuments {
     }
 
     private static void crafting(ICManualEntry entry, Object argument, StringBuilder text) {
-        if (argument instanceof ItemStack stack) { text.append(BREAK).append("{recipe crafting ").append(BuiltInRegistries.ITEM.getKey(stack.getItem())).append('}'); }
+        if (argument instanceof ItemStack stack) { text.append(BREAK).append("{recipe crafting ").append(ManualRecipes.reference(stack, CodeEntryDocuments::registries)).append('}'); }
         else { ICLib.IC_LOGGER.warn("Manual entry {} has a crafting argument that is not an item stack: {}", entry.id(), argument); }
+    }
+
+    private static HolderLookup.Provider registries() {
+        ClientLevel level = Minecraft.getInstance().level;
+        return level == null ? VanillaRegistries.createLookup() : level.registryAccess();
     }
 
     private static void image(String argument, StringBuilder text) {

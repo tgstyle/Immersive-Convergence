@@ -22,6 +22,7 @@ import com.immersiveconvergence.client.util.IEWireClientView;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualCompiler;
 import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.manual.registry.ManualRecipes;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
@@ -44,6 +45,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -69,6 +71,8 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
             MultiblockDataLoader.onReload(() -> Minecraft.getInstance().execute(() -> ManualRegistry.get().reload()));
         });
     }
+
+    @SubscribeEvent public static void onRecipesUpdated(RecipesUpdatedEvent event) { ManualRecipes.clear(); }
 
     @SubscribeEvent public static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(ICLib.rl("conf_sides"), ConfigurableSidesModel.Loader.INSTANCE);
