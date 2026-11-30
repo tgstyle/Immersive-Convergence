@@ -1,8 +1,10 @@
 package com.immersiveconvergence.client.manual.view;
 
+import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
 import com.immersiveconvergence.client.manual.gfx.ManualTextures;
+import com.immersiveconvergence.client.manual.widget.multiblock.MaterialList;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.nav.RowPager;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
@@ -21,11 +23,12 @@ public final class RowList {
     public static final int FOOT_Y = TOP_Y + PAGE_H - FOOTER_H + 3;
 
     public static final class Row {
-        public final String label;
-        public final String iconItem;
         public final SpreadRef target;
         public String sublabel;
         public String tooltip;
+        private final String label;
+        private final String iconItem;
+        private final ICManualMaterial material;
         private int hitStart, hitEnd;
         private boolean labelTrimmed;
 
@@ -33,7 +36,21 @@ public final class RowList {
             this.label = label;
             this.iconItem = iconItem;
             this.target = target;
+            this.material = null;
         }
+
+        public Row(ICManualMaterial material) {
+            this.label = null;
+            this.iconItem = null;
+            this.target = null;
+            this.material = material;
+        }
+
+        private String text() { return material == null ? label : material.count() + "x " + MaterialList.current(material).getHoverName().getString(); }
+
+        private ItemStack icon() { return material == null ? ManualRecipes.icon(iconItem) : MaterialList.current(material); }
+
+        private String tip() { return material == null ? tooltip : MaterialList.current(material).getHoverName().getString(); }
 
         public Row sub(String s) {
             sublabel = s;
@@ -93,8 +110,9 @@ public final class RowList {
         int index = rowAt(sx, sy, spread, mouseX, mouseY);
         if (index < 0) { return Collections.emptyList(); }
         Row row = rows.get(index);
-        if (row.tooltip != null) { return Collections.singletonList(row.tooltip); }
-        return row.labelTrimmed ? Collections.singletonList(row.label) : Collections.emptyList();
+        String tip = row.tip();
+        if (tip != null) { return Collections.singletonList(tip); }
+        return row.labelTrimmed ? Collections.singletonList(row.text()) : Collections.emptyList();
     }
 
     private int rowAt(int sx, int sy, int spread, double mouseX, double mouseY) {
@@ -114,13 +132,12 @@ public final class RowList {
         if (hovered) {
             for (int bar = 0; bar < rowHeight; bar += 9) { ctx.painter().blit(ManualTextures.ROW_HOVER, x, y + bar); }
         }
-        drawIcon(c, row.iconItem, x + 1, y + 1);
-        row.labelTrimmed = c.drawFitted(row.label, x + TEXT_X, y + 1, TEXT_W, ManualColors.TEXT);
+        drawIcon(c, row.icon(), x + 1, y + 1);
+        row.labelTrimmed = c.drawFitted(row.text(), x + TEXT_X, y + 1, TEXT_W, ManualColors.TEXT);
         if (row.sublabel != null && rowHeight > 9) { drawSublabel(c, row, x + TEXT_X, y + 10); }
     }
 
-    private static void drawIcon(ManualCanvas c, String iconItem, int x, int y) {
-        ItemStack stack = ManualRecipes.icon(iconItem);
+    private static void drawIcon(ManualCanvas c, ItemStack stack, int x, int y) {
         if (!stack.isEmpty()) { c.drawItemScaled(stack, x, y, 0.5F); }
     }
 

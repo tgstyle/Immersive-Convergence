@@ -3,7 +3,7 @@ package com.immersiveconvergence.core.manual.nav;
 import java.util.Objects;
 
 public final class SpreadRef {
-    public enum Kind { LANDING, CATEGORY, INDEX, ENTRY, SEARCH, HISTORY }
+    public enum Kind { LANDING, CATEGORY, INDEX, ENTRY, SEARCH, HISTORY, MATERIALS }
 
     private static final SpreadRef LANDING = new SpreadRef(Kind.LANDING, null, null, 0);
 
@@ -30,6 +30,8 @@ public final class SpreadRef {
     public static SpreadRef search(String query, int page) { return new SpreadRef(Kind.SEARCH, null, query, page); }
 
     public static SpreadRef history(int page) { return new SpreadRef(Kind.HISTORY, null, null, page); }
+
+    public static SpreadRef materials(String multiblockId, int page) { return new SpreadRef(Kind.MATERIALS, multiblockId, null, page); }
 
     public Kind kind() { return kind; }
 
