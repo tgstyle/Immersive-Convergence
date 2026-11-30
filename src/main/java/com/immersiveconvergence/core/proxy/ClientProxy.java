@@ -89,7 +89,9 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 
     @SubscribeEvent public static void onAddPackFinders(AddPackFindersEvent event) { IfabLookPackInstaller.install(event); }
 
-    @SubscribeEvent public static void registerItemColors(RegisterColorHandlersEvent.Item event) { event.register((stack, tintIndex) -> tintIndex == 1 ? 0xFF000000 | bookColor() : -1, ICItems.MANUAL.get()); }
+    @SubscribeEvent public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        if (ICItems.MANUAL != null) { event.register((stack, tintIndex) -> tintIndex == 1 ? 0xFF000000 | bookColor() : -1, ICItems.MANUAL.get()); }
+    }
 
     private static int bookColor() {
         ICBook book = ManualRegistry.get().book(ICLib.MODID);

@@ -39,8 +39,9 @@ public class ICRecipes extends RecipeProvider {
     }
 
     private void manual(RecipeOutput output) {
+        if (ICItems.MANUAL == null) { return; }
         TagKey<Item> toggle = ItemTags.create(ICLib.rl("tools/toggle"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ICItems.MANUAL.get(), 1).requires(Items.BOOK).requires(toggle).unlockedBy("has_book", has(Items.BOOK)).save(new ManualOutput(output), ICLib.rl("manual"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ICItems.MANUAL.get(), 1).requires(Items.BOOK).requires(toggle).unlockedBy("has_book", has(Items.BOOK)).save(new ManualOutput(output.withConditions(new ItemExistsCondition(ICLib.MODID, "manual"))), ICLib.rl("manual"));
     }
 
     private record ManualOutput(RecipeOutput delegate) implements RecipeOutput {

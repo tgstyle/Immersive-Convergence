@@ -100,6 +100,13 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
                 .defineEnum("energySource", RegistrationMode.AUTO);
         BUILDER.pop();
 
+        BUILDER.comment("Manual settings").push("manual");
+        BUILDER
+                .comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does. Read once at startup; a change needs a game restart.")
+                .gameRestart()
+                .defineEnum("registration", RegistrationMode.AUTO);
+        BUILDER.pop();
+
         BUILDER.push("blocks").push("barrels");
         BUILDER
                 .comment("Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
@@ -169,6 +176,10 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
     public static boolean creativeEnergySourceEnabled() {
         return registers("creative.energySource");
+    }
+
+    public static boolean manualEnabled() {
+        return registers("manual.registration");
     }
 
     public static boolean metalBarrelEnabled() {

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "immersiveconvergence:manual"
+    }
+  ],
   "type": "immersiveconvergence:manual_book",
   "category": "misc",
   "ingredients": [
