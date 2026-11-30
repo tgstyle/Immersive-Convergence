@@ -9,6 +9,7 @@ import com.immersiveconvergence.client.manual.view.HistoryView;
 import com.immersiveconvergence.client.manual.view.IndexView;
 import com.immersiveconvergence.client.manual.view.LandingView;
 import com.immersiveconvergence.client.manual.view.ManualContext;
+import com.immersiveconvergence.client.manual.view.MaterialsView;
 import com.immersiveconvergence.client.manual.view.SearchView;
 import com.immersiveconvergence.client.manual.view.SpreadView;
 import com.immersiveconvergence.core.lib.ICLib;
@@ -149,6 +150,7 @@ public final class ManualNavigator implements ManualContext {
             }
             case SEARCH -> new SearchView(this, ref.query(), ref.page());
             case HISTORY -> new HistoryView(this, ref.page());
+            case MATERIALS -> new MaterialsView(this, ref.id(), ref.page());
             default -> new LandingView(this, ref.page());
         };
     }

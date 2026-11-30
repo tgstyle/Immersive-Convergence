@@ -112,7 +112,7 @@ public final class MaterialList {
 
     private static boolean leftDown() { return GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS; }
 
-    private static ItemStack current(ICManualMaterial material) {
+    public static ItemStack current(ICManualMaterial material) {
         List<ItemStack> alternatives = material.alternatives();
         if (alternatives.isEmpty()) { return material.stack(); }
         return alternatives.get((int) (System.currentTimeMillis() / 1000L % alternatives.size()));
