@@ -13,19 +13,17 @@ import java.util.List;
 
 public final class ControlStrip {
     private static final int BUTTON = 12, GAP = 2, INSET = 4, TOP = 4, BUTTONS = 8;
-    private static final int FORMED = 0, LAYERS_ALL = 1, LAYER_UP = 2, LAYER_DOWN = 3, ZOOM_IN = 4, ZOOM_OUT = 5, RESET = 6;
+    private static final int FORMED = 0, LAYERS_ALL = 1, LAYER_UP = 2, LAYER_DOWN = 3, ZOOM_IN = 4, ZOOM_OUT = 5, RESET = 6, MATERIALS = 7;
     private static final String[] KEYS = {"formed", "layers_all", "layer_up", "layer_down", "zoom_in", "zoom_out", "reset", "materials"};
 
     private final ViewState state;
     private final int layers;
     private final boolean canFormed;
-    private final Runnable toggleMaterials;
 
-    public ControlStrip(ViewState state, int layers, boolean canFormed, Runnable toggleMaterials) {
+    public ControlStrip(ViewState state, int layers, boolean canFormed) {
         this.state = state;
         this.layers = layers;
         this.canFormed = canFormed;
-        this.toggleMaterials = toggleMaterials;
     }
 
     public void draw(ICCanvas canvas, int x, int y, int mouseX, int mouseY) {
@@ -90,10 +88,11 @@ public final class ControlStrip {
                 state.reset();
                 break;
             default:
-                toggleMaterials.run();
                 break;
         }
     }
+
+    public boolean onMaterials(int x, int y, int mouseX, int mouseY) { return hit(MATERIALS, x, y, mouseX, mouseY); }
 
     private boolean visible(int i) { return i != FORMED || canFormed; }
 

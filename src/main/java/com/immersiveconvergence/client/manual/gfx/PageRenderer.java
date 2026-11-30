@@ -5,9 +5,11 @@ import com.immersiveconvergence.api.manual.ICManualWidgetType;
 import com.immersiveconvergence.api.util.ICLogger;
 import com.immersiveconvergence.client.manual.ManualText;
 import com.immersiveconvergence.client.manual.view.ManualContext;
+import com.immersiveconvergence.client.manual.widget.OpensSpread;
 import com.immersiveconvergence.core.manual.layout.ManualPage;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.layout.PageItem;
+import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 
@@ -225,7 +227,15 @@ public final class PageRenderer {
 
     public boolean mouseClicked(int px, int py, int mouseX, int mouseY, int button) {
         Slot slot = slotAt(px, py, mouseX, mouseY);
-        return slot != null && slot.widget.mouseClicked(px, py + slot.y, mouseX, mouseY, button);
+        if (slot == null) { return false; }
+        if (button == 0 && slot.widget instanceof OpensSpread) {
+            SpreadRef target = ((OpensSpread) slot.widget).spreadAt(px, py + slot.y, mouseX, mouseY);
+            if (target != null) {
+                ctx.open(target);
+                return true;
+            }
+        }
+        return slot.widget.mouseClicked(px, py + slot.y, mouseX, mouseY, button);
     }
 
     public void mouseDragged(int px, int py, int mouseX, int mouseY, int button, int dx, int dy) {

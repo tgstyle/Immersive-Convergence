@@ -118,7 +118,7 @@ public final class MaterialList {
         return mouseX >= x + width - BAR_W && mouseX < x + width && mouseY >= top && mouseY < top + thumbHeight(rowsVisible);
     }
 
-    private static ItemStack current(ICManualMaterial material) {
+    public static ItemStack current(ICManualMaterial material) {
         List<ItemStack> alternatives = material.alternatives();
         if (alternatives.isEmpty()) {
             return material.stack();

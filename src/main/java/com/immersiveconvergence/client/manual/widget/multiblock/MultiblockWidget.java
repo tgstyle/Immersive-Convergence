@@ -11,10 +11,12 @@ import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
 import com.immersiveconvergence.client.manual.gfx.ManualColors;
 import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.client.manual.gfx.SheetPainter;
+import com.immersiveconvergence.client.manual.widget.OpensSpread;
 import com.immersiveconvergence.core.manual.format.WidgetSyntax;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.layout.WidgetSizer;
 import com.immersiveconvergence.core.manual.multiblock.ViewState;
+import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
@@ -24,10 +26,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-public final class MultiblockWidget implements ICManualWidget {
+public final class MultiblockWidget implements ICManualWidget, OpensSpread {
     private static final int PANEL = 116, BORDER = 8, VIEW = PANEL - 2 * BORDER;
-    private static final int STRIP_Y = 116, LIST_Y = 136, LIST_W = 116, ROW_H = 9, WIDE_LIST_X = 132;
-    private static final int NARROW_ROWS = (PageGeometry.NAV_TOP_PX - LIST_Y) / ROW_H, WIDE_ROWS = PageGeometry.NAV_TOP_PX / ROW_H;
+    private static final int STRIP_Y = 116, LIST_W = 116, ROW_H = 9, WIDE_LIST_X = 132;
+    private static final int WIDE_ROWS = PageGeometry.NAV_TOP_PX / ROW_H;
 
     private final String id;
     private final boolean wide;
@@ -40,7 +42,6 @@ public final class MultiblockWidget implements ICManualWidget {
     private MaterialList list;
     private ControlStrip strip;
     private List<ICManualMaterial> materials = Collections.emptyList();
-    private boolean showList = true;
 
     private MultiblockWidget(String id, boolean wide) {
         this.id = id;
@@ -60,13 +61,13 @@ public final class MultiblockWidget implements ICManualWidget {
         ICManualMaterial highlighted = state.highlight() >= 0 && state.highlight() < materials.size() ? materials.get(state.highlight()) : null;
         render.draw(access, state, multiblock, x + BORDER, y + BORDER, VIEW, VIEW, highlighted);
         strip.draw(canvas, x, y + STRIP_Y, mouseX, mouseY);
-        if (showList && painter != null) { list.draw(canvas, painter, listX(x), listY(y), LIST_W, rows(), mouseX, mouseY); }
+        if (wide && painter != null) { list.draw(canvas, painter, x + WIDE_LIST_X, y, LIST_W, WIDE_ROWS, mouseX, mouseY); }
     }
 
     @Override public boolean mouseClicked(int x, int y, int mouseX, int mouseY, int button) {
         if (multiblock == null || button != 0) { return false; }
         if (strip.click(x, y + STRIP_Y, mouseX, mouseY)) { return true; }
-        return showList && list.click(listX(x), listY(y), mouseX, mouseY, rows());
+        return wide && list.click(x + WIDE_LIST_X, y, mouseX, mouseY, WIDE_ROWS);
     }
 
     @Override public void mouseDragged(int x, int y, int mouseX, int mouseY, int button, int dx, int dy) {
@@ -80,7 +81,12 @@ public final class MultiblockWidget implements ICManualWidget {
             state.zoom(Integer.signum(delta));
             return true;
         }
-        return showList && inList(x, y, mouseX, mouseY) && list.scroll(-Integer.signum(delta), rows());
+        return wide && inList(x, y, mouseX, mouseY) && list.scroll(-Integer.signum(delta), WIDE_ROWS);
+    }
+
+    @Override public SpreadRef spreadAt(int x, int y, int mouseX, int mouseY) {
+        init();
+        return multiblock != null && strip.onMaterials(x, y + STRIP_Y, mouseX, mouseY) ? SpreadRef.materials(id, 0) : null;
     }
 
     @Override public String searchText() {
@@ -97,8 +103,8 @@ public final class MultiblockWidget implements ICManualWidget {
             return picked.isEmpty() ? Collections.emptyList() : Collections.singletonList(picked.getDisplayName());
         }
         List<String> lines = strip.tooltip(x, y + STRIP_Y, mouseX, mouseY);
-        if (!lines.isEmpty() || !showList) { return lines; }
-        ItemStack hovered = list.hover(listX(x), listY(y), mouseX, mouseY, rows());
+        if (!lines.isEmpty() || !wide) { return lines; }
+        ItemStack hovered = list.hover(x + WIDE_LIST_X, y, mouseX, mouseY, WIDE_ROWS);
         return hovered.isEmpty() ? Collections.emptyList() : Collections.singletonList(hovered.getDisplayName());
     }
 
@@ -114,21 +120,14 @@ public final class MultiblockWidget implements ICManualWidget {
         picker = new MultiblockPicker();
         list = new MaterialList(materials, state);
         boolean canFormed = multiblock instanceof ICMultiblockAdapter.Adapted && ((ICMultiblockAdapter.Adapted) multiblock).wrapped().canRenderFormedStructure();
-        strip = new ControlStrip(state, multiblock.sizeY(), canFormed, () -> showList = !showList);
+        strip = new ControlStrip(state, multiblock.sizeY(), canFormed);
     }
-
-    private int rows() { return wide ? WIDE_ROWS : NARROW_ROWS; }
-
-    private int listX(int x) { return wide ? x + WIDE_LIST_X : x; }
-
-    private int listY(int y) { return wide ? y : y + LIST_Y; }
 
     private boolean inView(int x, int y, int mouseX, int mouseY) { return mouseX >= x + BORDER && mouseX < x + BORDER + VIEW && mouseY >= y + BORDER && mouseY < y + BORDER + VIEW; }
 
     private boolean inList(int x, int y, int mouseX, int mouseY) {
-        int left = listX(x);
-        int top = listY(y);
-        return mouseX >= left && mouseX < left + LIST_W && mouseY >= top && mouseY < top + rows() * ROW_H;
+        int left = x + WIDE_LIST_X;
+        return mouseX >= left && mouseX < left + LIST_W && mouseY >= y && mouseY < y + WIDE_ROWS * ROW_H;
     }
 
     public static final class Type implements ICManualWidgetType {
