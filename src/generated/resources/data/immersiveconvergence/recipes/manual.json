@@ -1,6 +1,12 @@
 {
   "type": "immersiveconvergence:manual_book",
   "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "immersiveconvergence:manual"
+    }
+  ],
   "ingredients": [
     {
       "item": "minecraft:book"

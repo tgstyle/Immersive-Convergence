@@ -19,6 +19,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.ItemExistsCondition;
 
 import javax.annotation.Nonnull;
@@ -36,20 +38,30 @@ public class ICRecipes extends RecipeProvider {
     }
 
     private void manual(Consumer<FinishedRecipe> consumer) {
+        if (ICItems.MANUAL == null) { return; }
         TagKey<Item> toggle = ItemTags.create(ICLib.rl("tools/toggle"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ICItems.MANUAL.get(), 1).requires(Items.BOOK).requires(toggle).unlockedBy("has_book", has(Items.BOOK)).save(recipe -> consumer.accept(new ManualFinished(recipe)), ICLib.rl("manual"));
     }
 
     private record ManualFinished(FinishedRecipe recipe) implements FinishedRecipe {
-        @Override public void serializeRecipeData(@Nonnull JsonObject json) { recipe.serializeRecipeData(json); }
+        @Override public void serializeRecipeData(@Nonnull JsonObject json) {
+            recipe.serializeRecipeData(json);
+            addCondition(json);
+        }
 
         @Override @Nonnull public ResourceLocation getId() { return recipe.getId(); }
 
         @Override @Nonnull public RecipeSerializer<?> getType() { return ICRecipeSerializers.MANUAL_BOOK.get(); }
 
-        @Override @Nullable public JsonObject serializeAdvancement() { return recipe.serializeAdvancement(); }
+        @Override @Nullable public JsonObject serializeAdvancement() {
+            JsonObject json = recipe.serializeAdvancement();
+            if (json != null) { addCondition(json); }
+            return json;
+        }
 
         @Override @Nullable public ResourceLocation getAdvancementId() { return recipe.getAdvancementId(); }
+
+        private static void addCondition(JsonObject json) { json.add("conditions", CraftingHelper.serialize(new ICondition[]{new ItemExistsCondition(ICLib.MODID, "manual")})); }
     }
 
     private void barrel(Consumer<FinishedRecipe> consumer, @Nullable ICBlocks.ICBlockEntry<?> entry, String name, String top, String metal) {

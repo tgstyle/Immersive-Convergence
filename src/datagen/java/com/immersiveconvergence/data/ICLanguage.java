@@ -64,7 +64,7 @@ public class ICLanguage extends LanguageProvider {
         add("chat.immersiveconvergence.info.wire.unloaded", "The wire's path or its other end is not loaded");
         add("chat.immersiveconvergence.info.wire.wrongCable", "This fitting does not take this wire");
         add("chat.immersiveconvergence.info.wire.wrongDimension", "The other end of this wire is in another dimension");
-        add(ICItems.MANUAL.get(), "Immersive Manual");
+        if (ICItems.MANUAL != null) { add(ICItems.MANUAL.get(), "Immersive Manual"); }
         add("manual.immersiveconvergence.title", "Immersive Manual");
         add("manual.immersiveconvergence.landing", "Welcome to the Immersive Manual.");
         add("manual.immersiveconvergence.category.general", "General");

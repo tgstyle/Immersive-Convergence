@@ -99,7 +99,9 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
         if (ICBlockEntities.BARREL_OPEN != null) { event.registerBlockEntityRenderer(ICBlockEntities.BARREL_OPEN.get(), context -> new BarrelOpenRenderer()); }
     }
 
-    @SubscribeEvent public static void registerItemColors(RegisterColorHandlersEvent.Item event) { event.register((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICItems.MANUAL.get()); }
+    @SubscribeEvent public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        if (ICItems.MANUAL != null) { event.register((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICItems.MANUAL.get()); }
+    }
 
     private static int bookColor() {
         ICBook book = ManualRegistry.get().book(ICLib.MODID);

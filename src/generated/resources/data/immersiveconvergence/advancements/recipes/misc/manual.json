@@ -1,5 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "immersiveconvergence:manual"
+    }
+  ],
   "criteria": {
     "has_book": {
       "conditions": {
