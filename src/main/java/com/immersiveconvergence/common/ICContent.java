@@ -40,7 +40,7 @@ import java.util.List;
     public static ManualItem itemManual;
 
     public static void preInit() {
-        itemManual = new ManualItem(ICBlockContext.CONTEXT);
+        if (ICCommonConfig.manual.registration.registers()) { itemManual = new ManualItem(ICBlockContext.CONTEXT); }
         blockDevice = new ICBlockDevice();
         registerTile(TileEntityRotorCreative.class);
         registerTile(TileEntityHeatCreative.class);

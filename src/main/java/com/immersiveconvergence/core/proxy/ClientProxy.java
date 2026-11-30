@@ -110,7 +110,7 @@ import java.util.Objects;
             if (ICModelSupport.isMetaBlock(block)) { ICModelSupport.registerMetaBlock(block, loc, blockItem); }
             else { ModelLoader.setCustomModelResourceLocation(blockItem, 0, new ModelResourceLocation(loc, "inventory")); }
         }
-        ModelLoader.setCustomModelResourceLocation(ICContent.itemManual, 0, new ModelResourceLocation(Objects.requireNonNull(ICContent.itemManual.getRegistryName()), "inventory"));
+        if (ICContent.itemManual != null) { ModelLoader.setCustomModelResourceLocation(ICContent.itemManual, 0, new ModelResourceLocation(Objects.requireNonNull(ICContent.itemManual.getRegistryName()), "inventory")); }
     }
 
     @Override public void init() {
@@ -120,7 +120,7 @@ import java.util.Objects;
         ImmersiveConvergence.packetHandler.registerMessage(BinaryTileSyncMessage.HandlerClient.class, BinaryTileSyncMessage.class, 3, Side.CLIENT);
         ImmersiveConvergence.packetHandler.registerMessage(BinaryTileSyncMessage.HandlerServer.class, BinaryTileSyncMessage.class, 3, Side.SERVER);
         ICManual.registerBook(ICBook.builder(ImmersiveConvergence.MODID).title("manual.immersiveconvergence.title").landing("manual.immersiveconvergence.landing").color(0x8B4513).build());
-        Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICContent.itemManual);
+        if (ICContent.itemManual != null) { Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack, tintIndex) -> tintIndex == 1 ? bookColor() : 0xFFFFFF, ICContent.itemManual); }
         ManualClientLoader.install();
         if (IEManualCompiler.enabled()) { ICManualEvents.onReload(IEManualCompiler::compileAll); }
         if (ICManual.ownBook()) { ManualCommand.install(); }

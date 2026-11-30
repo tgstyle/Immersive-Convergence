@@ -1,1 +1,1 @@
-{"type":"immersiveconvergence:manual_book","ingredients":[{"item":"minecraft:book"},{"type":"forge:ore_dict","ore":"toolToggle"}],"result":{"item":"immersiveconvergence:manual"}}
+{"type":"immersiveconvergence:manual_book","conditions":[{"type":"minecraft:item_exists","item":"immersiveconvergence:manual"}],"ingredients":[{"item":"minecraft:book"},{"type":"forge:ore_dict","ore":"toolToggle"}],"result":{"item":"immersiveconvergence:manual"}}

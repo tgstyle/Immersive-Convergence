@@ -14,6 +14,7 @@ import net.minecraftforge.common.config.Config;
     public static Petroleum petroleum = new Petroleum();
     public static Experimental experimental = new Experimental();
     public static Creative creative = new Creative();
+    public static Manual manual = new Manual();
     public static Blocks blocks;
 
     public enum DisassemblyMode { PROCESS_QUEUE, TEMPLATE_BLOCKS }
@@ -50,6 +51,10 @@ import net.minecraftforge.common.config.Config;
 
     public static class Creative {
         @Config.Comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode energySource = RegistrationMode.AUTO;
+    }
+
+    public static class Manual {
+        @Config.Comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode registration = RegistrationMode.AUTO;
     }
 
     public static class Experimental {
