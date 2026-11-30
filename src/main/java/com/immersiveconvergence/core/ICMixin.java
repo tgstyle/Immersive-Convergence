@@ -1,6 +1,7 @@
 package com.immersiveconvergence.core;
 
 import net.minecraft.launchwrapper.Launch;
+import net.minecraftforge.fml.relauncher.CoreModManager;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 
 import org.apache.logging.log4j.LogManager;
@@ -62,6 +63,7 @@ import java.util.jar.JarFile;
     private static void addToClassLoader(File jar) {
         try {
             Launch.classLoader.addURL(jar.toURI().toURL());
+            if (!CoreModManager.getReparseableCoremods().contains(jar.getName())) { CoreModManager.getReparseableCoremods().add(jar.getName()); }
             LOGGER.info("Added {} to the class loader so its early mixin targets resolve.", jar.getName());
         }
         catch (MalformedURLException e) { LOGGER.warn("Could not add {} to the class loader.", jar.getName(), e); }
