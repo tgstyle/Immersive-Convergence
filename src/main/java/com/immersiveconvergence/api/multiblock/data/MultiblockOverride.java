@@ -97,7 +97,8 @@ public final class MultiblockOverride {
     @Nullable public static CapabilityPosition resolve(ResourceLocation id, BlockCapability<?, ?> capability, CapabilityPosition position) {
         MultiblockOverride override = get(id);
         if (override == null || override.ignores(capability)) { return position; }
-        return override.map(capability, position);
+        CapabilityPosition mapped = override.map(capability, position);
+        return mapped == null && position.side() == null ? position : mapped;
     }
 
     public static <State> CapabilityRegistrar<State> wrap(ResourceLocation id, CapabilityRegistrar<State> inner) {
