@@ -2,8 +2,10 @@ package com.immersiveconvergence.api.wires.fittings;
 
 import com.immersiveconvergence.api.block.BlockInterfaces;
 import com.immersiveconvergence.api.block.FacingLimitation;
+import com.immersiveconvergence.api.multiblock.util.CapabilityUtils;
 import com.immersiveconvergence.api.wires.ICConnectionPoint;
 import com.immersiveconvergence.api.wires.ICWireType;
+import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.api.wires.IICEnergyFitting;
 import com.immersiveconvergence.api.wires.IICEnergySource;
 
@@ -14,6 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,6 +26,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 
 public abstract class ICFittingBlockEntity extends ICConnectableBlockEntity implements IICEnergyFitting, IICEnergySource, BlockInterfaces.IDirectionalBE, BlockInterfaces.IBlockBounds {
     private static final String FACING = "facing";
@@ -138,5 +143,77 @@ public abstract class ICFittingBlockEntity extends ICConnectableBlockEntity impl
         nbt.putInt(FACING, facing.get3DDataValue());
         nbt.putBoolean(PLATE, plateOn);
         if (energy != null) { energy.write(nbt); }
+    }
+
+    private static final class ICFittingEnergy implements IEnergyStorage {
+        private static final String KEY = "energy";
+        private final ICFittingBlockEntity owner;
+        private final int rate;
+        private int stored;
+        private int output;
+        private long outputTime = -1;
+        private final IntSupplier available = () -> stored;
+        private final IntConsumer onMoved = this::moved;
+        @Nullable private ICConnectionPoint point;
+
+        private ICFittingEnergy(ICFittingBlockEntity owner, int rate) {
+            this.owner = owner;
+            this.rate = rate;
+        }
+
+        private void update() {
+            if (stored <= 0) { return; }
+            ICConnectionPoint at = point;
+            if (at == null || !at.position().equals(owner.getBlockPos())) { at = owner.points().iterator().next(); point = at; }
+            ICWires.energy(owner.getLevelNonnull()).offer(at, null, available, onMoved);
+        }
+
+        private boolean canOutput(Direction facing) {
+            IEnergyStorage outside = CapabilityUtils.neighborEnergy(owner.getLevelNonnull(), owner.getBlockPos(), facing);
+            return outside != null && outside.canReceive();
+        }
+
+        private int output(Direction facing, int amount, boolean simulate) {
+            long now = owner.getLevelNonnull().getGameTime();
+            if (now != outputTime) {
+                outputTime = now;
+                output = 0;
+            }
+            int room = Math.min(rate - output, amount);
+            if (room <= 0) { return 0; }
+            IEnergyStorage outside = CapabilityUtils.neighborEnergy(owner.getLevelNonnull(), owner.getBlockPos(), facing);
+            int sent = outside == null ? 0 : outside.receiveEnergy(room, simulate);
+            if (!simulate) { output += sent; }
+            return sent;
+        }
+
+        private void read(CompoundTag nbt) { stored = Mth.clamp(nbt.getInt(KEY), 0, rate); }
+
+        private void write(CompoundTag nbt) { nbt.putInt(KEY, stored); }
+
+        @Override public int receiveEnergy(int maxReceive, boolean simulate) {
+            if (owner.getLevelNonnull().isClientSide) { return 0; }
+            int accepted = Mth.clamp(maxReceive, 0, rate - stored);
+            if (!simulate && accepted > 0) {
+                stored += accepted;
+                owner.setChanged();
+            }
+            return accepted;
+        }
+
+        @Override public int extractEnergy(int maxExtract, boolean simulate) { return 0; }
+
+        @Override public int getEnergyStored() { return stored; }
+
+        @Override public int getMaxEnergyStored() { return rate; }
+
+        @Override public boolean canExtract() { return false; }
+
+        @Override public boolean canReceive() { return true; }
+
+        private void moved(int amount) {
+            stored = Math.max(0, stored - amount);
+            owner.setChanged();
+        }
     }
 }
