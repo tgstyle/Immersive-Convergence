@@ -49,6 +49,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
     private int boundsCachePos = Integer.MIN_VALUE;
     private EnumFacing boundsCacheFacing;
     private boolean boundsCacheMirrored;
+    private int boundsCacheKey;
     public boolean shouldDropOriginal = true;
     public boolean shouldDropInventory = true;
     private Map<String, List<PoICache>> poiCache;
@@ -362,15 +363,21 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
     protected BlockPos adjustPosInMultiblock(BlockPos posInMultiblock, int width) { return posInMultiblock; }
 
+    protected List<AxisAlignedBB> processShape(BlockPos posInMultiblock, List<AxisAlignedBB> local) { return local; }
+
+    protected int shapeKey() { return 0; }
+
     private List<AxisAlignedBB> getAabbs() {
-        if (boundsCache != null && boundsCachePos == pos && boundsCacheFacing == facing && boundsCacheMirrored == mirrored) { return boundsCache; }
+        int key = shapeKey();
+        if (boundsCache != null && boundsCachePos == pos && boundsCacheFacing == facing && boundsCacheMirrored == mirrored && boundsCacheKey == key) { return boundsCache; }
         List<AxisAlignedBB> list = getShapeGetter().getShape(posToMultiblock());
         List<AxisAlignedBB> processed = new ArrayList<>(list.size());
         for (AxisAlignedBB aabb : list) { processed.add(preprocessShapeAABB(aabb)); }
-        boundsCache = MultiblockShapes.bounds(processed, facing, useMirroredShape() && mirrored);
+        boundsCache = MultiblockShapes.bounds(processShape(posToMultiblock(), processed), facing, useMirroredShape() && mirrored);
         boundsCachePos = pos;
         boundsCacheFacing = facing;
         boundsCacheMirrored = mirrored;
+        boundsCacheKey = key;
         return boundsCache;
     }
 
