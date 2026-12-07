@@ -55,7 +55,6 @@ import java.util.Map;
                 IConveyorBelt instance = tile == null ? SHARED_INSTANCES.get(clazz) : null;
                 if (instance == null) {
                     instance = clazz.newInstance();
-                    ICLogger.info("Created a conveyor instance for " + key);
                     if (tile == null) { SHARED_INSTANCES.put(clazz, instance); }
                 }
                 cir.setReturnValue(instance);
