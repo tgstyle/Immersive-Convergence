@@ -1,6 +1,9 @@
 package com.immersiveconvergence.common.blocks.pipes;
 
 import com.immersiveconvergence.api.util.ICUtils;
+import com.immersiveconvergence.api.fluid.ICFluidAreaScan;
+import com.immersiveconvergence.api.fluid.ICFluidBlocks;
+import com.immersiveconvergence.api.fluid.ICFluidSplit;
 import com.immersiveconvergence.api.fluid.ICPipes;
 import com.immersiveconvergence.api.fluid.IICFluidPipe;
 
@@ -8,9 +11,8 @@ import com.immersiveconvergence.api.ICLib;
 import com.immersiveconvergence.api.fluid.IICPipe;
 import javax.annotation.Nonnull;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.fluid.IFluidPipe;
@@ -40,58 +42,53 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 public class TileEntityFluidPumpAlternative extends blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump implements ITickable, IBlockBounds, IHasDummyBlocks, IConfigurableSides, IFluidPipe, IIEInternalFluxHandler, IBlockOverlayText, IPlayerInteraction {
 
     boolean checkingArea = false;
-    Fluid searchFluid = null;
     boolean fillFirstMode = true;
-    ArrayDeque<BlockPos> openList = new ArrayDeque<>();
-    ArrayList<BlockPos> closedList = new ArrayList<>();
-    ArrayList<BlockPos> checked = new ArrayList<>();
+    final ICFluidAreaScan scan = new ICFluidAreaScan();
     int rsPower = 0;
 
     @Override public void readCustomNBT(@Nonnull NBTTagCompound nbt, boolean descPacket) {
         fillFirstMode = nbt.getBoolean("fillfirstmode");
         checkingArea = nbt.getBoolean("checkingArea");
-        if (nbt.hasKey("searchFluid")) { searchFluid = FluidRegistry.getFluid(nbt.getString("searchFluid")); }
-        else { searchFluid = null; }
+        List<BlockPos> openRead = new ArrayList<>();
+        List<BlockPos> closedRead = new ArrayList<>();
+        List<BlockPos> checkedRead = new ArrayList<>();
         int closedSize = nbt.getInteger("closedListSize");
-        closedList.clear();
-        for (int i = 0; i < closedSize; i++) { closedList.add(new BlockPos(nbt.getInteger("closedX" + i), nbt.getInteger("closedY" + i), nbt.getInteger("closedZ" + i))); }
+        for (int i = 0; i < closedSize; i++) { closedRead.add(new BlockPos(nbt.getInteger("closedX" + i), nbt.getInteger("closedY" + i), nbt.getInteger("closedZ" + i))); }
         int openSize = nbt.getInteger("openListSize");
-        openList.clear();
-        for (int i = 0; i < openSize; i++) { openList.add(new BlockPos(nbt.getInteger("openX" + i), nbt.getInteger("openY" + i), nbt.getInteger("openZ" + i))); }
+        for (int i = 0; i < openSize; i++) { openRead.add(new BlockPos(nbt.getInteger("openX" + i), nbt.getInteger("openY" + i), nbt.getInteger("openZ" + i))); }
         int checkedSize = nbt.getInteger("checkedListSize");
-        checked.clear();
-        for (int i = 0; i < checkedSize; i++) { checked.add(new BlockPos(nbt.getInteger("checkedX" + i), nbt.getInteger("checkedY" + i), nbt.getInteger("checkedZ" + i))); }
+        for (int i = 0; i < checkedSize; i++) { checkedRead.add(new BlockPos(nbt.getInteger("checkedX" + i), nbt.getInteger("checkedY" + i), nbt.getInteger("checkedZ" + i))); }
+        scan.restore(openRead, closedRead, checkedRead, nbt.hasKey("searchFluid") ? FluidRegistry.getFluid(nbt.getString("searchFluid")) : null);
         super.readCustomNBT(nbt, descPacket);
     }
 
     @Override public void writeCustomNBT(@Nonnull NBTTagCompound nbt, boolean descPacket) {
         nbt.setBoolean("fillfirstmode", fillFirstMode);
         nbt.setBoolean("checkingArea", checkingArea);
-        if (searchFluid != null) { nbt.setString("searchFluid", searchFluid.getName()); }
-        int closedSize = closedList.size();
-        nbt.setInteger("closedListSize", closedSize);
-        for (int i = 0; i < closedSize; i++) {
-            BlockPos pos = closedList.get(i);
-            nbt.setInteger("closedX" + i, pos.getX());
-            nbt.setInteger("closedY" + i, pos.getY());
-            nbt.setInteger("closedZ" + i, pos.getZ());
+        Fluid searched = scan.fluid();
+        if (searched != null) { nbt.setString("searchFluid", searched.getName()); }
+        List<BlockPos> closedWrite = scan.closed();
+        nbt.setInteger("closedListSize", closedWrite.size());
+        for (int i = 0; i < closedWrite.size(); i++) {
+            nbt.setInteger("closedX" + i, closedWrite.get(i).getX());
+            nbt.setInteger("closedY" + i, closedWrite.get(i).getY());
+            nbt.setInteger("closedZ" + i, closedWrite.get(i).getZ());
         }
-        int openSize = openList.size();
-        nbt.setInteger("openListSize", openSize);
+        nbt.setInteger("openListSize", scan.open().size());
         int openIndex = 0;
-        for (BlockPos p : openList) {
+        for (BlockPos p : scan.open()) {
             nbt.setInteger("openX" + openIndex, p.getX());
             nbt.setInteger("openY" + openIndex, p.getY());
             nbt.setInteger("openZ" + openIndex, p.getZ());
             openIndex++;
         }
-        int checkedSize = checked.size();
-        nbt.setInteger("checkedListSize", checkedSize);
-        for (int i = 0; i < checkedSize; i++) {
-            BlockPos p = checked.get(i);
-            nbt.setInteger("checkedX" + i, p.getX());
-            nbt.setInteger("checkedY" + i, p.getY());
-            nbt.setInteger("checkedZ" + i, p.getZ());
+        nbt.setInteger("checkedListSize", scan.done().size());
+        int checkedIndex = 0;
+        for (BlockPos p : scan.done()) {
+            nbt.setInteger("checkedX" + checkedIndex, p.getX());
+            nbt.setInteger("checkedY" + checkedIndex, p.getY());
+            nbt.setInteger("checkedZ" + checkedIndex, p.getZ());
+            checkedIndex++;
         }
         super.writeCustomNBT(nbt, descPacket);
     }
@@ -131,22 +128,21 @@ public class TileEntityFluidPumpAlternative extends blusunrize.immersiveengineer
                 }
             }
             if (world.getTotalWorldTime() % 40 == (((getPos().getX() ^ getPos().getZ())) % 40 + 40) % 40) {
-                if (closedList.isEmpty()) { prepareAreaCheck(); }
+                BlockPos target = scan.target();
+                if (target == null) { prepareAreaCheck(); }
                 else {
-                    int target = closedList.size() - 1;
-                    BlockPos pos = closedList.get(target);
-                    FluidStack fs = Utils.drainFluidBlock(world, pos, false);
-                    if (fs == null) { closedList.remove(target); }
+                    FluidStack fs = ICFluidBlocks.drain(world, target, false);
+                    if (fs == null) { scan.dropTarget(); }
                     else {
                         FluidStack fsCopy = fs.copy();
                         IICFluidPipe.stripPressure(fsCopy);
                         if (tank.fill(fsCopy, false) == fs.amount && this.energyStorage.extractEnergy(IEConfig.Machines.pump_consumption, true) >= IEConfig.Machines.pump_consumption) {
                             this.energyStorage.extractEnergy(IEConfig.Machines.pump_consumption, false);
-                            fs = Utils.drainFluidBlock(world, pos, true);
-                            if (IEConfig.Machines.pump_placeCobble && placeCobble) { world.setBlockState(pos, Blocks.COBBLESTONE.getDefaultState()); }
+                            fs = ICFluidBlocks.drain(world, target, true);
+                            if (IEConfig.Machines.pump_placeCobble && placeCobble) { world.setBlockState(target, Blocks.COBBLESTONE.getDefaultState()); }
                             IICFluidPipe.stripPressure(fs);
                             this.tank.fill(fs, true);
-                            closedList.remove(target);
+                            scan.dropTarget();
                         }
                     }
                 }
@@ -198,87 +194,38 @@ public class TileEntityFluidPumpAlternative extends blusunrize.immersiveengineer
     }
 
     public void prepareAreaCheck() {
-        openList.clear();
-        closedList.clear();
-        checked.clear();
+        scan.clear();
         for (EnumFacing f : EnumFacing.values()) {
             if (sideConfig[f.ordinal()] == 0) {
-                openList.add(getPos().offset(f));
+                scan.seed(getPos().offset(f));
                 checkingArea = true;
             }
         }
     }
 
-    public void checkAreaTick() {
-        BlockPos next;
-        final int closedListMax = 2048;
-        int timeout = 0;
-        while (timeout < 64 && closedList.size() < closedListMax && !openList.isEmpty()) {
-            timeout++;
-            next = openList.pollFirst();
-            if (!checked.contains(next)) {
-                Fluid fluid = Utils.getRelatedFluid(world, next);
-                if (fluid != null && (fluid != FluidRegistry.WATER || !IEConfig.Machines.pump_infiniteWater) && (searchFluid == null || fluid == searchFluid)) {
-                    if (searchFluid == null) { searchFluid = fluid; }
-                    if (Utils.drainFluidBlock(world, next, false) != null) { closedList.add(next); }
-                    for (EnumFacing f : EnumFacing.values()) {
-                        BlockPos pos2 = next.offset(f);
-                        fluid = Utils.getRelatedFluid(world, pos2);
-                        if (!checked.contains(pos2) && !closedList.contains(pos2) && !openList.contains(pos2) && fluid != null && (fluid != FluidRegistry.WATER || !IEConfig.Machines.pump_infiniteWater) && (searchFluid == null || fluid == searchFluid)) { openList.addLast(pos2); }
-                    }
-                }
-                checked.add(next);
-            }
-        }
-        if (closedList.size() >= closedListMax || openList.isEmpty()) { checkingArea = false; }
-    }
+    public void checkAreaTick() { checkingArea = scan.step(world, f -> f != FluidRegistry.WATER || !IEConfig.Machines.pump_infiniteWater); }
 
     public int outputFluid(@Nonnull FluidStack fs, boolean simulate) {
-        int canAccept = fs.amount;
-        if (canAccept <= 0) { return 0; }
+        if (fs.amount <= 0) { return 0; }
         int accelPower = IEConfig.Machines.pump_consumption_accelerate;
-        final int fluidForSort = canAccept;
-        int sum = 0;
-        HashMap<DirectionalFluidOutput, Integer> sorting = new HashMap<>();
-        FluidStack insertResource = fs.copy();
+        IFluidHandler[] handlers = new IFluidHandler[6];
+        TileEntity[] tiles = new TileEntity[6];
+        int[] room = new int[6];
         for (EnumFacing f : EnumFacing.values()) {
             if (sideConfig[f.ordinal()] != 1) { continue; }
             TileEntity tile = Utils.getExistingTileEntity(world, getPos().offset(f));
-            if (tile == null || !tile.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, f.getOpposite())) { continue; }
-            IFluidHandler handler = tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, f.getOpposite());
-            insertResource.amount = fs.amount;
-            if (tile instanceof IICPipe && this.energyStorage.extractEnergy(accelPower, true) >= accelPower) {
-                IICFluidPipe.markPressurized(insertResource);
-            }
-            else { IICFluidPipe.stripPressure(insertResource); }
-            assert handler != null;
-            int temp = handler.fill(insertResource, false);
-            if (temp > 0) {
-                sorting.put(new DirectionalFluidOutput(handler, tile, f), temp);
-                sum += temp;
-            }
+            IFluidHandler handler = tile == null || !tile.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, f.getOpposite()) ? null : tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, f.getOpposite());
+            if (handler == null) { continue; }
+            int i = f.ordinal();
+            handlers[i] = handler;
+            tiles[i] = tile;
+            room[i] = handler.fill(ICFluidSplit.shipment(fs, fs.amount, tile instanceof IICPipe && energyStorage.extractEnergy(accelPower, true) >= accelPower), false);
         }
-        if (sum > 0) {
-            int f = 0;
-            int i = 0;
-            for (DirectionalFluidOutput output : sorting.keySet()) {
-                float prio = sorting.get(output) / (float)sum;
-                int amount = (int)(fluidForSort * prio);
-                if (i++ == sorting.size() - 1) { amount = canAccept; }
-                insertResource.amount = amount;
-                if (output.containingTile instanceof IICPipe && this.energyStorage.extractEnergy(accelPower, true) >= accelPower) {
-                    this.energyStorage.extractEnergy(accelPower, false);
-                    IICFluidPipe.markPressurized(insertResource);
-                }
-                else { IICFluidPipe.stripPressure(insertResource); }
-                int r = output.output.fill(insertResource, !simulate);
-                f += r;
-                canAccept -= r;
-                if (canAccept <= 0) { break; }
-            }
-            return f;
-        }
-        return 0;
+        return ICFluidSplit.byRoom(fs.amount, room, 6, (i, share) -> {
+            boolean push = tiles[i] instanceof IICPipe && energyStorage.extractEnergy(accelPower, true) >= accelPower;
+            if (push) { energyStorage.extractEnergy(accelPower, false); }
+            return handlers[i].fill(ICFluidSplit.shipment(fs, share, push), !simulate);
+        });
     }
 
     public void flipFillMode(EntityPlayer player) {
@@ -298,17 +245,5 @@ public class TileEntityFluidPumpAlternative extends blusunrize.immersiveengineer
         if (master == null) { return false; }
         master.flipFillMode(player);
         return true;
-    }
-
-    public static class DirectionalFluidOutput {
-        IFluidHandler output;
-        EnumFacing direction;
-        TileEntity containingTile;
-
-        public DirectionalFluidOutput(IFluidHandler output, TileEntity containingTile, EnumFacing direction) {
-            this.output = output;
-            this.direction = direction;
-            this.containingTile = containingTile;
-        }
     }
 }

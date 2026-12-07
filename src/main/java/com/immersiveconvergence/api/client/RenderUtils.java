@@ -6,13 +6,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.renderer.BufferBuilder;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.renderer.vertex.VertexFormat;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector3f;
 
 @SuppressWarnings("unused") @SideOnly(Side.CLIENT) public class RenderUtils {
@@ -24,6 +27,18 @@ import org.lwjgl.util.vector.Vector3f;
     private static final Vector3f side2 = new Vector3f();
     private static final Vector3f normal = new Vector3f();
     private static CachedLight activeLight;
+
+    public static boolean outOfRenderRange(double x, double y, double z, double maxDistance) { return x * x + y * y + z * z > maxDistance * maxDistance; }
+
+    public static void drawQuads(List<BakedQuad> quads, World world, BlockPos pos, double dx, double dy, double dz, boolean useCached) {
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder buffer = tessellator.getBuffer();
+        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
+        buffer.setTranslation(dx, dy, dz);
+        renderModelTESRFancy(quads, buffer, world, pos, useCached);
+        buffer.setTranslation(0, 0, 0);
+        tessellator.draw();
+    }
 
     public static void renderModelTESRFancy(List<BakedQuad> quads, BufferBuilder renderer, World world, BlockPos pos, boolean useCached) {
         if (ICClientConfig.rendering.disableFancyTESR) {

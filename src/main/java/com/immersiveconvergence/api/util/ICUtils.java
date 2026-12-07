@@ -16,6 +16,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.MathHelper;
@@ -27,15 +28,18 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.world.ChunkCache;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.fluids.FluidActionResult;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
@@ -54,6 +58,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 @SuppressWarnings("unused") public class ICUtils {
+    private static final String[] DYES = {"dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan", "dyeLightGray", "dyeGray", "dyePink", "dyeLime", "dyeYellow", "dyeLightBlue", "dyeMagenta", "dyeOrange", "dyeWhite"};
+
     public static void addFutureServerTask(World world, Runnable task) {
         MinecraftServer server = world.getMinecraftServer();
         if (server == null) { return; }
@@ -66,6 +72,7 @@ import java.util.Set;
 
     public static TileEntity getExistingTileEntity(IBlockAccess access, BlockPos pos) {
         if (access == null) { return null; }
+        if (access instanceof ChunkCache) { return ((ChunkCache)access).getTileEntity(pos, Chunk.EnumCreateEntityType.CHECK); }
         if (!(access instanceof World)) { return access.getTileEntity(pos); }
         World world = (World)access;
         if (world.isOutsideBuildHeight(pos)) { return null; }
@@ -286,6 +293,36 @@ import java.util.Set;
     @SuppressWarnings("deprecation") public static IBlockState stateOf(Block block, int meta) { return block.getStateFromMeta(meta); }
 
     public static IBlockState stateOf(ICBlockBase<?> block, ICBlockBase.IBlockEnum type) { return block.getStateFromMeta(type.getMeta()); }
+
+    public static void consumeOne(NonNullList<ItemStack> slots, int slot) {
+        ItemStack stack = slots.get(slot);
+        ItemStack container = stack.getItem().hasContainerItem(stack) ? stack.getItem().getContainerItem(stack) : ItemStack.EMPTY;
+        stack.shrink(1);
+        if (stack.isEmpty()) { slots.set(slot, container); }
+    }
+
+    @Nullable public static EnumDyeColor dyeColor(ItemStack stack) {
+        if (stack.isEmpty()) { return null; }
+        for (int id : OreDictionary.getOreIDs(stack)) {
+            String name = OreDictionary.getOreName(id);
+            for (int i = 0; i < DYES.length; i++) { if (DYES[i].equals(name)) { return EnumDyeColor.byDyeDamage(i); } }
+        }
+        return null;
+    }
+
+    @Nullable public static <T> T getNeighborCapability(World world, BlockPos pos, EnumFacing side, Capability<T> capability) {
+        TileEntity tile = getExistingTileEntity(world, pos.offset(side));
+        EnumFacing from = side.getOpposite();
+        return tile != null && tile.hasCapability(capability, from) ? tile.getCapability(capability, from) : null;
+    }
+
+    public static boolean acceptsMatchingFluid(ItemStack stack, IFluidTank tank) {
+        IFluidHandler handler = stack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY, null);
+        if (handler == null || handler.getTankProperties().length == 0) { return false; }
+        FluidStack contents = handler.getTankProperties()[0].getContents();
+        if (contents == null) { return false; }
+        return tank.getFluidAmount() <= 0 || contents.isFluidEqual(tank.getFluid());
+    }
 
     public static void improvedMarkBlockForUpdate(World world, BlockPos pos, @Nullable IBlockState newState, EnumSet<EnumFacing> directions) {
         IBlockState state = world.getBlockState(pos);

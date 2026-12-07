@@ -38,7 +38,6 @@ import javax.annotation.Nullable;
     public long onlyLocalDisassembly = -1;
     public ItemStack placedBlock = ItemStack.EMPTY;
     protected final int[] structureDimensions;
-    private T masterCache;
     private MultiblockFluidWrapper[] fluidWrappers;
 
     protected ICTileEntityMultiblockPart(int[] structureDimensions) { this.structureDimensions = structureDimensions; }
@@ -211,15 +210,11 @@ import javax.annotation.Nullable;
 
     @SuppressWarnings("unchecked") @Nullable public T master() {
         if (offset[0] == 0 && offset[1] == 0 && offset[2] == 0) { return (T)this; }
-        T cached = masterCache;
-        if (cached != null && !cached.isInvalid()) { return cached; }
-        BlockPos masterPos = getPos().add(-offset[0], -offset[1], -offset[2]);
-        TileEntity te = ICUtils.getExistingTileEntity(world, masterPos);
-        masterCache = this.getClass().isInstance(te) ? (T)te : null;
-        return masterCache;
+        TileEntity te = world.getTileEntity(getPos().add(-offset[0], -offset[1], -offset[2]));
+        return this.getClass().isInstance(te) ? (T)te : null;
     }
 
-    public void invalidateStructureCaches() { masterCache = null; }
+    public void invalidateStructureCaches() {}
 
     private IFluidTank[][] tankViews;
 
@@ -246,6 +241,11 @@ import javax.annotation.Nullable;
 
     public boolean isDummy() { return offset[0] != 0 || offset[1] != 0 || offset[2] != 0; }
 
+    @Override public void invalidate() {
+        super.invalidate();
+        if (formed && !isDummy() && hasWorld() && !world.isRemote) { disassemble(); }
+    }
+
     @Override public boolean isLogicDummy() { return isDummy(); }
 
     public abstract ItemStack getOriginalBlock();
@@ -261,7 +261,7 @@ import javax.annotation.Nullable;
                     int w = mirrored ? -ww : ww;
                     BlockPos target = startPos.offset(facing, ll).offset(facing.rotateY(), w).add(0, yy, 0);
                     ItemStack s = ItemStack.EMPTY;
-                    TileEntity te = world.getTileEntity(target);
+                    TileEntity te = target.equals(getPos()) ? this : world.getTileEntity(target);
                     if (te instanceof ICTileEntityMultiblockPart) {
                         ICTileEntityMultiblockPart<?> part = (ICTileEntityMultiblockPart<?>)te;
                         Vec3i diff = target.subtract(masterPos);

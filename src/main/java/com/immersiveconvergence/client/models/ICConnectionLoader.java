@@ -1,6 +1,6 @@
 package com.immersiveconvergence.client.models;
 
-import com.google.common.collect.ImmutableMap;
+import com.immersiveconvergence.api.client.ICObjParts;
 
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
@@ -29,6 +29,6 @@ public final class ICConnectionLoader implements ICustomModelLoader {
         String path = modelLocation.getPath();
         ResourceLocation base = BASES.get(path.substring(path.indexOf(PREFIX) + PREFIX.length()));
         if (base == null) { return ModelLoaderRegistry.getMissingModel(); }
-        return new ICConnectionModel(ModelLoaderRegistry.getModel(base).process(ImmutableMap.of("flip-v", "true")));
+        return new ICConnectionModel(ICObjParts.flipV(ModelLoaderRegistry.getModel(base)));
     }
 }

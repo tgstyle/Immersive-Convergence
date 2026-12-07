@@ -3,6 +3,7 @@ package com.immersiveconvergence.client;
 import com.immersiveconvergence.api.util.ICLogger;
 import com.immersiveconvergence.api.util.ICResources;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.MetadataSerializer;
@@ -39,6 +40,8 @@ import javax.annotation.Nullable;
         ordered.add(instance);
         return ordered;
     }
+
+    public static void addDefaultPack(IResourcePack pack) { Minecraft.getMinecraft().defaultResourcePacks.add(pack); }
 
     @Nullable private Path find(ResourceLocation location) {
         try {

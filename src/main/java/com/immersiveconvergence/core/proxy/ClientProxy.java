@@ -4,6 +4,8 @@ import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.ICIntegration;
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
+import com.immersiveconvergence.api.client.ICClientUtils;
+import com.immersiveconvergence.api.client.ICSoundHandler;
 import com.immersiveconvergence.api.client.IICOBJModelCallback;
 import com.immersiveconvergence.api.client.split.MultiblockTextureHandler;
 import com.immersiveconvergence.api.client.split.SplitModelHandler;
@@ -41,23 +43,32 @@ import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.renderer.block.model.ModelRotation;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
 import net.minecraftforge.client.model.obj.OBJLoader;
+import net.minecraftforge.common.model.TRSRTransformation;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.PlayerEvent;
+import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 import net.minecraftforge.fml.relauncher.Side;
 
 import java.util.Objects;
+import java.util.Random;
 
 @SuppressWarnings("unused") @Mod.EventBusSubscriber(modid = ImmersiveConvergence.MODID, value = Side.CLIENT) public class ClientProxy extends CommonProxy {
 
@@ -146,4 +157,23 @@ import java.util.Objects;
     @Override public void openRotorCreativeGui(TileEntityRotorCreative tile) { Minecraft.getMinecraft().displayGuiScreen(new GuiRotorCreative(tile)); }
 
     @Override public <T> Object objCallbackAdapter(IICOBJModelCallback<T> callback) { return new IEClientOBJCallbackAdapter<>(callback); }
+
+    @Override public String format(String key, Object... args) { return I18n.format(key, args); }
+
+    @Override public TRSRTransformation modelRotation(int angleX, int angleY) { return TRSRTransformation.from(ModelRotation.getModelRotation(angleX, angleY)); }
+
+    @Override public int fluidColor(FluidStack fluid) { return ICClientUtils.fluidColor(fluid); }
+
+    @Override public boolean skipParticles(Random rand, BlockPos pos, double distanceLimit) {
+        int particleSetting = Minecraft.getMinecraft().gameSettings.particleSetting;
+        if (particleSetting == 2 || (particleSetting == 1 && rand.nextInt(3) == 0)) { return true; }
+        EntityPlayer player = Minecraft.getMinecraft().player;
+        return pos.distanceSq(player.posX, player.posY, player.posZ) > distanceLimit * distanceLimit;
+    }
+
+    @SubscribeEvent public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) { ICSoundHandler.deleteAllSounds(); }
+
+    @SubscribeEvent public static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) { ICSoundHandler.deleteAllSounds(); }
+
+    @SubscribeEvent public static void onDisconnected(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) { ICSoundHandler.deleteAllSounds(); }
 }

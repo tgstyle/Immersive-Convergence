@@ -105,6 +105,8 @@ minecraft {
     )
 }
 
+mcpTasks.deobfuscationATs.from('src/main/resources/META-INF/immersiveconvergence_at.cfg')
+
 repositories {
     maven {
         url = "https://cursemaven.com"
@@ -199,7 +201,8 @@ jar {
     manifest {
         attributes(
                 'FMLCorePlugin': 'com.immersiveconvergence.core.ICMixin',
-                'FMLCorePluginContainsFMLMod': 'true'
+                'FMLCorePluginContainsFMLMod': 'true',
+                'FMLAT': 'immersiveconvergence_at.cfg'
         )
     }
     onlyIf { needsJar() }

@@ -1,5 +1,7 @@
 package com.immersiveconvergence.common;
 
+import com.immersiveconvergence.common.blocks.pipes.TileEntityFluidPipeAlternative;
+
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.energy.wires.IWireCoil;
 import blusunrize.immersiveengineering.common.Config;
@@ -28,4 +30,8 @@ public final class IEIntegrationBridge {
     public static ItemStack cokeOven() { return new ItemStack(IEContent.blockStoneDevice, 1, BlockTypes_StoneDevices.COKE_OVEN.getMeta()); }
 
     public static boolean isWireCoil(ItemStack stack) { return stack.getItem() instanceof IWireCoil; }
+
+    public static void forgetIndirectConnections(int dimension) { TileEntityFluidPipeAlternative.indirectConnections.remove(dimension); }
+
+    public static void clearIndirectConnections() { TileEntityFluidPipeAlternative.indirectConnections.clear(); }
 }

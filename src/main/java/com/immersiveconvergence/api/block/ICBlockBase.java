@@ -288,8 +288,9 @@ import java.util.*;
     public String createRegistryName() { return context.modid + ":" + name; }
 
     public interface IBlockEnum extends IStringSerializable {
-        int getMeta();
-        boolean listForCreative();
+        default int getMeta() { return ((Enum<?>)this).ordinal(); }
+        default boolean listForCreative() { return true; }
+        @Override @Nonnull default String getName() { return ((Enum<?>)this).name().toLowerCase(Locale.ROOT); }
     }
 
     @SideOnly(Side.CLIENT) @Override @Nullable public StateMapperBase getCustomMapper() { return null; }

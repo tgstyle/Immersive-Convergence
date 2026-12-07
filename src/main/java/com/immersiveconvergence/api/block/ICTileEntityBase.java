@@ -5,7 +5,9 @@ import com.immersiveconvergence.api.energy.ICFluxWrapper;
 import com.immersiveconvergence.api.energy.IICFluxConnector;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IDirectionalTile;
 import com.immersiveconvergence.api.bridge.ICBridges;
+import com.immersiveconvergence.api.network.BinaryTileSyncMessage;
 
+import io.netty.buffer.Unpooled;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -29,6 +31,7 @@ import javax.annotation.Nullable;
 
 @SuppressWarnings("unused") public abstract class ICTileEntityBase extends TileEntity {
     private static Double renderDistanceMultiplier;
+    public int requestCooldown = 0;
 
     @Override public void readFromNBT(@Nonnull NBTTagCompound nbt) {
         super.readFromNBT(nbt);
@@ -133,6 +136,18 @@ import javax.annotation.Nullable;
         world.notifyBlockUpdate(pos, state, newState, 3);
         world.notifyNeighborsOfStateChange(pos, newState.getBlock(), true);
     }
+
+    public void efficientMarkDirty() {
+        if (world != null) { world.getChunk(getPos()).markDirty(); }
+    }
+
+    protected void requestOverlaySync() {
+        if (requestCooldown > 0) { return; }
+        BinaryTileSyncMessage.sendToServer(getPos(), Unpooled.copyBoolean(true));
+        requestCooldown = 20;
+    }
+
+    protected void tickRequestCooldown() { if (requestCooldown > 0) { requestCooldown--; } }
 
     @Override public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityEnergy.ENERGY && this instanceof IICFluxConnector) { return ((IICFluxConnector)this).getCapabilityWrapper(facing) != null; }

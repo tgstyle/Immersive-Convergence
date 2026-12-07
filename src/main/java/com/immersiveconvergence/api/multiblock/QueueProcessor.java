@@ -145,7 +145,7 @@ import java.util.function.BooleanSupplier;
         if (templateMode) {
             if (!creative) { return Result.FALLBACK; }
             for (BlockPos pos2 : positions) {
-                ICMultiblockPart part = ICMultiblockPart.of(world.getTileEntity(pos2));
+                ICMultiblockPart part = pos2.equals(brokenPos) ? broken : ICMultiblockPart.of(world.getTileEntity(pos2));
                 if (part == null) { continue; }
                 int[] partOffset = part.getPartOffset();
                 Vec3i diff = pos2.subtract(masterPos);
@@ -167,7 +167,7 @@ import java.util.function.BooleanSupplier;
         for (BlockPos pos2 : positions) {
             ItemStack s = ItemStack.EMPTY;
             boolean breakable = false;
-            ICMultiblockPart part = ICMultiblockPart.of(world.getTileEntity(pos2));
+            ICMultiblockPart part = pos2.equals(brokenPos) ? broken : ICMultiblockPart.of(world.getTileEntity(pos2));
             if (part != null) {
                 int[] partOffset = part.getPartOffset();
                 Vec3i diff = pos2.subtract(masterPos);

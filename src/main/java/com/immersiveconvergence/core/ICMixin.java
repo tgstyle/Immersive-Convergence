@@ -29,6 +29,13 @@ import java.util.jar.JarFile;
     private static final String[] PROBE_CLASSES = {IE_PROBE_CLASS, IP_PROBE_CLASS};
     private static Map<String, File> installedProbes;
 
+    public ICMixin() {
+        Thread.setDefaultUncaughtExceptionHandler((thread, t) -> {
+            System.err.println("Uncaught exception in thread " + thread.getName() + ":");
+            t.printStackTrace(System.err);
+        });
+    }
+
     @Override public String[] getASMTransformerClass() { return new String[0]; }
 
     @Override public String getModContainerClass() { return null; }

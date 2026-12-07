@@ -14,9 +14,12 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @SuppressWarnings("unused") public final class ShapeData extends GenericShape {
     private static final Gson GSON = new Gson();
+    private static final Map<String, ShapeData> CACHE = new ConcurrentHashMap<>();
     public final MultiblockJSONSchema data;
     public final TemplateData template;
     public final BlockPos masterPos, triggerPos;
@@ -38,6 +41,8 @@ import java.util.List;
         this.hasShape = data != null && data.shapeAABB != null && data.shapeAABB.size() > 0;
         this.shapes = shapes;
     }
+
+    public static ShapeData get(String modid, String id) { return CACHE.computeIfAbsent(modid + ":" + id, key -> load(modid, id)); }
 
     public static ShapeData load(String modid, String id) {
         TemplateData template = TemplateData.load(modid, id);

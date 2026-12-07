@@ -6,6 +6,7 @@ import blusunrize.immersiveengineering.api.energy.wires.ImmersiveNetHandler;
 import blusunrize.immersiveengineering.api.energy.wires.TileEntityImmersiveConnectable;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
+import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.DefaultFurnaceAdapter;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.HeatableAdapter;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.IExternalHeatable;
 import blusunrize.immersiveengineering.client.models.IOBJModelCallback;
@@ -15,11 +16,13 @@ import blusunrize.immersiveengineering.common.util.inventory.IEInventoryHandler;
 import blusunrize.immersiveengineering.common.util.inventory.IIEInventory;
 import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.client.IICOBJModelCallback;
+import com.immersiveconvergence.api.util.ICFurnaceHeater;
 import com.immersiveconvergence.api.wires.fittings.ICTileEntityConnectable;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.NonNullList;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.IExtendedBlockState;
@@ -75,6 +78,8 @@ public final class IETileBridge {
     @SuppressWarnings("unchecked") public static int heatExternal(TileEntity target, int energyAvailable, boolean redstone) {
         if (target instanceof IExternalHeatable) { return ((IExternalHeatable)target).doHeatTick(energyAvailable, redstone); }
         HeatableAdapter<TileEntity> adapter = ExternalHeaterHandler.getHeatableAdapter(target.getClass());
-        return adapter == null ? 0 : adapter.doHeatTick(target, energyAvailable, redstone);
+        if (adapter == null) { return 0; }
+        if (adapter.getClass() == DefaultFurnaceAdapter.class && target instanceof TileEntityFurnace) { return ICFurnaceHeater.heat((TileEntityFurnace)target, energyAvailable, redstone, Math.max(1, ExternalHeaterHandler.defaultFurnaceEnergyCost), ExternalHeaterHandler.defaultFurnaceSpeedupCost); }
+        return adapter.doHeatTick(target, energyAvailable, redstone);
     }
 }

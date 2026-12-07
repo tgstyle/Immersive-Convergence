@@ -1,7 +1,6 @@
 package com.immersiveconvergence.api.block;
 
 import com.immersiveconvergence.api.client.split.SplitModelProperties;
-import com.immersiveconvergence.api.multiblock.MultiblockDrops;
 import com.immersiveconvergence.api.multiblock.TileEntityTemplateMultiblock;
 
 import com.immersiveconvergence.api.multiblock.ICTileEntityMultiblockPart;
@@ -49,7 +48,6 @@ import java.util.Locale;
             if (te instanceof TileEntityTemplateMultiblock) {
                 TileEntityTemplateMultiblock<?, ?, ?> tile = (TileEntityTemplateMultiblock<?, ?, ?>) te;
                 tile.shouldDropOriginal = false;
-                tile.shouldDropInventory = false;
             }
         }
         return super.removedByPlayer(state, world, pos, player, willHarvest);
@@ -59,7 +57,6 @@ import java.util.Locale;
         TileEntity tileEntity = world.getTileEntity(pos);
         if (tileEntity instanceof TileEntityTemplateMultiblock) {
             TileEntityTemplateMultiblock<?, ?, ?> tile = (TileEntityTemplateMultiblock<?, ?, ?>) tileEntity;
-            if (tile.shouldDropInventory) { MultiblockDrops.dropMasterInventory(world, pos, tile); }
             if (world.getGameRules().getBoolean("doTileDrops") && tile.shouldDropOriginal) if (!tile.formed && tile.pos == -1 && !tile.getOriginalBlock().isEmpty()) { world.spawnEntity(new EntityItem(world, pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, tile.getOriginalBlock().copy())); }
         }
         if (tileEntity instanceof ICTileEntityMultiblockPart) { ((ICTileEntityMultiblockPart<?>) tileEntity).disassemble(); }

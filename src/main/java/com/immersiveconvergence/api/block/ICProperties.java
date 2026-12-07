@@ -1,19 +1,27 @@
 package com.immersiveconvergence.api.block;
 
+import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
 
 import com.google.common.base.Optional;
 import com.google.common.collect.ImmutableList;
 
+import net.minecraft.block.Block;
+import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.properties.PropertyHelper;
+import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
+import net.minecraftforge.common.property.ExtendedBlockState;
 import net.minecraftforge.common.property.IUnlistedProperty;
 
 import javax.annotation.Nonnull;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Set;
 
 @SuppressWarnings("unused") public class ICProperties {
@@ -23,12 +31,13 @@ import java.util.Set;
     public static final PropertyBoolInverted DYNAMICRENDER = PropertyBoolInverted.create("_1dynamicrender");
     public static final PropertySet CONNECTIONS = new PropertySet("conns");
 
-    public static IUnlistedProperty<?>[] appendConnections(IUnlistedProperty<?>[] unlisted) {
-        int extra = com.immersiveconvergence.api.ICMods.immersiveEngineering() ? 2 : 1;
-        IUnlistedProperty<?>[] array = java.util.Arrays.copyOf(unlisted, unlisted.length + extra);
-        array[unlisted.length] = CONNECTIONS;
-        if (extra == 2) { array[unlisted.length + 1] = ICBridges.tile().connectionsProperty(); }
-        return array;
+    public static ExtendedBlockState withConnections(Block block, BlockStateContainer base, IUnlistedProperty<?>... extra) {
+        List<IUnlistedProperty<?>> unlisted = new ArrayList<>();
+        if (base instanceof ExtendedBlockState) { unlisted.addAll(((ExtendedBlockState)base).getUnlistedProperties()); }
+        unlisted.add(CONNECTIONS);
+        if (ICMods.immersiveEngineering()) { unlisted.add(ICBridges.tile().connectionsProperty()); }
+        Collections.addAll(unlisted, extra);
+        return new ExtendedBlockState(block, base.getProperties().toArray(new IProperty<?>[0]), unlisted.toArray(new IUnlistedProperty<?>[0]));
     }
 
     public static final PropertySideConfig[] SIDECONFIG = {

@@ -34,4 +34,20 @@ public final class MultiblockDrops {
             if (!s.isEmpty()) { world.spawnEntity(new EntityItem(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, s.copy())); }
         }
     }
+
+    public static void scatterMasterInventory(World world, BlockPos masterPos, @Nullable TileEntity master) {
+        if (!(master instanceof IICInventory)) { return; }
+        NonNullList<ItemStack> dropped = droppedItemsOf(master);
+        if (dropped == null) { return; }
+        for (ItemStack stack : dropped) {
+            if (stack.isEmpty()) { continue; }
+            EntityItem item = new EntityItem(world, masterPos.getX() + world.rand.nextFloat() * 0.8F + 0.1F, masterPos.getY() + world.rand.nextFloat() * 0.8F + 0.1F, masterPos.getZ() + world.rand.nextFloat() * 0.8F + 0.1F, stack.copy());
+            item.motionX = world.rand.nextGaussian() * 0.05;
+            item.motionY = world.rand.nextGaussian() * 0.05 + 0.2F;
+            item.motionZ = world.rand.nextGaussian() * 0.05;
+            world.spawnEntity(item);
+        }
+        NonNullList<ItemStack> inventory = ((IICInventory)master).getInventory();
+        if (inventory != null) { inventory.clear(); }
+    }
 }

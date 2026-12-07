@@ -4,6 +4,7 @@ import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.multiblock.ICBlockTags;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.common.ICContent;
+import com.immersiveconvergence.common.IEIntegrationBridge;
 import com.immersiveconvergence.common.blocks.conveyors.ICConveyorRegistry;
 import com.immersiveconvergence.common.blocks.pipes.ICPipeRegistry;
 import com.immersiveconvergence.common.energy.IEWireBridge;
@@ -16,7 +17,9 @@ import com.immersiveconvergence.core.network.ICWireDeltaPacket;
 import com.immersiveconvergence.core.network.ICWireSyncPacket;
 import com.immersiveconvergence.core.proxy.CommonProxy;
 import com.immersiveconvergence.core.registration.ICCreativeTab;
+import com.immersiveconvergence.core.registration.ICOreWorldGen;
 import com.immersiveconvergence.core.util.ICStartup;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.Mod.Instance;
@@ -25,6 +28,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppingEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
@@ -37,12 +41,13 @@ import net.minecraftforge.fml.relauncher.Side;
     public static final SimpleNetworkWrapper packetHandler = NetworkRegistry.INSTANCE.newSimpleChannel(MODID);
     @Instance(MODID) public static ImmersiveConvergence instance;
 
-    static { ICCreativeTab.register(); }
+    static { FluidRegistry.enableUniversalBucket(); ICCreativeTab.register(); }
 
     @EventHandler public void preInit(FMLPreInitializationEvent event) {
         ICStartup.configure(event);
         ICStartup.installServices();
         ICContent.preInit();
+        ICOreWorldGen.register();
         ICCompatModule.preInitAll();
         if (ICMods.immersiveEngineering()) { IEMultiblocks.init(); }
         ICPipeRegistry.register();
@@ -75,4 +80,6 @@ import net.minecraftforge.fml.relauncher.Side;
     }
 
     @EventHandler public void loadComplete(FMLLoadCompleteEvent event) { proxy.loadComplete(); }
+
+    @EventHandler public void serverStopping(FMLServerStoppingEvent event) { if (ICMods.immersiveEngineering()) { IEIntegrationBridge.clearIndirectConnections(); } }
 }

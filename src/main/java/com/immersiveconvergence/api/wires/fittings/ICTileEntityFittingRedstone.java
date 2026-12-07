@@ -5,6 +5,7 @@ import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IBlockBounds;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IBlockOverlayText;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IDirectionalTile;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IHammerInteraction;
+import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.INeighbourChangeTile;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IRedstoneOutput;
 import com.immersiveconvergence.api.wires.ICConnectionPoint;
 import com.immersiveconvergence.api.wires.ICWire;
@@ -20,6 +21,7 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ITickable;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -28,7 +30,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 @SuppressWarnings("unused") public class ICTileEntityFittingRedstone extends ICTileEntityConnectable
-        implements ITickable, IDirectionalTile, IRedstoneOutput, IHammerInteraction, IBlockBounds, IBlockOverlayText, IICOBJModelCallback<IBlockState> {
+        implements ITickable, IDirectionalTile, IRedstoneOutput, IHammerInteraction, IBlockBounds, IBlockOverlayText, INeighbourChangeTile, IICOBJModelCallback<IBlockState> {
 
     public EnumFacing facing = EnumFacing.DOWN;
     public int ioMode = 0;
@@ -70,6 +72,15 @@ import javax.annotation.Nullable;
     }
 
     @Override public boolean canConnectRedstone(@Nonnull IBlockState state, @Nonnull EnumFacing side) { return true; }
+
+    @Override public void onNeighborBlockChange(BlockPos otherPos) {
+        if (world.isAirBlock(pos.offset(facing))) {
+            getBlockType().dropBlockAsItem(world, pos, world.getBlockState(pos), 0);
+            world.setBlockToAir(pos);
+            return;
+        }
+        if (isRSInput()) { rsDirty = true; }
+    }
 
     public void onChange() {
         if (!isInvalid() && isRSOutput()) { notifyOutput(); }

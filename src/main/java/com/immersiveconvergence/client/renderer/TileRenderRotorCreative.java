@@ -7,13 +7,10 @@ import com.immersiveconvergence.api.client.ICClientUtils;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
-import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.math.BlockPos;
 import org.lwjgl.opengl.GL11;
 public class TileRenderRotorCreative extends TileEntitySpecialRenderer<TileEntityRotorCreative> {
@@ -26,8 +23,6 @@ public class TileRenderRotorCreative extends TileEntitySpecialRenderer<TileEntit
         state = state.getBlock().getActualState(state, getWorld(), blockPos);
         IBlockState dynamicState = state.withProperty(ICProperties.DYNAMICRENDER, true);
         IBakedModel model = blockRenderer.getModelForState(dynamicState);
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.getBuffer();
         GlStateManager.pushMatrix();
         GlStateManager.translate(x + 0.5, y + 0.5, z + 0.5);
         RenderHelper.disableStandardItemLighting();
@@ -37,11 +32,7 @@ public class TileRenderRotorCreative extends TileEntitySpecialRenderer<TileEntit
         float rotation = te.getAnimation().getAnimationRotation() + te.getAnimation().getAnimationMomentum() * partialTicks;
         GlStateManager.rotate(rotation, te.facing.getXOffset(), 0, te.facing.getZOffset());
         ICClientUtils.bindAtlas();
-        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
-        buffer.setTranslation(-0.5, -0.5, -0.5);
-        RenderUtils.renderModelTESRFancy(model.getQuads(dynamicState, null, 0L), buffer, te.getWorld(), blockPos, false);
-        buffer.setTranslation(0, 0, 0);
-        tessellator.draw();
+        RenderUtils.drawQuads(model.getQuads(dynamicState, null, 0L), te.getWorld(), blockPos, -0.5, -0.5, -0.5, false);
         GlStateManager.enableCull();
         RenderHelper.enableStandardItemLighting();
         GlStateManager.popMatrix();

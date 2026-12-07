@@ -20,11 +20,6 @@ public abstract class ICTileEntityOSD extends ICTileEntityBase implements ITicka
     public long acceptedAmount = 0;
     public long lastAcceptedAmount = 0;
     public int secondCounter = 0;
-    public int requestCooldown = 0;
-
-    public void efficientMarkDirty() {
-        if (world != null) { world.getChunk(this.getPos()).markDirty(); }
-    }
 
     @Override public void readCustomNBT(@Nonnull NBTTagCompound nbt, boolean descPacket) { lastAcceptedAmount = nbt.getLong("lastAcceptedAmount"); }
 
@@ -35,10 +30,7 @@ public abstract class ICTileEntityOSD extends ICTileEntityBase implements ITicka
     }
 
     @Override public void update() {
-        if (world.isRemote) {
-            if (requestCooldown > 0) { requestCooldown--; }
-            return;
-        }
+        if (world.isRemote) { tickRequestCooldown(); return; }
         if (++secondCounter < 20) { return; }
         lastAcceptedAmount = acceptedAmount;
         acceptedAmount = 0;
@@ -52,12 +44,6 @@ public abstract class ICTileEntityOSD extends ICTileEntityBase implements ITicka
     protected String formattedAmount() { return NUMBER_FORMAT.format(perTick() ? lastAcceptedAmount / 20.0 : lastAcceptedAmount); }
 
     protected static String localize(String key, Object... args) { return new TextComponentTranslation(key, args).getUnformattedText(); }
-
-    protected void requestOverlaySync() {
-        if (requestCooldown > 0) { return; }
-        BinaryTileSyncMessage.sendToServer(getPos(), Unpooled.copyBoolean(true));
-        requestCooldown = 20;
-    }
 
     @Override public void receiveMessageFromClient(ByteBuf buf, EntityPlayerMP player) {
         ByteBuf message = Unpooled.copyLong(lastAcceptedAmount);

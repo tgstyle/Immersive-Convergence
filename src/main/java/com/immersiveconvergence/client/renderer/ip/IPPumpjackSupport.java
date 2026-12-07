@@ -1,10 +1,10 @@
 package com.immersiveconvergence.client.renderer.ip;
 
+import com.immersiveconvergence.api.client.ICObjParts;
 import com.immersiveconvergence.api.client.split.SplitModelHandler;
 import com.immersiveconvergence.api.util.ICLogger;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEMultiblockRegistry;
 
-import com.google.common.collect.ImmutableMap;
 import flaxbeard.immersivepetroleum.common.IPContent;
 import flaxbeard.immersivepetroleum.common.blocks.metal.TileEntityPumpjack;
 import net.minecraft.client.renderer.block.model.IBakedModel;
@@ -49,7 +49,7 @@ public final class IPPumpjackSupport {
     private static IBakedModel bake(String name) {
         try {
             IModel model = ModelLoaderRegistry.getModel(new ResourceLocation(NAMESPACE, "block/multiblock/" + name + ".obj"));
-            return model.process(ImmutableMap.of("flip-v", "true")).bake(TRSRTransformation.identity(), DefaultVertexFormats.BLOCK, ModelLoader.defaultTextureGetter());
+            return ICObjParts.flipV(model).bake(TRSRTransformation.identity(), DefaultVertexFormats.BLOCK, ModelLoader.defaultTextureGetter());
         }
         catch (Exception e) {
             ICLogger.error("Could not bake pumpjack model " + name + ": " + e);

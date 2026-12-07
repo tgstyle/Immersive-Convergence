@@ -34,6 +34,8 @@ public class ICMth {
         return Math.abs((long) a * (long) b) / gcd(a, b);
     }
 
+    public static float remapRange(float inMin, float inMax, float outMin, float outMax, float value) { return outMin + ((value - inMin) / (inMax - inMin)) * (outMax - outMin); }
+
     public static int choose(EnumFacing.Axis axis, int x, int y, int z) {
         switch (axis) {
             case X: return x;

@@ -2,6 +2,7 @@ package com.immersiveconvergence.common.blocks.pipes;
 
 import com.immersiveconvergence.api.fluid.IICFluidPipe;
 
+import com.immersiveconvergence.api.fluid.ICFluidSplit;
 import com.immersiveconvergence.api.fluid.ICPipes;
 import com.immersiveconvergence.api.fluid.IICPipe;
 import com.immersiveconvergence.mixin.accessor.immersiveengineering.TileEntityFluidPipeAccessor;
@@ -463,68 +464,31 @@ public class TileEntityFluidPipeAlternative extends TileEntityFluidPipe implemen
         @Override public IFluidTankProperties[] getTankProperties() { return new IFluidTankProperties[] { new FluidTankProperties(null, ICPipes.getTransferableAmount(true), true, false) }; }
 
         private int fastFill(FluidStack resource, boolean doFill) {
-            int remaining = resource.amount;
-            FluidStack fillStack = resource.copy();
             List<ITDirectionalFluidOutput> outputList = getITConnectedFluidHandlers(pos, world);
-            if (outputList.isEmpty()) { return 0; }
             BlockPos ccFrom = pos.offset(origin);
-            ArrayList<ITDirectionalFluidOutput> candidates = new ArrayList<>();
+            List<ITDirectionalFluidOutput> eligible = new ArrayList<>();
             for (ITDirectionalFluidOutput output : outputList) {
                 BlockPos cc = output.containingTile.getPos();
-                if (!cc.equals(ccFrom) && world.isBlockLoaded(cc) && !TileEntityFluidPipeAlternative.this.equals(output.containingTile)) {
-                    fillStack.amount = remaining;
-                    FluidStack tempStack = fillStack.copy();
-                    if (!IICFluidPipe.is(output.containingTile)) { IICFluidPipe.stripPressure(tempStack); }
-                    int temp = output.output.fill(tempStack, false);
-                    if (temp > 0) { candidates.add(output); }
-                }
+                if (!cc.equals(ccFrom) && world.isBlockLoaded(cc) && !TileEntityFluidPipeAlternative.this.equals(output.containingTile)) { eligible.add(output); }
             }
-            if (candidates.isEmpty()) { return 0; }
-            int f = 0;
+            if (eligible.isEmpty()) { return 0; }
+            int size = eligible.size();
+            IFluidHandler[] handlers = new IFluidHandler[size];
+            boolean[] pipes = new boolean[size];
+            for (int i = 0; i < size; i++) {
+                handlers[i] = eligible.get(i).output;
+                pipes[i] = IICFluidPipe.is(eligible.get(i).containingTile);
+            }
+            ICFluidSplit split = new ICFluidSplit(handlers, pipes);
+            for (int i = 0; i < size; i++) { split.offer(i, Math.min(handlers[i].fill(ICUtils.copyFluidStackWithAmount(resource, resource.amount, !pipes[i]), false), resource.amount)); }
+            if (split.total() == 0) { return 0; }
+            int amount = Math.min(resource.amount, split.total());
             if (ICPipes.lastServed()) {
-                ArrayList<ITDirectionalFluidOutput> toTry = new ArrayList<>(candidates);
-                if (lastSuccessfulOutput != null && toTry.contains(lastSuccessfulOutput)) {
-                    toTry.remove(lastSuccessfulOutput);
-                    toTry.add(0, lastSuccessfulOutput);
-                }
-                for (ITDirectionalFluidOutput output : toTry) {
-                    fillStack.amount = remaining;
-                    FluidStack tempStack = fillStack.copy();
-                    if (!IICFluidPipe.is(output.containingTile)) { IICFluidPipe.stripPressure(tempStack); }
-                    int r = output.output.fill(tempStack, doFill);
-                    if (r > 0 && doFill) { lastSuccessfulOutput = output; }
-                    f += r;
-                    remaining -= r;
-                    if (remaining <= 0) { break; }
-                }
+                int first = split.serve(amount, eligible.indexOf(lastSuccessfulOutput));
+                if (doFill && first >= 0) { lastSuccessfulOutput = eligible.get(first); }
             }
-            else {
-                List<ITDirectionalFluidOutput> active = new ArrayList<>(candidates);
-                while (remaining > 0 && !active.isEmpty()) {
-                    int num = active.size();
-                    int per = remaining / num;
-                    int rem = remaining % num;
-                    List<ITDirectionalFluidOutput> nextActive = new ArrayList<>();
-                    for (ITDirectionalFluidOutput output : active) {
-                        int offer = per + (rem > 0 ? 1 : 0);
-                        if (offer > 0) { rem--; }
-                        if (offer == 0) {
-                            nextActive.add(output);
-                            continue;
-                        }
-                        FluidStack tempStack = fillStack.copy();
-                        tempStack.amount = offer;
-                        if (!IICFluidPipe.is(output.containingTile)) { IICFluidPipe.stripPressure(tempStack); }
-                        int r = output.output.fill(tempStack, doFill);
-                        f += r;
-                        remaining -= r;
-                        if (r == offer) { nextActive.add(output); }
-                        if (remaining <= 0) { break; }
-                    }
-                    active = nextActive;
-                }
-            }
-            return f;
+            else { split.spread(amount); }
+            return doFill ? split.commit(resource) : amount;
         }
 
         @Override public int fill(FluidStack resource, boolean doFill) {

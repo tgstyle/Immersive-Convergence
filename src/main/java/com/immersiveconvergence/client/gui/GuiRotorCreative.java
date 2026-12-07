@@ -5,6 +5,7 @@ import com.immersiveconvergence.api.network.TileSyncMessage;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
 
 import com.immersiveconvergence.api.client.ICClientUtils;
+import com.immersiveconvergence.api.client.gui.ICNumericTextFields;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -28,20 +29,6 @@ public class GuiRotorCreative extends GuiScreen {
 
     public GuiRotorCreative(TileEntityRotorCreative tile) { this.tile = tile; }
 
-    private static boolean isValidInput(String string) {
-        if (string.isEmpty() || string.equals("-")) { return true; }
-        try {
-            Integer.parseInt(string);
-            return true;
-        }
-        catch (NumberFormatException e) { return false; }
-    }
-
-    private static int safeStringToInt(String text) {
-        try { return Integer.parseInt(text); }
-        catch (NumberFormatException e) { return 0; }
-    }
-
     @Override public void initGui() {
         super.initGui();
         Keyboard.enableRepeatEvents(true);
@@ -49,7 +36,7 @@ public class GuiRotorCreative extends GuiScreen {
         guiTop = (height - LAYOUT_HEIGHT) / 2;
         rpmField = new GuiTextField(0, this.fontRenderer, guiLeft + 36, guiTop + 30, 30, 9);
         rpmField.setEnableBackgroundDrawing(false);
-        rpmField.setValidator(GuiRotorCreative::isValidInput);
+        rpmField.setValidator(ICNumericTextFields::isValidInt);
         rpmField.setText(String.valueOf(tile.rpm));
         rpmField.setFocused(true);
         this.buttonList.clear();
@@ -60,7 +47,7 @@ public class GuiRotorCreative extends GuiScreen {
 
     private void apply() {
         String text = rpmField.getText();
-        int rpm = text.isEmpty() || text.equals("-") ? 0 : safeStringToInt(text);
+        int rpm = ICNumericTextFields.parseInt(text);
         NBTTagCompound tag = new NBTTagCompound();
         tag.setInteger("rpm", rpm);
         ImmersiveConvergence.packetHandler.sendToServer(new TileSyncMessage(tile, tag));

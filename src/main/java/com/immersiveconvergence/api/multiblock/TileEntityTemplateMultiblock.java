@@ -8,6 +8,7 @@ import com.immersiveconvergence.api.crafting.ICRecipe;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IPlayerInteraction;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.ISelectionBounds;
 import com.immersiveconvergence.api.network.MessageStopSound;
+import com.immersiveconvergence.api.util.ICFluidTank;
 import com.immersiveconvergence.api.util.ICUtils;
 import com.immersiveconvergence.api.util.IICInventory;
 
@@ -28,7 +29,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
@@ -36,7 +36,9 @@ import net.minecraft.util.math.Vec3i;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.IFluidTank;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -51,7 +53,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
     private boolean boundsCacheMirrored;
     private int boundsCacheKey;
     public boolean shouldDropOriginal = true;
-    public boolean shouldDropInventory = true;
     private Map<String, List<PoICache>> poiCache;
     protected boolean needsNotify = true;
 
@@ -195,6 +196,18 @@ import net.minecraftforge.fml.relauncher.SideOnly;
             }
         }
         return cleared;
+    }
+
+    public void pushFluid(String poiName, ICFluidTank tank) {
+        if (tank.getFluidAmount() <= 0) { return; }
+        IFluidHandler handler = FluidUtil.getFluidHandler(getWorld(), poiFrontPos(poiName), poi(poiName).facing.getOpposite());
+        if (handler == null) { return; }
+        FluidStack offer = tank.drain(tank.getFluidAmount(), false);
+        if (offer == null) { return; }
+        int accepted = handler.fill(offer, false);
+        if (accepted <= 0) { return; }
+        FluidStack taken = tank.drain(accepted, true);
+        if (taken != null) { handler.fill(taken, true); }
     }
 
     @Override public boolean interact(@Nonnull EnumFacing side, @Nonnull EntityPlayer player, @Nonnull EnumHand hand, @Nonnull ItemStack heldItem, float hitX, float hitY, float hitZ) {
@@ -456,23 +469,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
             BlockPos masterPos = getPos().add(-offset[0], -offset[1], -offset[2]);
             if (QueueProcessor.isDisassembling(world, masterPos)) { return; }
             sendStopSounds();
-            TileEntity teMaster = world.getTileEntity(masterPos);
-            if (teMaster instanceof IICInventory && shouldDropInventory) {
-                NonNullList<ItemStack> inv = ((IICInventory)teMaster).getInventory();
-                for (ItemStack stack : inv) {
-                    if (!stack.isEmpty()) {
-                        float rx = world.rand.nextFloat() * 0.8F + 0.1F;
-                        float ry = world.rand.nextFloat() * 0.8F + 0.1F;
-                        float rz = world.rand.nextFloat() * 0.8F + 0.1F;
-                        EntityItem entityitem = new EntityItem(world, masterPos.getX() + rx, masterPos.getY() + ry, masterPos.getZ() + rz, stack.copy());
-                        entityitem.motionX = world.rand.nextGaussian() * 0.05;
-                        entityitem.motionY = world.rand.nextGaussian() * 0.05 + 0.2F;
-                        entityitem.motionZ = world.rand.nextGaussian() * 0.05;
-                        world.spawnEntity(entityitem);
-                    }
-                }
-                inv.clear();
-            }
+            MultiblockDrops.scatterMasterInventory(world, masterPos, isDummy() ? world.getTileEntity(masterPos) : this);
             if (QueueProcessor.handleDisassembly(this, structureDimensions, shouldDropOriginal) != QueueProcessor.Result.FALLBACK) { return; }
             BlockPos startPos = getBlockPosForPos(0);
             long time = world.getTotalWorldTime();
@@ -480,7 +477,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
                 int ww = mirrored ? -w : w;
                 BlockPos pos2 = startPos.offset(facing, l).offset(facing.rotateY(), ww).add(0, h, 0);
                 ItemStack s = ItemStack.EMPTY;
-                TileEntity te = world.getTileEntity(pos2);
+                TileEntity te = pos2.equals(getPos()) ? this : world.getTileEntity(pos2);
                 if (te instanceof ICTileEntityMultiblockPart) {
                     ICTileEntityMultiblockPart<?> part = (ICTileEntityMultiblockPart<?>)te;
                     Vec3i diff = pos2.subtract(masterPos);

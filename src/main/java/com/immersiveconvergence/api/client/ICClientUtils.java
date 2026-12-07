@@ -5,6 +5,7 @@ import com.immersiveconvergence.api.bridge.ICBridges;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
@@ -133,6 +134,16 @@ import java.util.concurrent.ConcurrentHashMap;
         tooltip.add(tankCapacity > 0 ? amount + "/" + tankCapacity + "mB" : amount + "mB");
     }
 
+    public static void drawFillUp(GuiContainer gui, int x, int y, int u, int v, int w, int h, float fraction) {
+        int height = Math.round(h * fraction);
+        if (height > 0) { gui.drawTexturedModalRect(gui.getGuiLeft() + x, gui.getGuiTop() + y + h - height, u, v + h - height, w, height); }
+    }
+
+    public static void drawFillRight(GuiContainer gui, int x, int y, int u, int v, int w, int h, float fraction) {
+        int width = Math.round(w * fraction);
+        if (width > 0) { gui.drawTexturedModalRect(gui.getGuiLeft() + x, gui.getGuiTop() + y, u, v, width, h); }
+    }
+
     public static void handleGuiTank(IFluidTank tank, int x, int y, int w, int h, int oX, int oY, int oW, int oH, int mX, int mY, String originalTexture, ArrayList<String> tooltip) { handleGuiTank(tank.getFluid(), tank.getCapacity(), x, y, w, h, oX, oY, oW, oH, mX, mY, originalTexture, tooltip); }
 
     public static void handleGuiTank(FluidStack fluid, int capacity, int x, int y, int w, int h, int oX, int oY, int oW, int oH, int mX, int mY, String originalTexture, ArrayList<String> tooltip) {
@@ -258,5 +269,34 @@ import java.util.concurrent.ConcurrentHashMap;
         vId = invert ? 0 : 3;
         putVertexData(format, builder, vertices[vId], faceNormal, uvs[vId > 1 ? 2 : 0], uvs[1], sprite, colour, alpha[vId]);
         return builder.build();
+    }
+
+    public static int fluidColor(FluidStack fluid) {
+        int tint = fluid.getFluid().getColor(fluid);
+        TextureAtlasSprite sprite = mc().getTextureMapBlocks().getAtlasSprite(fluid.getFluid().getStill(fluid).toString());
+        int texture = averageColor(sprite.getFrameTextureData(0)[0]);
+        int r = ((texture >> 16 & 0xff) * (tint >> 16 & 0xff)) / 255;
+        int g = ((texture >> 8 & 0xff) * (tint >> 8 & 0xff)) / 255;
+        int b = ((texture & 0xff) * (tint & 0xff)) / 255;
+        return 0xff000000 | r << 16 | g << 8 | b;
+    }
+
+    private static int averageColor(int[] pixels) {
+        int red = 0, green = 0, blue = 0, count = 0;
+        for (int p : pixels) {
+            int alpha = p >> 24 & 0xff;
+            if (alpha > 0) {
+                red += (p >> 16 & 0xff) * alpha / 255;
+                green += (p >> 8 & 0xff) * alpha / 255;
+                blue += (p & 0xff) * alpha / 255;
+                count++;
+            }
+        }
+        if (count > 0) {
+            red /= count;
+            green /= count;
+            blue /= count;
+        }
+        return 0xff000000 | red << 16 | green << 8 | blue;
     }
 }

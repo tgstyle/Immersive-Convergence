@@ -10,6 +10,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -24,7 +25,12 @@ import javax.annotation.Nullable;
         if (tile instanceof IICInventory) { this.inv = new ICInventoryTile(tile); }
     }
 
-    @Override public boolean canInteractWith(@Nonnull EntityPlayer player) { return inv != null && inv.isUsableByPlayer(player); }
+    @Override public boolean canInteractWith(@Nonnull EntityPlayer player) {
+        if (inv != null) { return inv.isUsableByPlayer(player); }
+        if (tile == null) { return false; }
+        BlockPos at = tile.getPos();
+        return tile.getWorld().getTileEntity(at) == tile && player.getDistanceSq(at.getX() + .5, at.getY() + .5, at.getZ() + .5) <= 64;
+    }
 
     private static ItemStack singleStackOf(ItemStack stack) {
         if (stack.isEmpty()) { return ItemStack.EMPTY; }
