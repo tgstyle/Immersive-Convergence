@@ -5,16 +5,23 @@ import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.core.lib.ICLib;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.IFluidTank;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Random;
@@ -42,5 +49,25 @@ public class ICUtils {
     public static ItemStack preferredStack(ItemStack[] stacks) {
         if (ICMods.immersiveEngineering()) { return ICBridges.integration().preferredStack(stacks); }
         return Arrays.stream(stacks).min(Comparator.comparing(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))).orElseThrow(() -> new IllegalArgumentException("Empty array?"));
+    }
+
+    public static void consumeOne(NonNullList<ItemStack> slots, int slot) {
+        ItemStack stack = slots.get(slot);
+        ItemStack container = stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY;
+        stack.shrink(1);
+        if (stack.isEmpty()) { slots.set(slot, container); }
+    }
+
+    @Nullable public static DyeColor dyeColor(ItemStack stack) {
+        for (DyeColor color : DyeColor.values()) { if (stack.is(color.getTag())) { return color; } }
+        return null;
+    }
+
+    public static boolean acceptsMatchingFluid(ItemStack stack, IFluidTank tank) {
+        IFluidHandler handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+        if (handler == null || handler.getTanks() == 0) { return false; }
+        FluidStack contents = handler.getFluidInTank(0);
+        if (contents.isEmpty()) { return false; }
+        return tank.getFluidAmount() <= 0 || FluidStack.isSameFluid(contents, tank.getFluid());
     }
 }

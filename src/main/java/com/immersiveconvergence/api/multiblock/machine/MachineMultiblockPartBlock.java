@@ -8,6 +8,7 @@ import com.immersiveconvergence.api.multiblock.blocks.registry.MultiblockPartBlo
 import com.immersiveconvergence.api.multiblock.disassembly.IDisassemblingAware;
 import com.immersiveconvergence.api.multiblock.process.QueueProcessor;
 import com.immersiveconvergence.api.util.IItemDropProvider;
+import com.immersiveconvergence.api.util.MultiBlockInventoryUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -53,14 +53,7 @@ public class MachineMultiblockPartBlock<S extends IMultiblockState> extends Mult
             if (te instanceof IMultiblockBE<?> be) {
                 var helper = be.getHelper();
                 if (((IDisassemblingAware) helper).ic$isAssembled()) {
-                    if (te instanceof IItemDropProvider dropInv) {
-                        dropInv.getDroppedItems().forEach(stack -> {
-                            if (!stack.isEmpty()) {
-                                ItemEntity item = new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, stack);
-                                level.addFreshEntity(item);
-                            }
-                        });
-                    }
+                    if (te instanceof IItemDropProvider dropInv) { MultiBlockInventoryUtils.dropInventory(level, pos, dropInv); }
                     if (!(player instanceof FakePlayer)) {
                         QueueProcessor.currentlyBreakingPos = pos.immutable();
                         QueueProcessor.sneakBreaking = player.isShiftKeyDown();
@@ -78,6 +71,7 @@ public class MachineMultiblockPartBlock<S extends IMultiblockState> extends Mult
             if (!level.isClientSide && state.getBlock() != newState.getBlock()) {
                 BlockEntity te = level.getBlockEntity(pos);
                 if (te instanceof IMultiblockBE<?> be && ((IDisassemblingAware) be.getHelper()).ic$isAssembled()) {
+                    if (QueueProcessor.currentlyBreakingPos == null && !((IDisassemblingAware) be.getHelper()).ic$isDisassembling() && te instanceof IItemDropProvider dropInv) { MultiBlockInventoryUtils.dropInventory(level, pos, dropInv); }
                     QueueProcessor.currentlyBreakingPos = pos.immutable();
                     try { super.onRemove(state, level, pos, newState, isMoving); }
                     finally { QueueProcessor.currentlyBreakingPos = null; }

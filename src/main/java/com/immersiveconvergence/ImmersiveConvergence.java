@@ -25,6 +25,7 @@ import com.immersiveconvergence.core.registration.ICCreativeTab;
 import com.immersiveconvergence.core.registration.ICDataComponents;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
+import com.immersiveconvergence.core.registration.ICOreWorldGen;
 import com.immersiveconvergence.core.registration.ICRecipeSerializers;
 import com.immersiveconvergence.core.registry.ICRegistryAliases;
 
@@ -53,6 +54,7 @@ import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
         ICDataComponents.init(modEventBus);
         ICBlockEntities.init(modEventBus);
         ICMenuTypes.init(modEventBus);
+        ICOreWorldGen.init(modEventBus);
         ICCreativeTab.init(modEventBus);
         ICRecipeSerializers.init(modEventBus);
         LootEntryTypes.init(modEventBus);
