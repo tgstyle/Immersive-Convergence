@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
@@ -22,6 +23,7 @@ import net.minecraft.server.TickTask;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -30,6 +32,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.JsonUtils;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.IFluidTank;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -86,4 +91,27 @@ public class ICUtils {
     public static void updateObservers(Level level, BlockPos pos) { level.getBlockState(pos).updateNeighbourShapes(level, pos, Block.UPDATE_ALL); }
 
     public static <T> CapabilityReference<T> forNeighbor(BlockEntity local, Capability<T> cap, @Nonnull Direction side) { return CapabilityReference.forBlockEntityAt(local, () -> new DirectionalBlockPos(local.getBlockPos().relative(side), side.getOpposite()), cap); }
+
+    public static void consumeOne(NonNullList<ItemStack> slots, int slot) {
+        ItemStack stack = slots.get(slot);
+        ItemStack container = stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY;
+        stack.shrink(1);
+        if (stack.isEmpty()) { slots.set(slot, container); }
+    }
+
+    @Nullable public static DyeColor dyeColor(ItemStack stack) {
+        for (DyeColor color : DyeColor.values()) { if (stack.is(color.getTag())) { return color; } }
+        return null;
+    }
+
+    public static boolean acceptsMatchingFluid(ItemStack stack, IFluidTank tank) {
+        return FluidUtil.getFluidHandler(stack).map(handler -> acceptsFirst(handler, tank)).orElse(false);
+    }
+
+    private static boolean acceptsFirst(IFluidHandler handler, IFluidTank tank) {
+        if (handler.getTanks() == 0) { return false; }
+        FluidStack contents = handler.getFluidInTank(0);
+        if (contents.isEmpty()) { return false; }
+        return tank.getFluidAmount() <= 0 || contents.isFluidEqual(tank.getFluid());
+    }
 }

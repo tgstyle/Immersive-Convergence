@@ -23,6 +23,11 @@ public final class CapabilityUtils {
 
     @Nullable public static <T> T getCapability(ICapabilityProvider provider, Capability<T> cap, @Nullable Direction side) { return provider.getCapability(cap, side).resolve().orElse(null); }
 
+    public static <T> LazyOptional<T> neighbor(Level level, BlockPos pos, Direction side, Capability<T> cap) {
+        BlockEntity tile = level.getBlockEntity(pos.relative(side));
+        return tile == null ? LazyOptional.empty() : tile.getCapability(cap, side.getOpposite());
+    }
+
     @Nullable public static IEnergyStorage neighborEnergy(Level level, BlockPos pos, Direction facing) {
         BlockEntity tile = SafeChunkUtils.getSafeBE(level, pos.relative(facing));
         return tile == null ? null : getCapability(tile, ForgeCapabilities.ENERGY, facing.getOpposite());

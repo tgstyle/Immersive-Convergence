@@ -5,16 +5,24 @@ import com.immersiveconvergence.api.multiblock.shape.GenericShape;
 import com.immersiveconvergence.api.multiblock.shape.RedstonePortShape;
 import com.immersiveconvergence.core.lib.ICLib;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class ShapeData {
+    private static final Map<String, ShapeData> CACHE = new ConcurrentHashMap<>();
+
+    static { MultiblockDataLoader.onReload(CACHE::clear); }
+
     public final Function<BlockPos, VoxelShape> getter;
     public final int width, height, length;
     public final BlockPos masterPos, triggerPos;
@@ -31,6 +39,24 @@ public final class ShapeData {
         this.manualScale = manualScale;
         this.symmetricTriggerOffsets = symmetricTriggerOffsets;
     }
+
+    public static ShapeData get(Class<?> owner, String modid, String id) { return CACHE.computeIfAbsent(modid + ":" + id, key -> load(owner, modid, id)); }
+
+    public static void readPois(Class<?> owner, String modid, String id, Consumer<List<PoIJSONSchema>> reader) {
+        Runnable read = () -> read(owner, modid, id, reader);
+        read.run();
+        MultiblockDataLoader.onReload(read);
+    }
+
+    private static void read(Class<?> owner, String modid, String id, Consumer<List<PoIJSONSchema>> reader) {
+        try { reader.accept(pois(MultiblockDataLoader.loadMultiblockData(owner, modid, id))); }
+        catch (RuntimeException e) {
+            ICLib.IC_LOGGER.error("Points of interest of {} are unusable, using the built-in copy", id, e);
+            reader.accept(pois(MultiblockDataLoader.loadJarData(owner, modid, id)));
+        }
+    }
+
+    private static List<PoIJSONSchema> pois(@Nullable MultiblockData data) { return data == null || data.pointsOfInterest == null ? List.of() : List.of(data.pointsOfInterest); }
 
     public static ShapeData load(Class<?> owner, String modid, String id) {
         MultiblockData data = MultiblockDataLoader.loadMultiblockData(owner, modid, id);

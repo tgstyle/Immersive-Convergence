@@ -7,12 +7,12 @@ import com.immersiveconvergence.api.multiblock.blocks.registry.MultiblockPartBlo
 import com.immersiveconvergence.api.multiblock.disassembly.IDisassemblingAware;
 import com.immersiveconvergence.api.multiblock.process.QueueProcessor;
 import com.immersiveconvergence.api.util.IItemDropProvider;
+import com.immersiveconvergence.api.util.MultiBlockInventoryUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -34,14 +34,7 @@ public class MachineMultiblockPartBlock<S extends IMultiblockState> extends Mult
                 super.playerWillDestroy(level, pos, state, player);
                 return;
             }
-            if (te instanceof IItemDropProvider dropInv) {
-                dropInv.getDroppedItems().forEach(stack -> {
-                    if (!stack.isEmpty()) {
-                        ItemEntity item = new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, stack);
-                        level.addFreshEntity(item);
-                    }
-                });
-            }
+            if (te instanceof IItemDropProvider dropInv) { MultiBlockInventoryUtils.dropInventory(level, pos, dropInv); }
             if (helper.getContext() != null && ((IDisassemblingAware) helper).ic$isAssembled() && !(player instanceof FakePlayer)) {
                 QueueProcessor.currentlyBreakingPos = pos.immutable();
                 QueueProcessor.sneakBreaking = player.isShiftKeyDown();
@@ -65,6 +58,7 @@ public class MachineMultiblockPartBlock<S extends IMultiblockState> extends Mult
                     return;
                 }
                 if (helper.getContext() != null && ((IDisassemblingAware) helper).ic$isAssembled()) {
+                    if (QueueProcessor.currentlyBreakingPos == null && te instanceof IItemDropProvider dropInv) { MultiBlockInventoryUtils.dropInventory(level, pos, dropInv); }
                     QueueProcessor.currentlyBreakingPos = pos.immutable();
                     try { helper.disassemble(); }
                     finally { QueueProcessor.currentlyBreakingPos = null; }

@@ -1,4 +1,5 @@
 package com.immersiveconvergence.client.gui;
+import com.immersiveconvergence.api.client.gui.ICNumericTextFields;
 import com.immersiveconvergence.api.network.MessageTileSync;
 import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
 import com.immersiveconvergence.common.gui.RotorCreativeMenu;
@@ -26,14 +27,10 @@ public class RotorCreativeScreen extends AbstractContainerScreen<RotorCreativeMe
         this.inventoryLabelY = -1000;
         this.titleLabelY = -1000;
     }
-    private boolean isValidInput(String s) {
-        if (s.isEmpty() || s.equals("-")) { return true; }
-        try { Integer.parseInt(s); return true; } catch (NumberFormatException e) { return false; }
-    }
     @Override public void init() {
         super.init();
         rpmField = new EditBox(font, leftPos + 36, topPos + 30, 30, 9, Component.empty());
-        rpmField.setFilter(this::isValidInput);
+        rpmField.setFilter(ICNumericTextFields::isValidInt);
         rpmField.setBordered(false);
         addRenderableWidget(rpmField);
         addRenderableWidget(Button.builder(Component.translatable("gui.immersiveconvergence.apply"), btn -> apply()).bounds(leftPos + (imageWidth / 2 - 20), topPos + 90, 40, 20).build());
@@ -48,7 +45,7 @@ public class RotorCreativeScreen extends AbstractContainerScreen<RotorCreativeMe
     }
     private void apply() {
         String rStr = rpmField.getValue();
-        int r = rStr.isEmpty() || rStr.equals("-") ? 0 : Integer.parseInt(rStr);
+        int r = rStr.isEmpty() || rStr.equals("-") ? 0 : ICNumericTextFields.parseInt(rStr);
         CompoundTag message = new CompoundTag();
         message.putInt("rpm", r);
         PacketHandler.sendToServer(new MessageTileSync(tile.getBlockPos(), message));
