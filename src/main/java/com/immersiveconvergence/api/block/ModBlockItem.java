@@ -50,11 +50,11 @@ public class ModBlockItem extends BlockItem {
         CompoundTag tag = customData.copyTag();
 
         if (tag.contains(ENERGY_KEY)) { tooltipComponents.add(Component.translatable(BlockToolGates.descInfo + "energyStored", tag.getInt(ENERGY_KEY)).withStyle(ChatFormatting.GRAY)); }
-        if (tag.contains("tank")) {
-            CompoundTag tankTag = tag.getCompound("tank");
+        if (tag.contains("tank") || tag.contains("SelectedFluid")) {
             Level level = context.level();
-            FluidStack fs = level != null ? FluidStack.parseOptional(level.registryAccess(), tankTag.getCompound("Fluid")) : FluidStack.EMPTY;
-            if (!fs.isEmpty()) { tooltipComponents.add(Component.translatable(BlockToolGates.descInfo + "fluidStored", fs.getHoverName(), fs.getAmount()).withStyle(ChatFormatting.GRAY)); }
+            CompoundTag fluidTag = tag.contains("tank") ? tag.getCompound("tank").getCompound("Fluid") : tag.getCompound("SelectedFluid");
+            FluidStack fs = level != null ? FluidStack.parseOptional(level.registryAccess(), fluidTag) : FluidStack.EMPTY;
+            if (!fs.isEmpty()) { tooltipComponents.add(Component.empty().append(fs.getHoverName()).append(": " + fs.getAmount() + "mB").withStyle(ChatFormatting.GRAY)); }
         }
     }
 
