@@ -28,19 +28,11 @@ public class ICBarrelStates {
 
     private void openBarrel(Block block) {
         BlockModelBuilder model = provider.models().getBuilder("block/metal/barrel_open").texture("up", provider.modLoc("block/metal/barrel_open_up")).texture("down", provider.modLoc("block/metal/barrel_open_down")).texture("side", provider.modLoc("block/metal/barrel_open_side")).texture("particle", provider.modLoc("block/metal/barrel_open_side"));
-        model.element().from(0, 0, 0).to(16, 1, 16).face(Direction.UP).texture("#up").uvs(0, 0, 16, 16).end().face(Direction.DOWN).texture("#down").uvs(0, 0, 16, 16).end();
-        model.element().from(0, 0, 0).to(16, 16, 0).face(Direction.NORTH).texture("#side").uvs(0, 0, 16, 16).end();
-        model.element().from(0, 0, 16).to(16, 16, 16).face(Direction.SOUTH).texture("#side").uvs(0, 0, 16, 16).end();
-        model.element().from(16, 0, 0).to(16, 16, 16).face(Direction.EAST).texture("#side").uvs(0, 0, 16, 16).end();
-        model.element().from(0, 0, 0).to(0, 16, 16).face(Direction.WEST).texture("#side").uvs(0, 0, 16, 16).end();
-        model.element().from(0, 16, 0).to(1, 16, 1).face(Direction.UP).texture("#up").uvs(0, 0, 1, 1).end();
-        model.element().from(15, 16, 0).to(16, 16, 1).face(Direction.UP).texture("#up").uvs(0, 0, 1, 1).end();
-        model.element().from(0, 16, 15).to(1, 16, 16).face(Direction.UP).texture("#up").uvs(0, 0, 1, 1).end();
-        model.element().from(15, 16, 15).to(16, 16, 16).face(Direction.UP).texture("#up").uvs(0, 0, 1, 1).end();
-        model.element().from(1, 1, 0).to(15, 16, 1).face(Direction.SOUTH).texture("#side").uvs(0, 0, 14, 15).end().face(Direction.UP).texture("#up").uvs(0, 0, 14, 1).end();
-        model.element().from(1, 1, 15).to(15, 16, 16).face(Direction.NORTH).texture("#side").uvs(0, 0, 14, 15).end().face(Direction.UP).texture("#up").uvs(0, 0, 14, 1).end();
-        model.element().from(15, 1, 1).to(16, 16, 15).face(Direction.WEST).texture("#side").uvs(0, 0, 14, 15).end().face(Direction.UP).texture("#up").uvs(0, 0, 1, 14).end();
-        model.element().from(0, 1, 1).to(1, 16, 15).face(Direction.EAST).texture("#side").uvs(0, 0, 14, 15).end().face(Direction.UP).texture("#up").uvs(0, 0, 1, 14).end();
+        model.element().from(0, 0, 0).to(1, 16, 16).face(Direction.WEST).texture("#side").uvs(0, 0, 16, 16).end().face(Direction.NORTH).texture("#side").uvs(0, 0, 1, 16).end().face(Direction.SOUTH).texture("#side").uvs(0, 0, 1, 16).end().face(Direction.EAST).texture("#side").uvs(0, 0, 16, 16).end().face(Direction.UP).texture("#up").uvs(0, 0, 1, 16).end().face(Direction.DOWN).texture("#down").uvs(0, 0, 1, 16).end();
+        model.element().from(15, 0, 0).to(16, 16, 16).face(Direction.EAST).texture("#side").uvs(0, 0, 16, 16).end().face(Direction.NORTH).texture("#side").uvs(0, 0, 1, 16).end().face(Direction.SOUTH).texture("#side").uvs(0, 0, 1, 16).end().face(Direction.WEST).texture("#side").uvs(0, 0, 16, 16).end().face(Direction.UP).texture("#up").uvs(0, 16, 1, 0).end().face(Direction.DOWN).texture("#down").uvs(0, 16, 1, 0).end();
+        model.element().from(1, 0, 0).to(15, 16, 1).face(Direction.NORTH).texture("#side").uvs(1, 0, 15, 16).end().face(Direction.SOUTH).texture("#side").uvs(0, 0, 14, 16).end().face(Direction.UP).texture("#up").uvs(1, 0, 15, 1).end().face(Direction.DOWN).texture("#down").uvs(1, 0, 15, 1).end();
+        model.element().from(1, 0, 15).to(15, 16, 16).face(Direction.SOUTH).texture("#side").uvs(1, 0, 15, 16).end().face(Direction.NORTH).texture("#side").uvs(0, 0, 14, 16).end().face(Direction.UP).texture("#up").uvs(15, 0, 1, 1).end().face(Direction.DOWN).texture("#down").uvs(1, 15, 15, 16).end();
+        model.element().from(1, 0, 1).to(15, 1, 15).face(Direction.UP).texture("#up").uvs(1, 1, 15, 15).end().face(Direction.DOWN).texture("#down").uvs(1, 1, 15, 15).end();
         provider.getVariantBuilder(block).partialState().setModels(new ConfiguredModel(model));
     }
 }
