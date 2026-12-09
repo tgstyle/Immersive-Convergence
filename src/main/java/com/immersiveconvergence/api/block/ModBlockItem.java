@@ -42,9 +42,9 @@ public class ModBlockItem extends BlockItem {
         super.appendHoverText(stack, world, tooltip, advanced);
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(ENERGY_KEY)) { tooltip.add(Component.translatable(BlockToolGates.descInfo + "energyStored", tag.getInt(ENERGY_KEY)).withStyle(ChatFormatting.GRAY)); }
-        if (tag != null && tag.contains("tank")) {
-            FluidStack fs = FluidStack.loadFluidStackFromNBT(tag.getCompound("tank"));
-            if (!fs.isEmpty()) { tooltip.add(Component.translatable(BlockToolGates.descInfo + "fluidStored", fs.getDisplayName(), fs.getAmount()).withStyle(ChatFormatting.GRAY)); }
+        if (tag != null && (tag.contains("tank") || tag.contains("SelectedFluid"))) {
+            FluidStack fs = FluidStack.loadFluidStackFromNBT(tag.getCompound(tag.contains("tank") ? "tank" : "SelectedFluid"));
+            if (!fs.isEmpty()) { tooltip.add(Component.empty().append(fs.getDisplayName()).append(": " + fs.getAmount() + "mB").withStyle(ChatFormatting.GRAY)); }
         }
     }
 
