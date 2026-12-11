@@ -25,9 +25,11 @@ public abstract class OSDBlockEntity extends BaseBlockEntity implements IServerT
 
     @Override public void tickServer() {
         if (++secondCounter < 20) { return; }
-        lastAcceptedAmount = acceptedAmount;
-        acceptedAmount = 0;
         secondCounter = 0;
+        long amount = acceptedAmount;
+        acceptedAmount = 0;
+        if (amount == lastAcceptedAmount) { return; }
+        lastAcceptedAmount = amount;
         markChunkDirty();
         markContainingBlockForUpdate(null);
     }

@@ -50,6 +50,7 @@ public class ICUtils {
     private static final TagKey<Item> TOGGLE_TOOLS = TagKey.create(Registries.ITEM, ICLib.rl("tools/toggle"));
     private static final TagKey<Item> SCREWDRIVERS = TagKey.create(Registries.ITEM, ICLib.rl("tools/screwdrivers"));
     private static final Gson GSON = new Gson();
+    public static final int RECIPE_MEMO_TICKS = 100;
 
     public static FluidStack fluidStack(JsonObject json, String key) { return jsonDeserializeFluidStack(GsonHelper.getAsJsonObject(json, key)); }
 
