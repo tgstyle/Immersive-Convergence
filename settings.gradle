@@ -1,4 +1,10 @@
 pluginManagement {
+    def commonProps = new Properties()
+    new File(settingsDir.parentFile, 'common/common-1.21.1.properties').withInputStream { commonProps.load(it) }
+    plugins {
+        id 'net.neoforged.gradle.userdev' version commonProps['plugin_userdev']
+        id 'org.jetbrains.gradle.plugin.idea-ext' version commonProps['plugin_idea_ext']
+    }
     repositories {
         maven { url = 'https://maven.neoforged.net/releases' }
         // maven.parchmentmc.org is offline (connection refused); this mirror
