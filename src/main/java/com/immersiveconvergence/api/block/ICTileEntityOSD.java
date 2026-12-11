@@ -35,7 +35,7 @@ public abstract class ICTileEntityOSD extends ICTileEntityBase implements ITicka
         lastAcceptedAmount = acceptedAmount;
         acceptedAmount = 0;
         secondCounter = 0;
-        efficientMarkDirty();
+        markDirty();
         this.markContainingBlockForUpdate(null);
     }
 

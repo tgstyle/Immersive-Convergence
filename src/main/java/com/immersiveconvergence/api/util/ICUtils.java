@@ -59,6 +59,7 @@ import java.util.Set;
 
 @SuppressWarnings("unused") public class ICUtils {
     private static final String[] DYES = {"dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan", "dyeLightGray", "dyeGray", "dyePink", "dyeLime", "dyeYellow", "dyeLightBlue", "dyeMagenta", "dyeOrange", "dyeWhite"};
+    public static final int RECIPE_MEMO_TICKS = 100;
 
     public static void addFutureServerTask(World world, Runnable task) {
         MinecraftServer server = world.getMinecraftServer();

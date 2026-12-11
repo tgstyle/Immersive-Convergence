@@ -55,6 +55,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
     public boolean shouldDropOriginal = true;
     private Map<String, List<PoICache>> poiCache;
     protected boolean needsNotify = true;
+    private long lastNeighborNotify = -1;
 
     public TileEntityTemplateMultiblock(MachineTemplateMultiblock<?> instance, int energyCapacity, boolean redstoneControl) { super(instance, new int[]{instance.height, instance.length, instance.width}, energyCapacity, redstoneControl); }
 
@@ -406,7 +407,19 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
     @Override @Nonnull public ItemStack getOriginalBlock() { return placedBlock.isEmpty() ? ((MachineTemplateMultiblock<?>)this.multiblockInstance).getOriginalBlock(pos) : placedBlock.copy(); }
 
-    @Override public void doGraphicalUpdates(int slot) { this.markDirty(); this.markContainingBlockForUpdate(null); }
+    @Override public void doGraphicalUpdates(int slot) {
+        markDirty();
+        if (world.isRemote) {
+            markContainingBlockForUpdate(null);
+            return;
+        }
+        IBlockState state = world.getBlockState(getPos());
+        world.notifyBlockUpdate(getPos(), state, state, 3);
+        long tick = world.getTotalWorldTime();
+        if (lastNeighborNotify == tick) { return; }
+        lastNeighborNotify = tick;
+        world.notifyNeighborsOfStateChange(getPos(), state.getBlock(), true);
+    }
 
     @Override @Nonnull public int[] getEnergyPos() {
         M master = master();

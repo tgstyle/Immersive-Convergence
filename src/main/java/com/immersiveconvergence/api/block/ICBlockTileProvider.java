@@ -321,15 +321,16 @@ import javax.annotation.Nullable;
     }
 
     @Override public void neighborChanged(@Nonnull IBlockState state, @Nonnull World world, @Nonnull BlockPos pos, @Nonnull Block block, @Nonnull BlockPos fromPos) {
-        if (!world.isRemote) {
-            Chunk posChunk = world.getChunk(pos);
-            ICUtils.addFutureServerTask(world, () -> {
-                if (world.isBlockLoaded(pos) && !posChunk.unloadQueued) {
-                    TileEntity tile = world.getTileEntity(pos);
-                    if (tile instanceof INeighbourChangeTile && !tile.getWorld().isRemote) { ((INeighbourChangeTile)tile).onNeighborBlockChange(fromPos); }
-                }
-            });
-        }
+        if (world.isRemote) { return; }
+        TileEntity present = ICUtils.getExistingTileEntity(world, pos);
+        if (present != null && !(present instanceof INeighbourChangeTile)) { return; }
+        Chunk posChunk = world.getChunk(pos);
+        ICUtils.addFutureServerTask(world, () -> {
+            if (world.isBlockLoaded(pos) && !posChunk.unloadQueued) {
+                TileEntity tile = world.getTileEntity(pos);
+                if (tile instanceof INeighbourChangeTile && !tile.getWorld().isRemote) { ((INeighbourChangeTile)tile).onNeighborBlockChange(fromPos); }
+            }
+        });
     }
 
     @Override public int getLightValue(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos) {
