@@ -76,8 +76,10 @@ public class MultiblockProcessor<R extends ICMultiblockRecipe, CTX extends Proce
                 if (dist < minDelayAfter) { return false; }
             }
 
-            if (!simulate) { processQueue.add(process); }
-            markDirty.run();
+            if (!simulate) {
+                processQueue.add(process);
+                markDirty.run();
+            }
             return true;
         }
         return false;

@@ -32,6 +32,7 @@ public class ICUtils {
     private static final TagKey<Item> FORMATION_TOOLS = TagKey.create(Registries.ITEM, ICLib.rl("tools/formation"));
     private static final TagKey<Item> TOGGLE_TOOLS = TagKey.create(Registries.ITEM, ICLib.rl("tools/toggle"));
     private static final TagKey<Item> SCREWDRIVERS = TagKey.create(Registries.ITEM, ICLib.rl("tools/screwdrivers"));
+    public static final int RECIPE_MEMO_TICKS = 100;
 
     public static boolean isHammer(ItemStack stack) { return stack.is(FORMATION_TOOLS); }
 
