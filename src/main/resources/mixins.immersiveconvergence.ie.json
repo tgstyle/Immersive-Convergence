@@ -35,7 +35,17 @@
     "integration.immersiveengineering.api.wires.ConnectorBlockEntityHelperMixin",
     "integration.immersiveengineering.api.wires.localhandlers.EnergyTransferHandlerMixin",
     "integration.immersiveengineering.common.wires.WireCollisionsMixin",
-    "integration.immersiveengineering.api.wires.localhandlers.WireDamageHandlerMixin"
+    "integration.immersiveengineering.api.wires.localhandlers.WireDamageHandlerMixin",
+    "integration.immersiveengineering.common.fluids.ArrayFluidHandlerMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace.ArcFurnaceLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.SqueezerLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.FermenterLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.RefineryLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.MetalPressLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.bottlingmachine.BottlingMachineLogicMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.LogicStateRecipeMemoMixin",
+    "integration.immersiveengineering.common.blocks.multiblocks.logic.AlloySmelterLogicStateMixin",
+    "integration.immersiveengineering.common.blocks.metal.ClocheBlockEntityMixin"
   ],
   "client": [
     "integration.immersiveengineering.client.models.split.AbstractSplitModelMixin",
