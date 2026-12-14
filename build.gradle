@@ -136,6 +136,7 @@ boolean companion(String key) { return (findProperty('companions') ?: '').toStri
 dependencies {
     compileOnly(rfg.deobf("curse.maven:${common.imme_version}") as String)
     if (companion('immersiveengineering')) { runtimeOnly(rfg.deobf("curse.maven:${common.imme_version}") as String) }
+    if (companion('immersiveengineering')) { runtimeOnly(rfg.deobf("curse.maven:${common.engs_version}") as String) }
     implementation(rfg.deobf("${common.mjei_version}") as String)
     if (rdplJar != null && System.getProperty('ic.classes') == null) { compileOnly files(rdplJar) }
 

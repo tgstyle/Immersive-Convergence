@@ -41,6 +41,8 @@ public final class ICBlockTags {
         {"icFluidPlacer", IE + "metal_device0", "fluid_placer", IFAB + "structure", "fluid_placer"},
         {"icConcrete", IE + "stone_decoration", "concrete", IFAB + "concrete", "concrete"},
         {"icHempcrete", IE + "stone_decoration", "hempcrete", IFAB + "concrete", "flaxcrete"},
+        {"icCokeBrick", IE + "stone_decoration", "cokebrick", IFAB + "stone_decoration", "coke_brick"},
+        {"icSlabCokeBrick", IE + "stone_decoration_slab", "cokebrick", IFAB + "brick_slab", "coke_brick"},
         {"icFenceTreatedWood", IE + "wooden_decoration", "fence", IFAB + "treated_wood_fence", "treated_wood"},
         {BARREL_METAL, IE + "metal_device0", "barrel"}
     };
