@@ -38,6 +38,8 @@ public class ICLanguage extends LanguageProvider {
         add("gui.immersiveconvergence.energy_stored", "%s/%s IF");
         add("gui.immersiveconvergence.fluid_amount", "%s mB");
         add("gui.immersiveconvergence.fluid_capacity", "%s/%s mB");
+        add("gui.immersiveconvergence.jei.seconds", "%s s");
+        add("gui.immersiveconvergence.jei.ticks", "%s t");
         add("gui.immersiveconvergence.fluid_density", "Density: %s");
         add("gui.immersiveconvergence.fluid_nbt", "NBT Data: %s");
         add("gui.immersiveconvergence.fluid_registry", "Fluid Registry: %s");

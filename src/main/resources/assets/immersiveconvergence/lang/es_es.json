@@ -21,6 +21,8 @@
   "desc.immersiveconvergence.info.redstoneChannel.send": "Canal de envío: %1$s",
   "gui.immersiveconvergence.apply": "Aplicar",
   "gui.immersiveconvergence.empty": "Vacío",
+  "gui.immersiveconvergence.jei.seconds": "%s s",
+  "gui.immersiveconvergence.jei.ticks": "%s t",
   "gui.immersiveconvergence.energy_stored": "%s/%s IF",
   "gui.immersiveconvergence.fluid_amount": "%s mB",
   "gui.immersiveconvergence.fluid_capacity": "%s/%s mB",

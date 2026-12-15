@@ -21,6 +21,8 @@
   "desc.immersiveconvergence.info.redstoneChannel.send": "Канал відправлення: %1$s",
   "gui.immersiveconvergence.apply": "Застосувати",
   "gui.immersiveconvergence.empty": "Порожньо",
+  "gui.immersiveconvergence.jei.seconds": "%s с",
+  "gui.immersiveconvergence.jei.ticks": "%s т",
   "gui.immersiveconvergence.energy_stored": "%s / %s IF",
   "gui.immersiveconvergence.fluid_amount": "%s мБ",
   "gui.immersiveconvergence.fluid_capacity": "%s / %s мБ",

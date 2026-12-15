@@ -21,6 +21,8 @@
   "desc.immersiveconvergence.info.redstoneChannel.send": "송신 채널: %1$s",
   "gui.immersiveconvergence.apply": "적용",
   "gui.immersiveconvergence.empty": "비어 있음",
+  "gui.immersiveconvergence.jei.seconds": "%s s",
+  "gui.immersiveconvergence.jei.ticks": "%s t",
   "gui.immersiveconvergence.energy_stored": "%s / %s IF",
   "gui.immersiveconvergence.fluid_amount": "%s mB",
   "gui.immersiveconvergence.fluid_capacity": "%s / %s mB",
