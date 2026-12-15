@@ -1,13 +1,15 @@
 package com.immersiveconvergence.api.block;
 
 import net.minecraft.block.properties.PropertyEnum;
+import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.stats.StatBase;
+import net.minecraft.stats.StatList;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -17,69 +19,75 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeModContainer;
 
 import javax.annotation.Nonnull;
-import java.util.Locale;
-import java.util.Random;
+import javax.annotation.Nullable;
+import java.util.function.Supplier;
 
-public class ICBlockSlab<E extends Enum<E> & ICBlockBase.IBlockEnum> extends ICBlockBase<E> {
+public class ICBlockSlab<E extends Enum<E> & ICBlockBase.IBlockEnum> extends ICBlockTileProvider<E> {
+    public static final PropertyInteger SLAB_TYPE = PropertyInteger.create("slabtype", 0, 2);
     private static final AxisAlignedBB BOTTOM_BOX = new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.5D, 1.0D);
     private static final AxisAlignedBB TOP_BOX = new AxisAlignedBB(0.0D, 0.5D, 0.0D, 1.0D, 1.0D, 1.0D);
-    private final ICSlabFamily<E> family;
-    private final Kind kind;
+    private final Supplier<? extends ICTileEntitySlab> tileFactory;
     private final boolean opaque;
 
-    public ICBlockSlab(ICSlabFamily<E> family, String name, Kind kind, Class<? extends ItemBlock> itemBlock) {
-        super(family.full.context, name, family.full.getDefaultState().getMaterial(), PropertyEnum.create("type", family.types), itemBlock);
-        this.family = family;
-        this.kind = kind;
-        this.opaque = family.full.getDefaultState().isOpaqueCube();
-        if (kind != Kind.DOUBLE || !opaque) { setAllNotNormalBlock(); }
+    public ICBlockSlab(ICBlockBase<?> full, Class<E> types, String name, Supplier<? extends ICTileEntitySlab> tileFactory) {
+        super(full.context, name, full.getDefaultState().getMaterial(), PropertyEnum.create("type", types), ICItemSlab.class, SLAB_TYPE);
+        this.tileFactory = tileFactory;
+        this.opaque = full.getDefaultState().isOpaqueCube();
+        setAllNotNormalBlock();
         if (!opaque) { this.lightOpacity = 0; }
         this.useNeighborBrightness = true;
     }
 
-    public ICSlabFamily<E> getFamily() { return family; }
-
-    public boolean isTop() { return kind == Kind.TOP; }
-
-    public boolean isDouble() { return kind == Kind.DOUBLE; }
-
-    private EnumFacing solidFace() { return kind == Kind.TOP ? EnumFacing.UP : EnumFacing.DOWN; }
-
-    @Override @Nonnull public String getTranslationKey(ItemStack stack) {
-        String subName = getStateFromMeta(stack.getItemDamage()).getValue(property).getName().toLowerCase(Locale.ROOT);
-        return "tile." + context.modid + "." + family.bottom.name + "." + subName;
+    private static int slabType(IBlockAccess world, BlockPos pos) {
+        TileEntity tile = world.getTileEntity(pos);
+        return tile instanceof ICTileEntitySlab ? ((ICTileEntitySlab)tile).getSlabType() : ICTileEntitySlab.BOTTOM;
     }
 
-    @SuppressWarnings("deprecation") @Override @Nonnull public AxisAlignedBB getBoundingBox(@Nonnull IBlockState state, @Nonnull IBlockAccess source, @Nonnull BlockPos pos) { return kind == Kind.DOUBLE ? FULL_BLOCK_AABB : kind == Kind.TOP ? TOP_BOX : BOTTOM_BOX; }
+    private static EnumFacing solidFace(int type) { return type == ICTileEntitySlab.TOP ? EnumFacing.UP : EnumFacing.DOWN; }
 
-    @SuppressWarnings("deprecation") @Override public boolean isTopSolid(@Nonnull IBlockState state) { return kind != Kind.BOTTOM; }
+    @Override @Nullable public TileEntity createBasicTE(World world, E type) { return tileFactory.get(); }
 
-    @SuppressWarnings("deprecation") @Override public boolean isSideSolid(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos, @Nonnull EnumFacing side) { return kind == Kind.DOUBLE || side == solidFace(); }
+    @Override @Nonnull public IBlockState getActualState(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos) { return super.getActualState(state, world, pos).withProperty(SLAB_TYPE, slabType(world, pos)); }
 
-    @SuppressWarnings("deprecation") @Override @Nonnull public BlockFaceShape getBlockFaceShape(@Nonnull IBlockAccess world, @Nonnull IBlockState state, @Nonnull BlockPos pos, @Nonnull EnumFacing face) { return kind == Kind.DOUBLE || face == solidFace() ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED; }
+    @Override @Nonnull public AxisAlignedBB getBoundingBox(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos) {
+        int type = slabType(world, pos);
+        return type == ICTileEntitySlab.DOUBLE ? FULL_BLOCK_AABB : type == ICTileEntitySlab.TOP ? TOP_BOX : BOTTOM_BOX;
+    }
+
+    @SuppressWarnings("deprecation") @Override public boolean isSideSolid(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos, @Nonnull EnumFacing side) {
+        int type = slabType(world, pos);
+        return type == ICTileEntitySlab.DOUBLE || side == solidFace(type);
+    }
+
+    @SuppressWarnings("deprecation") @Override @Nonnull public BlockFaceShape getBlockFaceShape(@Nonnull IBlockAccess world, @Nonnull IBlockState state, @Nonnull BlockPos pos, @Nonnull EnumFacing face) {
+        int type = slabType(world, pos);
+        return type == ICTileEntitySlab.DOUBLE || face == solidFace(type) ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED;
+    }
 
     @Override public boolean doesSideBlockRendering(@Nonnull IBlockState state, @Nonnull IBlockAccess world, @Nonnull BlockPos pos, @Nonnull EnumFacing face) {
-        if (kind == Kind.DOUBLE || !opaque || ForgeModContainer.disableStairSlabCulling) { return super.doesSideBlockRendering(state, world, pos, face); }
-        return face == solidFace();
+        int type = slabType(world, pos);
+        if (type == ICTileEntitySlab.DOUBLE) { return opaque; }
+        return opaque && !ForgeModContainer.disableStairSlabCulling && face == solidFace(type);
     }
 
-    @SuppressWarnings("deprecation") @Override @Nonnull public IBlockState getStateForPlacement(@Nonnull World world, @Nonnull BlockPos pos, @Nonnull EnumFacing facing, float hitX, float hitY, float hitZ, int meta, @Nonnull EntityLivingBase placer) {
-        if (kind == Kind.DOUBLE) { return getStateFromMeta(meta); }
-        boolean upper = facing == EnumFacing.DOWN || facing != EnumFacing.UP && hitY > 0.5F;
-        return (upper ? family.top : family.bottom).getStateFromMeta(meta);
+    @Override public void onITBlockPlacedBy(World world, BlockPos pos, IBlockState state, EnumFacing side, float hitX, float hitY, float hitZ, EntityLivingBase placer, ItemStack stack) {
+        super.onITBlockPlacedBy(world, pos, state, side, hitX, hitY, hitZ, placer, stack);
+        TileEntity tile = world.getTileEntity(pos);
+        if (tile instanceof ICTileEntitySlab) { ((ICTileEntitySlab)tile).setSlabType(side == EnumFacing.DOWN || side != EnumFacing.UP && hitY >= 0.5F ? ICTileEntitySlab.TOP : ICTileEntitySlab.BOTTOM); }
+    }
+
+    @Override public void getDrops(@Nonnull NonNullList<ItemStack> drops, @Nonnull IBlockAccess world, @Nonnull BlockPos pos, @Nonnull IBlockState state, int fortune) { drops.add(new ItemStack(this, slabType(world, pos) == ICTileEntitySlab.DOUBLE ? 2 : 1, getMetaFromState(state))); }
+
+    @Override public void harvestBlock(@Nonnull World world, @Nonnull EntityPlayer player, @Nonnull BlockPos pos, @Nonnull IBlockState state, @Nullable TileEntity tile, @Nonnull ItemStack stack) {
+        if (tile instanceof ICTileEntitySlab && ((ICTileEntitySlab)tile).getSlabType() == ICTileEntitySlab.DOUBLE) {
+            StatBase stat = StatList.getBlockStats(this);
+            if (stat != null) { player.addStat(stat); }
+            player.addExhaustion(0.005F);
+            spawnAsEntity(world, pos, new ItemStack(this, 2, getMetaFromState(state)));
+            return;
+        }
+        super.harvestBlock(world, player, pos, state, tile, stack);
     }
 
     @SuppressWarnings("deprecation") @Override protected boolean canSilkHarvest() { return false; }
-
-    @Override public int quantityDropped(@Nonnull Random random) { return kind == Kind.DOUBLE ? 2 : 1; }
-
-    @Override @Nonnull public Item getItemDropped(@Nonnull IBlockState state, @Nonnull Random rand, int fortune) { return Item.getItemFromBlock(family.bottom); }
-
-    @SuppressWarnings("deprecation") @Override @Nonnull public ItemStack getItem(@Nonnull World world, @Nonnull BlockPos pos, @Nonnull IBlockState state) { return new ItemStack(family.bottom, 1, getMetaFromState(state)); }
-
-    @Override public void getSubBlocks(@Nonnull CreativeTabs tab, @Nonnull NonNullList<ItemStack> list) {
-        if (kind == Kind.BOTTOM) { super.getSubBlocks(tab, list); }
-    }
-
-    public enum Kind { BOTTOM, TOP, DOUBLE }
 }

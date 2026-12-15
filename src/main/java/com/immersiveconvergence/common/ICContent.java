@@ -2,6 +2,7 @@ package com.immersiveconvergence.common;
 
 import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.ICIntegration;
+import com.immersiveconvergence.api.block.ICTileEntitySlab;
 import com.immersiveconvergence.api.multiblock.ICBlockTags;
 import com.immersiveconvergence.common.blocks.ICBlockCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.ICBlockDevice;
@@ -42,6 +43,7 @@ import java.util.List;
     public static void preInit() {
         if (ICCommonConfig.manual.registration.registers()) { itemManual = new ManualItem(ICBlockContext.CONTEXT); }
         blockDevice = new ICBlockDevice();
+        registerTile(ICTileEntitySlab.class);
         registerTile(TileEntityRotorCreative.class);
         registerTile(TileEntityHeatCreative.class);
         if (ICBlockType_MetalBarrel.anyEnabled()) { blockMetalBarrel = new ICBlockMetalBarrel(); }
