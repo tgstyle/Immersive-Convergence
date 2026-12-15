@@ -173,7 +173,7 @@ import net.minecraftforge.data.loading.DatagenModLoader;
         int generation = MultiblockDataLoader.generation();
         if (sortedStructureBlocks != null && cacheGeneration == generation && cachedFor == data) { return; }
         List<StructureBlockInfo> nonAir = data.blocksWithoutAir();
-        List<StructureBlockInfo> sorted = new ArrayList<>(data.template().palettes.get(0).blocks());
+        List<StructureBlockInfo> sorted = new ArrayList<>(nonAir);
         sorted.sort(Comparator.comparingInt(info -> -info.pos().getY()));
         Map<BlockPos, BlockState> triggers = new HashMap<>();
         for (TriggerPoint trigger : getTriggerPoints()) {
@@ -281,11 +281,11 @@ import net.minecraftforge.data.loading.DatagenModLoader;
     @Nullable protected FormationCandidate preferredCandidate(Level world, List<FormationCandidate> candidates) { return null; }
 
     protected void form(Level world, BlockPos origin, Rotation rot, Mirror mirrorForSettings, Direction side) {
-        StructureTemplate template = getTemplate(world).template();
+        getTemplate(world);
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rot).setMirror(mirrorForSettings);
         boolean mirrored = mirrorForSettings != Mirror.NONE;
         Set<BlockPos> placedPositions = new HashSet<>();
-        for (StructureBlockInfo info : template.palettes.get(0).blocks()) {
+        for (StructureBlockInfo info : sortedStructureBlocks) {
             BlockPos actualPos = origin.offset(StructureTemplate.calculateRelativePosition(settings, info.pos()));
             Vec3i offsetFromMaster = info.pos().subtract(masterFromOrigin);
             replaceStructureBlock(info, world, actualPos, mirrored, side, offsetFromMaster);
