@@ -1,15 +1,13 @@
 package com.immersiveconvergence.api.network;
 
+import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.client.ICSoundHandler;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.client.Minecraft;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 @SuppressWarnings("unused") public class MessageStopSound implements IMessage {
     BlockPos pos;
@@ -22,9 +20,9 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
     @Override public void toBytes(ByteBuf buf) { buf.writeInt(pos.getX()).writeInt(pos.getY()).writeInt(pos.getZ()); }
 
-    @SideOnly(Side.CLIENT) public static class HandlerClient implements IMessageHandler<MessageStopSound, IMessage> {
+    public static class HandlerClient implements IMessageHandler<MessageStopSound, IMessage> {
         @Override public IMessage onMessage(MessageStopSound message, MessageContext ctx) {
-            Minecraft.getMinecraft().addScheduledTask(() -> ICSoundHandler.stopSound(message.pos));
+            ImmersiveConvergence.proxy.scheduleClient(() -> ICSoundHandler.stopSound(message.pos));
             return null;
         }
     }

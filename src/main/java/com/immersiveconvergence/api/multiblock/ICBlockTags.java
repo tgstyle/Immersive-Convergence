@@ -43,6 +43,8 @@ public final class ICBlockTags {
         {"icHempcrete", IE + "stone_decoration", "hempcrete", IFAB + "concrete", "flaxcrete"},
         {"icCokeBrick", IE + "stone_decoration", "cokebrick", IFAB + "stone_decoration", "coke_brick"},
         {"icSlabCokeBrick", IE + "stone_decoration_slab", "cokebrick", IFAB + "brick_slab", "coke_brick"},
+        {"icBlastBrick", IE + "stone_decoration", "blastbrick", IFAB + "stone_decoration", "blast_brick"},
+        {"icBlastBrickReinforced", IE + "stone_decoration", "blastbrick_reinforced", IFAB + "stone_decoration", "blast_brick_reinforced"},
         {"icFenceTreatedWood", IE + "wooden_decoration", "fence", IFAB + "treated_wood_fence", "treated_wood"},
         {BARREL_METAL, IE + "metal_device0", "barrel"}
     };
