@@ -31,6 +31,8 @@
   "gui.immersiveconvergence.fuel_empty": "Brennstoff: Leer",
   "gui.immersiveconvergence.input_tank_cleared": "Eingabetank geleert",
   "gui.immersiveconvergence.input_tanks_cleared": "Eingabetanks geleert",
+  "gui.immersiveconvergence.jei.seconds": "%s s",
+  "gui.immersiveconvergence.jei.ticks": "%s t",
   "gui.immersiveconvergence.rotor_creative": "Kreativer Rotor",
   "gui.immersiveconvergence.rotor_creative.rpm": "U/min",
   "gui.immersiveconvergence.status": "Status: %s",

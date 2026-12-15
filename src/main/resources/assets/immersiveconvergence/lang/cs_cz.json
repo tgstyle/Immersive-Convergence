@@ -31,6 +31,8 @@
   "gui.immersiveconvergence.fuel_empty": "Palivo: Prázdné",
   "gui.immersiveconvergence.input_tank_cleared": "Vstupní nádrž vyčištěna",
   "gui.immersiveconvergence.input_tanks_cleared": "Vstupní nádrže vyčištěny",
+  "gui.immersiveconvergence.jei.seconds": "%s s",
+  "gui.immersiveconvergence.jei.ticks": "%s t",
   "gui.immersiveconvergence.rotor_creative": "Kreativní rotor",
   "gui.immersiveconvergence.rotor_creative.rpm": "ot/min",
   "gui.immersiveconvergence.status": "Stav: %s",
