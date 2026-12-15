@@ -18,6 +18,7 @@ import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBrid
 import com.immersiveconvergence.core.integration.immersivepetroleum.IPClearTanks;
 import com.immersiveconvergence.core.integration.opencomputers.ICOpenComputers;
 import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.proxy.ClientProxySupplier;
 import com.immersiveconvergence.core.proxy.CommonProxy;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
@@ -26,6 +27,7 @@ import com.immersiveconvergence.core.registration.ICDataComponents;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
 import com.immersiveconvergence.core.registration.ICOreWorldGen;
+import com.immersiveconvergence.core.registration.ICParticles;
 import com.immersiveconvergence.core.registration.ICRecipeSerializers;
 import com.immersiveconvergence.core.registry.ICRegistryAliases;
 
@@ -39,6 +41,8 @@ import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 
 @Mod(ICLib.MODID) public class ImmersiveConvergence {
+    public static final CommonProxy proxy = ClientProxySupplier.forDist();
+
     public ImmersiveConvergence(IEventBus modEventBus, ModContainer container) {
         ICWires.install(new ICWireService());
         ICBridges.install(new ICBridgeService());
@@ -54,6 +58,7 @@ import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
         ICDataComponents.init(modEventBus);
         ICBlockEntities.init(modEventBus);
         ICMenuTypes.init(modEventBus);
+        ICParticles.init(modEventBus);
         ICOreWorldGen.init(modEventBus);
         ICCreativeTab.init(modEventBus);
         ICRecipeSerializers.init(modEventBus);

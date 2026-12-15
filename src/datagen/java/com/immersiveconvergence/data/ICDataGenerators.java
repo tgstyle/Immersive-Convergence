@@ -27,5 +27,6 @@ import java.util.List;
         generator.addProvider(event.includeClient(), new ICItemModels(out, helper));
         generator.addProvider(event.includeClient(), new ICLanguage(out));
         generator.addProvider(event.includeServer(), new ICRecipes(out, lookup));
+        generator.addProvider(event.includeClient(), new ICParticleDescriptions(out));
     }
 }

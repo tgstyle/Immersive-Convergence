@@ -10,12 +10,16 @@ import com.immersiveconvergence.api.manual.ICBook;
 import com.immersiveconvergence.api.manual.ICManualEvents;
 import com.immersiveconvergence.api.manual.ICManualTokens;
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
+import com.immersiveconvergence.api.particles.CampfireSmokeProvider;
+import com.immersiveconvergence.api.particles.ColoredSmokeProvider;
+import com.immersiveconvergence.api.particles.SmokeCustomProvider;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.client.gui.RotorCreativeScreen;
 import com.immersiveconvergence.client.models.ICRotorModels;
 import com.immersiveconvergence.client.renderer.BarrelOpenRenderer;
 import com.immersiveconvergence.client.renderer.RotorCreativeRenderer;
 import com.immersiveconvergence.client.util.ICClientBridge;
+import com.immersiveconvergence.client.util.ICClientEffects;
 import com.immersiveconvergence.client.util.IfabLookPackInstaller;
 import com.immersiveconvergence.client.util.ICWireClientView;
 import com.immersiveconvergence.client.util.IEWireClientView;
@@ -28,17 +32,21 @@ import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
+import com.immersiveconvergence.core.registration.ICParticles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -49,8 +57,10 @@ import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 @EventBusSubscriber(modid = ICLib.MODID, value = Dist.CLIENT) public class ClientProxy extends CommonProxy {
 
@@ -73,6 +83,12 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
     }
 
     @SubscribeEvent public static void onRecipesUpdated(RecipesUpdatedEvent event) { ManualRecipes.clear(); }
+
+    @SubscribeEvent public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ICParticles.COLORED_SMOKE.get(), ColoredSmokeProvider::new);
+        event.registerSpriteSet(ICParticles.SMOKE_CUSTOM.get(), SmokeCustomProvider::new);
+        event.registerSpriteSet(ICParticles.CAMPFIRE_SMOKE.get(), CampfireSmokeProvider::new);
+    }
 
     @SubscribeEvent public static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(ICLib.rl("conf_sides"), ConfigurableSidesModel.Loader.INSTANCE);
@@ -132,4 +148,18 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
         }
         pose.popPose();
     }
+
+    @Override public boolean particlesVisible(Vec3 pos) { return ICClientEffects.particlesVisible(pos); }
+
+    @Override public float attenuated(Vec3 pos, double falloff, float volume) { return ICClientEffects.attenuated(pos, falloff, volume); }
+
+    @Override public float linearFalloff(Vec3 pos, double range) { return ICClientEffects.linearFalloff(pos, range); }
+
+    @Override public void exhaust(Level level, BlockPos pos, Direction facing, float normSpeed, FluidStack fluid) { ICClientEffects.exhaust(level, pos, facing, normSpeed, fluid); }
+
+    @Override public void exhaust(Level level, Vec3 smokePos, Direction facing, float normSpeed, FluidStack fluid, double speedScale, float sizeScale) { ICClientEffects.exhaust(level, smokePos, facing, normSpeed, fluid, speedScale, sizeScale); }
+
+    @Override public void boilerExhaust(Level level, BlockPos exhaust, boolean smoking) { ICClientEffects.boilerExhaust(level, exhaust, smoking); }
+
+    @Override public void coloredSmoke(Level level, double x, double y, double z, double vx, double vy, double vz, float r, float g, float b, float sizeScale) { ICClientEffects.coloredSmoke(level, x, y, z, vx, vy, vz, r, g, b, sizeScale); }
 }
