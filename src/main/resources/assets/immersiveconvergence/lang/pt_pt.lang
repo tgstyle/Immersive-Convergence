@@ -61,3 +61,5 @@ ie.manual.entry.metalBarrel.subtext=Leva de tudo
 ie.manual.entry.metalBarrel0=O §6Barril Metálico§r é um tanque de bloco único. O fluido pode ser vertido à mão, e aceita qualquer fluido, incluindo gases e fluidos quentes. Os lados Superior e Inferior podem ser configurados como entrada ou saída com um Martelo.
 chat.immersiveconvergence.info.noGasAllowed=Este recipiente não consegue armazenar gases!
 gui.immersiveconvergence.empty=Vazio
+gui.immersiveconvergence.jei.seconds=%s s
+gui.immersiveconvergence.jei.ticks=%s t

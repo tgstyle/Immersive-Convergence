@@ -15,13 +15,17 @@ import java.util.List;
 
 public abstract class ICRecipeCategory<T, W extends IRecipeWrapper> implements IRecipeCategory<W>, IRecipeWrapperFactory<T> {
     private final String uid;
+    private final String modName;
     private final String title;
     private final IDrawable background;
     private final Class<T> recipeClass;
     private final ItemStack[] catalysts;
 
-    protected ICRecipeCategory(String uniqueName, String localKey, IDrawable background, Class<T> recipeClass, ItemStack... catalysts) {
-        this.uid = "ic." + uniqueName;
+    protected ICRecipeCategory(String uniqueName, String localKey, IDrawable background, Class<T> recipeClass, ItemStack... catalysts) { this("ic", "Immersive Convergence", uniqueName, localKey, background, recipeClass, catalysts); }
+
+    protected ICRecipeCategory(String uidPrefix, String modName, String uniqueName, String localKey, IDrawable background, Class<T> recipeClass, ItemStack... catalysts) {
+        this.uid = uidPrefix + "." + uniqueName;
+        this.modName = modName;
         this.title = I18n.format(localKey);
         this.background = background;
         this.recipeClass = recipeClass;
@@ -38,7 +42,7 @@ public abstract class ICRecipeCategory<T, W extends IRecipeWrapper> implements I
 
     @Override @Nonnull public String getTitle() { return title; }
 
-    @Override @Nonnull public String getModName() { return "Immersive Convergence"; }
+    @Override @Nonnull public String getModName() { return modName; }
 
     @Override @Nonnull public IDrawable getBackground() { return background; }
 

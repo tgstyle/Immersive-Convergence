@@ -58,3 +58,5 @@ ie.manual.entry.metalBarrel.subtext=Cabe de tudo
 ie.manual.entry.metalBarrel0=O §6Barril de Metal§r é um tanque de bloco único. Fluido pode ser colocado manualmente, e ele aceita qualquer fluido, incluindo gases e fluidos quentes. Os lados Superior e Inferior podem ser configurados para entrada ou saída com um Martelo.
 chat.immersiveconvergence.info.noGasAllowed=Este recipiente não pode armazenar gases!
 gui.immersiveconvergence.empty=Vazio
+gui.immersiveconvergence.jei.seconds=%s s
+gui.immersiveconvergence.jei.ticks=%s t

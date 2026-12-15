@@ -61,3 +61,5 @@ ie.manual.entry.metalBarrel.subtext=Pojme cokoli
 ie.manual.entry.metalBarrel0=§6Kovový sud§r je jednobloková nádrž. Tekutinu lze nalévat ručně a pojme jakoukoli tekutinu, včetně plynů a horkých tekutin. Horní i spodní stranu lze kladivem nastavit jako vstup nebo výstup.
 chat.immersiveconvergence.info.noGasAllowed=Tento kontejner nemůže uchovávat plyny!
 gui.immersiveconvergence.empty=Prázdné
+gui.immersiveconvergence.jei.seconds=%s s
+gui.immersiveconvergence.jei.ticks=%s t

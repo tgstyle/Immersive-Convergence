@@ -61,3 +61,5 @@ ie.manual.entry.metalBarrel.subtext=Il prend de tout
 ie.manual.entry.metalBarrel0=Le §6Baril métallique§r est un réservoir à bloc unique. Le fluide peut y être versé à la main, et il accepte tous les fluides, gaz et fluides chauds compris. Les faces supérieure et inférieure peuvent être configurées en entrée ou en sortie avec un Marteau.
 chat.immersiveconvergence.info.noGasAllowed=Ce conteneur ne peut pas stocker de gaz !
 gui.immersiveconvergence.empty=Vide
+gui.immersiveconvergence.jei.seconds=%s s
+gui.immersiveconvergence.jei.ticks=%s t

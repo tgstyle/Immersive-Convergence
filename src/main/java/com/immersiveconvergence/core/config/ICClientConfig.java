@@ -22,7 +22,7 @@ import net.minecraftforge.common.config.Config;
     }
 
     public static class Jei {
-        @Config.Comment("Show the multiblocks of Immersive Engineering, Immersive Petroleum and Immersive Technology in JEI's ingredient list, drawn as their assembled models. Their recipe pages and the machine icons on those pages stay either way [Default=true]") public boolean showMultiblockItems = true;
+        @Config.Comment("Show the multiblocks of Immersive Engineering, Immersive Petroleum, Immersive Technology and Immersive Fabrication in JEI's ingredient list, drawn as their assembled models. Their recipe pages and the machine icons on those pages stay either way [Default=true]") public boolean showMultiblockItems = true;
     }
 
     public static class Manual {

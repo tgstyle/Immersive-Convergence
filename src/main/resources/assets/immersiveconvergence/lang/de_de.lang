@@ -58,3 +58,5 @@ ie.manual.entry.metalBarrel.subtext=Fasst einfach alles
 ie.manual.entry.metalBarrel0=Das §6Metallfass§r ist ein Einzelblock-Tank. Flüssigkeit kann von Hand eingefüllt werden, und es fasst jede Flüssigkeit, auch Gase und heiße Flüssigkeiten. Ober- und Unterseite können mit einem Hammer als Eingang oder Ausgang konfiguriert werden.
 chat.immersiveconvergence.info.noGasAllowed=Dieser Behälter kann keine Gase speichern!
 gui.immersiveconvergence.empty=Leer
+gui.immersiveconvergence.jei.seconds=%s s
+gui.immersiveconvergence.jei.ticks=%s t

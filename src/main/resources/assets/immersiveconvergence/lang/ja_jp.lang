@@ -58,3 +58,5 @@ ie.manual.entry.metalBarrel.subtext=何でも入る
 ie.manual.entry.metalBarrel0=§6金属バレル§rは単一ブロックタンクです。液体は手動で注ぎ込めて、ガスや高温の液体を含むあらゆる液体を貯蔵できます。上部と下部はハンマーで入力または出力に設定できます。
 chat.immersiveconvergence.info.noGasAllowed=このコンテナは気体を貯められません
 gui.immersiveconvergence.empty=空
+gui.immersiveconvergence.jei.seconds=%s秒
+gui.immersiveconvergence.jei.ticks=%s tick

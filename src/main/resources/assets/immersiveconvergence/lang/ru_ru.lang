@@ -58,3 +58,5 @@ ie.manual.entry.metalBarrel.subtext=Вмещает всё
 ie.manual.entry.metalBarrel0=§6Металлическая бочка§r - одноблочный резервуар. Жидкость вводится вручную; бочка принимает любую жидкость, включая газы и горячие жидкости. Верх/низ настраиваются молотком на вход/выход.
 chat.immersiveconvergence.info.noGasAllowed=Этот контейнер не может хранить газы!
 gui.immersiveconvergence.empty=Пусто
+gui.immersiveconvergence.jei.seconds=%s с
+gui.immersiveconvergence.jei.ticks=%s т
