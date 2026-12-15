@@ -6,6 +6,7 @@ import com.immersiveconvergence.api.client.IICOBJModelCallback;
 import com.immersiveconvergence.api.network.BinaryTileSyncMessage;
 import com.immersiveconvergence.api.network.MessageStopSound;
 import com.immersiveconvergence.api.network.TileSyncMessage;
+import com.immersiveconvergence.api.particles.ICParticleKind;
 import com.immersiveconvergence.common.IEIntegrationBridge;
 import com.immersiveconvergence.common.blocks.IEOBJCallbackAdapter;
 import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
@@ -54,6 +55,8 @@ public class CommonProxy {
     public int fluidColor(FluidStack fluid) { return 0xff000000 | fluid.getFluid().getColor(fluid); }
 
     public boolean skipParticles(Random rand, BlockPos pos, double distanceLimit) { return true; }
+
+    public void addParticle(ICParticleKind kind, World world, double x, double y, double z, double vx, double vy, double vz, float r, float g, float b) {}
 
     @SubscribeEvent public void onWorldUnload(WorldEvent.Unload event) { if (ICMods.immersiveEngineering()) { IEIntegrationBridge.forgetIndirectConnections(event.getWorld().provider.getDimension()); } }
 }

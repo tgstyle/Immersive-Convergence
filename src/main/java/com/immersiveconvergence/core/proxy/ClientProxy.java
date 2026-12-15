@@ -15,6 +15,7 @@ import com.immersiveconvergence.api.manual.ICManualEvents;
 import com.immersiveconvergence.api.network.BinaryTileSyncMessage;
 import com.immersiveconvergence.api.network.MessageStopSound;
 import com.immersiveconvergence.api.network.TileSyncMessage;
+import com.immersiveconvergence.api.particles.ICParticleKind;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.client.ICModelSupport;
 import com.immersiveconvergence.client.IEModelSupport;
@@ -29,6 +30,7 @@ import com.immersiveconvergence.client.renderer.TileRenderBarrelOpen;
 import com.immersiveconvergence.client.renderer.TileRenderRotorCreative;
 import com.immersiveconvergence.client.renderer.ip.IPPumpjackSupport;
 import com.immersiveconvergence.client.util.ICClientBridge;
+import com.immersiveconvergence.client.util.ICClientEffects;
 import com.immersiveconvergence.client.util.ICWireClientView;
 import com.immersiveconvergence.client.util.IEClientOBJCallbackAdapter;
 import com.immersiveconvergence.client.util.IEWireClientView;
@@ -170,6 +172,8 @@ import java.util.Random;
         EntityPlayer player = Minecraft.getMinecraft().player;
         return pos.distanceSq(player.posX, player.posY, player.posZ) > distanceLimit * distanceLimit;
     }
+
+    @Override public void addParticle(ICParticleKind kind, World world, double x, double y, double z, double vx, double vy, double vz, float r, float g, float b) { ICClientEffects.addParticle(kind, world, x, y, z, vx, vy, vz, r, g, b); }
 
     @SubscribeEvent public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) { ICSoundHandler.deleteAllSounds(); }
 
