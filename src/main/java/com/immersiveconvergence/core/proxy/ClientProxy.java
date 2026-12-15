@@ -10,12 +10,16 @@ import com.immersiveconvergence.api.manual.ICManual;
 import com.immersiveconvergence.api.manual.ICManualEvents;
 import com.immersiveconvergence.api.manual.ICManualTokens;
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
+import com.immersiveconvergence.api.particles.CampfireSmokeProvider;
+import com.immersiveconvergence.api.particles.ColoredSmokeProvider;
+import com.immersiveconvergence.api.particles.SmokeCustomProvider;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.client.gui.RotorCreativeScreen;
 import com.immersiveconvergence.client.models.ICRotorModels;
 import com.immersiveconvergence.client.renderer.BarrelOpenRenderer;
 import com.immersiveconvergence.client.renderer.RotorCreativeRenderer;
 import com.immersiveconvergence.client.util.ICClientBridge;
+import com.immersiveconvergence.client.util.ICClientEffects;
 import com.immersiveconvergence.client.util.ICWireClientView;
 import com.immersiveconvergence.client.util.IEWireClientView;
 import com.immersiveconvergence.client.util.IfabLookPackInstaller;
@@ -28,12 +32,15 @@ import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
+import com.immersiveconvergence.core.registration.ICParticles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -42,11 +49,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -86,6 +96,12 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
             if (ICMods.immersiveEngineering()) { ICManualEvents.onReload(IEManualCompiler::compileAll); }
             MultiblockDataLoader.onReload(() -> Minecraft.getInstance().execute(() -> ManualRegistry.get().reload()));
         });
+    }
+
+    @SubscribeEvent public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ICParticles.COLORED_SMOKE.get(), ColoredSmokeProvider::new);
+        event.registerSpriteSet(ICParticles.SMOKE_CUSTOM.get(), SmokeCustomProvider::new);
+        event.registerSpriteSet(ICParticles.CAMPFIRE_SMOKE.get(), CampfireSmokeProvider::new);
     }
 
     @SubscribeEvent public static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
@@ -132,4 +148,16 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
     }
 
     @Override public Player getClientPlayer() { return Minecraft.getInstance().player; }
+
+    @Override public boolean particlesVisible(Vec3 pos) { return ICClientEffects.particlesVisible(pos); }
+
+    @Override public float attenuated(Vec3 pos, double falloff, float volume) { return ICClientEffects.attenuated(pos, falloff, volume); }
+
+    @Override public float linearFalloff(Vec3 pos, double range) { return ICClientEffects.linearFalloff(pos, range); }
+
+    @Override public void exhaust(Level level, BlockPos pos, Direction facing, float normSpeed, FluidStack fluid) { ICClientEffects.exhaust(level, pos, facing, normSpeed, fluid); }
+
+    @Override public void boilerExhaust(Level level, BlockPos exhaust, boolean smoking) { ICClientEffects.boilerExhaust(level, exhaust, smoking); }
+
+    @Override public void coloredSmoke(Level level, double x, double y, double z, double vx, double vy, double vz, float r, float g, float b) { ICClientEffects.coloredSmoke(level, x, y, z, vx, vy, vz, r, g, b); }
 }
