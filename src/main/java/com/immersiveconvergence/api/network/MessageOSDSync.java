@@ -1,7 +1,7 @@
 package com.immersiveconvergence.api.network;
 
 import com.immersiveconvergence.ImmersiveConvergence;
-import com.immersiveconvergence.api.block.OSDBlockEntity;
+import com.immersiveconvergence.api.block.IOSDSyncSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +24,7 @@ public record MessageOSDSync(BlockPos pos, CompoundTag tag) implements INetworkM
         if (ctx.getDirection() != NetworkDirection.PLAY_TO_CLIENT || tag == null) { return; }
         ctx.enqueueWork(() -> {
             Player player = ImmersiveConvergence.proxy.getClientPlayer();
-            if (player != null && player.level().getBlockEntity(pos) instanceof OSDBlockEntity osd) { osd.receiveOSDSync(tag); }
+            if (player != null && player.level().getBlockEntity(pos) instanceof IOSDSyncSource osd) { osd.receiveOSDSync(tag); }
         });
     }
 }

@@ -10,7 +10,7 @@ import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.IICFitting;
 import com.immersiveconvergence.api.wires.IICWireCoil;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;

@@ -2,7 +2,7 @@ package com.immersiveconvergence.api.integration.jade;
 
 import com.immersiveconvergence.api.integration.DisplayContexts;
 import com.immersiveconvergence.api.multiblock.IDisplayContext;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

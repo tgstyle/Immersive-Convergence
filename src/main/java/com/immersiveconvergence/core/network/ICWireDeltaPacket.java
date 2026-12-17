@@ -45,7 +45,7 @@ public final class ICWireDeltaPacket implements INetworkMessage {
         for (ICWire wire : removed) { addWatchers(level, wire, watchers); }
         if (watchers.isEmpty()) { return; }
         ICWireDeltaPacket packet = new ICWireDeltaPacket(level.dimension(), added, removed);
-        for (ServerPlayer player : watchers) { PacketHandler.sendToPlayer(player, packet); }
+        for (ServerPlayer player : watchers) { PacketHandler.CHANNEL.sendToPlayer(player, packet); }
     }
 
     private static void addWatchers(ServerLevel level, ICWire wire, Set<ServerPlayer> watchers) {

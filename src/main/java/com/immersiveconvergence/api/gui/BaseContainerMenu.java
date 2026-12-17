@@ -4,10 +4,14 @@ import com.immersiveconvergence.api.block.BaseBlockEntity;
 import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockContext;
 import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockState;
 import com.immersiveconvergence.api.network.MessageMenuSync;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.network.PacketHandler;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,10 +28,6 @@ import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.items.ItemHandlerHelper;
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
 
 @Mod.EventBusSubscriber(modid = ICLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE) public abstract class BaseContainerMenu extends AbstractContainerMenu {
     protected final List<MenuSyncData<?>> genericData = new ArrayList<>();
@@ -56,7 +56,7 @@ import java.util.function.Predicate;
             MenuSyncData<?> data = genericData.get(i);
             if (data.needsUpdate()) { toSync.add(Pair.of(i, data.dataPair())); }
         }
-        if (!toSync.isEmpty()) { for (ServerPlayer player : usingPlayers) { PacketHandler.sendToPlayer(player, new MessageMenuSync(toSync)); } }
+        if (!toSync.isEmpty()) { for (ServerPlayer player : usingPlayers) { PacketHandler.CHANNEL.sendToPlayer(player, new MessageMenuSync(toSync)); } }
     }
 
     public void receiveSync(List<Pair<Integer, MenuSyncSerializers.DataPair<?>>> synced) {
@@ -138,7 +138,7 @@ import java.util.function.Predicate;
             container.usingPlayers.add(serverPlayer);
             List<Pair<Integer, MenuSyncSerializers.DataPair<?>>> list = new ArrayList<>();
             for (int i = 0; i < container.genericData.size(); i++) { list.add(Pair.of(i, container.genericData.get(i).dataPair())); }
-            PacketHandler.sendToPlayer(serverPlayer, new MessageMenuSync(list));
+            PacketHandler.CHANNEL.sendToPlayer(serverPlayer, new MessageMenuSync(list));
         }
     }
 

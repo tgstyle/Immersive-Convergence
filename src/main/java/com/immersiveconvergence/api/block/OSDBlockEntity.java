@@ -1,7 +1,6 @@
 package com.immersiveconvergence.api.block;
 
 import com.immersiveconvergence.api.network.MessageOSDRequest;
-import com.immersiveconvergence.core.network.PacketHandler;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -10,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.text.DecimalFormat;
 import javax.annotation.Nonnull;
 
-public abstract class OSDBlockEntity extends BaseBlockEntity implements IServerTickableBE, IClientTickableBE, BlockInterfaces.IBlockOverlayText {
+public abstract class OSDBlockEntity extends BaseBlockEntity implements IServerTickableBE, IClientTickableBE, BlockInterfaces.IBlockOverlayText, IOSDSyncSource {
     private static final DecimalFormat NUMBER_FORMAT = new DecimalFormat("#,##0.###");
     public long acceptedAmount = 0;
     public long lastAcceptedAmount = 0;
@@ -42,15 +41,15 @@ public abstract class OSDBlockEntity extends BaseBlockEntity implements IServerT
 
     protected void requestOverlaySync() {
         if (level == null || !level.isClientSide || requestCooldown > 0) { return; }
-        PacketHandler.sendToServer(new MessageOSDRequest(worldPosition));
+        MessageOSDRequest.send(worldPosition);
         requestCooldown = 20;
     }
 
-    public CompoundTag osdSyncTag() {
+    @Override public CompoundTag osdSyncTag() {
         CompoundTag tag = new CompoundTag();
         writeCustomNBT(tag, true);
         return tag;
     }
 
-    public void receiveOSDSync(CompoundTag tag) { readCustomNBT(tag, true); }
+    @Override public void receiveOSDSync(CompoundTag tag) { readCustomNBT(tag, true); }
 }

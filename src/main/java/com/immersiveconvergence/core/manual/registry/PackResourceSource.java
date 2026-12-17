@@ -1,6 +1,6 @@
 package com.immersiveconvergence.core.manual.registry;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;

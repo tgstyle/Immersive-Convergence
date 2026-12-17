@@ -1,4 +1,4 @@
-package com.immersiveconvergence.core.integration.immersiveengineering.manual;
+package com.immersiveconvergence.client.integration.immersiveengineering.manual;
 
 import blusunrize.lib.manual.ManualInstance;
 import blusunrize.lib.manual.ManualUtils;

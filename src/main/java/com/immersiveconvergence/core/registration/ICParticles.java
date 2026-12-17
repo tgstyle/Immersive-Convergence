@@ -1,16 +1,16 @@
 package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.api.particles.ColoredSmoke;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.serialization.Codec;
+import javax.annotation.Nonnull;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import javax.annotation.Nonnull;
 
 public class ICParticles {
     public static final DeferredRegister<ParticleType<?>> REGISTER = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ICLib.MODID);

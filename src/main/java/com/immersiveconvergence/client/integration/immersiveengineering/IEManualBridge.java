@@ -1,8 +1,9 @@
-package com.immersiveconvergence.core.integration.immersiveengineering;
+package com.immersiveconvergence.client.integration.immersiveengineering;
 
 import com.immersiveconvergence.api.manual.ICManualPage;
 import com.immersiveconvergence.api.manual.ICManualTokens;
-import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualOpener;
+import com.immersiveconvergence.client.integration.immersiveengineering.manual.IEManualOpener;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEMultiblockBridge;
 import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEPage;
 import com.immersiveconvergence.core.manual.registry.CodeCategories;
 
@@ -19,9 +20,9 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javax.annotation.Nullable;
 
 public final class IEManualBridge {
     private static final Pattern CONFIG_TAG = Pattern.compile("<config;(i|d|str);([^;>]+)>");

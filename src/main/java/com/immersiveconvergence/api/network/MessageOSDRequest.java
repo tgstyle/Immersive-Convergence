@@ -1,6 +1,6 @@
 package com.immersiveconvergence.api.network;
 
-import com.immersiveconvergence.api.block.OSDBlockEntity;
+import com.immersiveconvergence.api.block.IOSDSyncSource;
 import com.immersiveconvergence.core.network.PacketHandler;
 
 import net.minecraft.core.BlockPos;
@@ -12,6 +12,8 @@ import java.util.function.Supplier;
 public record MessageOSDRequest(BlockPos pos) implements INetworkMessage {
     public MessageOSDRequest(FriendlyByteBuf buf) { this(buf.readBlockPos()); }
 
+    public static void send(BlockPos pos) { PacketHandler.CHANNEL.sendToServer(new MessageOSDRequest(pos)); }
+
     @Override public void toBytes(FriendlyByteBuf buf) { buf.writeBlockPos(pos); }
 
     @Override public void process(Supplier<NetworkEvent.Context> context) {
@@ -19,7 +21,7 @@ public record MessageOSDRequest(BlockPos pos) implements INetworkMessage {
         ServerPlayer player = ctx.getSender();
         if (player == null) { return; }
         ctx.enqueueWork(() -> {
-            if (player.level().isLoaded(pos) && player.level().getBlockEntity(pos) instanceof OSDBlockEntity osd) { PacketHandler.sendToPlayer(player, new MessageOSDSync(pos, osd.osdSyncTag())); }
+            if (player.level().isLoaded(pos) && player.level().getBlockEntity(pos) instanceof IOSDSyncSource osd) { PacketHandler.CHANNEL.sendToPlayer(player, new MessageOSDSync(pos, osd.osdSyncTag())); }
         });
     }
 }

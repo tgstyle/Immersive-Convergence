@@ -1,16 +1,22 @@
 package com.immersiveconvergence.api.util;
 
 import com.immersiveconvergence.api.ICMods;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.multiblock.util.CapabilityReference;
 import com.immersiveconvergence.api.multiblock.util.DirectionalBlockPos;
-import com.immersiveconvergence.api.bridge.ICBridges;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Objects;
+import java.util.Random;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -36,12 +42,6 @@ import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.registries.ForgeRegistries;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Objects;
-import java.util.Random;
 
 public class ICUtils {
     public static final Random RANDOM = new Random();

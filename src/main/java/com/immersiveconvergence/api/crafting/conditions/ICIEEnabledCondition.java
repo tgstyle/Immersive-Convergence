@@ -1,13 +1,13 @@
 package com.immersiveconvergence.api.crafting.conditions;
 
 import com.immersiveconvergence.api.ICMods;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.gson.JsonObject;
+import javax.annotation.Nonnull;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
-import javax.annotation.Nonnull;
 
 public final class ICIEEnabledCondition implements ICondition {
     public static final ICIEEnabledCondition INSTANCE = new ICIEEnabledCondition();

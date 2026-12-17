@@ -1,11 +1,13 @@
-package com.immersiveconvergence.common.blocks.logic;
-import com.immersiveconvergence.api.capability.MechanicalCapabilities;
-import com.immersiveconvergence.api.capability.IMechanicalEnergyProvider;
+package com.immersiveconvergence.common.blocks.metal.logic;
 import com.immersiveconvergence.api.block.BaseBlockEntity;
 import com.immersiveconvergence.api.block.IClientTickableBE;
-import com.immersiveconvergence.common.blocks.RotorCreativeBlock;
+import com.immersiveconvergence.api.capability.IMechanicalEnergyProvider;
+import com.immersiveconvergence.api.capability.MechanicalCapabilities;
+import com.immersiveconvergence.common.blocks.metal.RotorCreativeBlock;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -17,8 +19,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 public class RotorCreativeBlockEntity extends BaseBlockEntity implements MenuProvider, IClientTickableBE {
     public int rpm;
     private final LazyOptional<IMechanicalEnergyProvider> providerCap = LazyOptional.of(Provider::new);

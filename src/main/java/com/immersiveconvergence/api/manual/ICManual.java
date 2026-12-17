@@ -5,9 +5,9 @@ import com.immersiveconvergence.api.bridge.ICBridges;
 import com.immersiveconvergence.api.manual.client.ICRecipeRenderer;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
 import com.immersiveconvergence.core.config.ICClientConfig;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.registry.ManualOpener;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.world.item.ItemStack;
 

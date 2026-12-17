@@ -6,6 +6,7 @@ import com.immersiveconvergence.api.crafting.conditions.ICIEEnabledCondition;
 import com.immersiveconvergence.api.integration.top.ProbeIntegration;
 import com.immersiveconvergence.api.loot.LootEntryTypes;
 import com.immersiveconvergence.api.multiblock.MultiblockRegistry;
+import com.immersiveconvergence.api.util.ICProxies;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.common.bridge.ICBridgeService;
@@ -17,21 +18,20 @@ import com.immersiveconvergence.core.integration.immersiveengineering.IEClearTan
 import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
 import com.immersiveconvergence.core.integration.immersivepetroleum.IPClearTanks;
 import com.immersiveconvergence.core.integration.opencomputers.ICOpenComputers;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.network.PacketHandler;
-import com.immersiveconvergence.core.proxy.ClientProxySupplier;
 import com.immersiveconvergence.core.proxy.CommonProxy;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
+import com.immersiveconvergence.core.registration.ICBlockEntityAliases;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICCapabilities;
 import com.immersiveconvergence.core.registration.ICCreativeTab;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICMenuTypes;
-import com.immersiveconvergence.core.registration.ICParticles;
 import com.immersiveconvergence.core.registration.ICOreWorldGen;
+import com.immersiveconvergence.core.registration.ICParticles;
 import com.immersiveconvergence.core.registration.ICRecipeSerializers;
-import com.immersiveconvergence.core.registry.ICBlockEntityAliases;
-import com.immersiveconvergence.core.registry.ICRegistryRemaps;
+import com.immersiveconvergence.core.registration.ICRegistryRemaps;
+import com.immersiveconvergence.core.util.ICLib;
 import com.immersiveconvergence.core.util.ICServerEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -46,7 +46,7 @@ import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(ICLib.MODID) public class ImmersiveConvergence {
-    public static final CommonProxy proxy = DistExecutor.safeRunForDist(() -> ClientProxySupplier::get, () -> CommonProxy::new);
+    public static final CommonProxy proxy = DistExecutor.unsafeRunForDist(() -> () -> ICProxies.createClient(CommonProxy.class, "com.immersiveconvergence.core.proxy.ClientProxy"), () -> CommonProxy::new);
 
     public ImmersiveConvergence(FMLJavaModLoadingContext context) {
         ICWires.install(new ICWireService());

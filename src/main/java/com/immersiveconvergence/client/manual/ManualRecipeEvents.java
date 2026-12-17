@@ -1,7 +1,7 @@
 package com.immersiveconvergence.client.manual;
 
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.registry.ManualRecipes;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RecipesUpdatedEvent;

@@ -4,12 +4,12 @@ import com.immersiveconvergence.api.manual.ICManualCategory;
 import com.immersiveconvergence.api.manual.ICManualEntry;
 import com.immersiveconvergence.api.manual.ICManualPage;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.ManualDocument;
 import com.immersiveconvergence.core.manual.format.ManualParser;
 import com.immersiveconvergence.core.manual.registry.CodeCategories;
 import com.immersiveconvergence.core.manual.registry.CodeContent;
 import com.immersiveconvergence.core.manual.registry.ManualRecipes;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.ItemStack;

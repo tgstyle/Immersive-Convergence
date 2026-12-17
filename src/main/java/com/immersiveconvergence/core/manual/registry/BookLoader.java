@@ -3,7 +3,6 @@ package com.immersiveconvergence.core.manual.registry;
 import com.immersiveconvergence.api.manual.ICBook;
 import com.immersiveconvergence.api.manual.ICManualCategory;
 import com.immersiveconvergence.api.manual.ICManualTokens;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.FrontMatter;
 import com.immersiveconvergence.core.manual.format.ManualDocument;
 import com.immersiveconvergence.core.manual.format.ManualParser;
@@ -16,6 +15,7 @@ import com.immersiveconvergence.core.manual.validate.StaleCheck;
 import com.immersiveconvergence.core.manual.validate.ValidationContext;
 import com.immersiveconvergence.core.manual.validate.ValidationIssue;
 import com.immersiveconvergence.core.manual.validate.ValidationIssue.Severity;
+import com.immersiveconvergence.core.util.ICLib;
 
 import java.io.IOException;
 import java.io.InputStream;

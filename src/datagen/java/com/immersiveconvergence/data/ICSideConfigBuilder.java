@@ -1,7 +1,7 @@
 package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.api.client.ConfigurableSidesModel;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.common.base.Preconditions;
 import com.google.gson.JsonObject;

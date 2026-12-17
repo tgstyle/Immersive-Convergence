@@ -6,8 +6,10 @@ import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockContext;
 import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockState;
 import com.immersiveconvergence.api.multiblock.util.ComputerControlState;
 import com.immersiveconvergence.api.util.ICUtils;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -16,8 +18,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
-import java.util.Arrays;
-import java.util.List;
 
 public class RedstoneControl<S> implements IMultiblockComponent<RSState>, StateWrapper<S, RSState> {
     private static final String CHAT_INFO = "chat." + ICLib.MODID + ".info.";

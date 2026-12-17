@@ -5,9 +5,9 @@ import com.immersiveconvergence.api.manual.ICManualWidgetType;
 import com.immersiveconvergence.api.manual.client.ICCanvas;
 import com.immersiveconvergence.api.manual.client.ICLayout;
 import com.immersiveconvergence.api.manual.client.ICRecipeRenderer;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.WidgetSyntax;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import java.util.List;
 

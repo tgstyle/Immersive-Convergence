@@ -12,7 +12,7 @@ import com.immersiveconvergence.api.wires.ICConnectResult;
 import com.immersiveconvergence.api.wires.ICTargetingInfo;
 import com.immersiveconvergence.api.wires.ICTemplateWire;
 import com.immersiveconvergence.api.wires.IICWireTemplate;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.common.base.Preconditions;
 import java.io.IOException;

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidActionResult;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
@@ -47,6 +48,20 @@ public class ICFluidUtils {
             fluidDestination.fill(simulatedMoved, doDrain);
             return new FluidActionResult(handler.getContainer());
         }).orElse(FluidActionResult.FAILURE);
+    }
+
+    public static boolean emptyBucket(IFluidHandler tank, IItemHandlerModifiable inv, int filledSlot, int emptySlot) {
+        ItemStack filledContainer = inv.getStackInSlot(filledSlot);
+        if (filledContainer.isEmpty()) { return false; }
+        FluidActionResult result = tryEmptyContainer(filledContainer, tank, FluidType.BUCKET_VOLUME, FluidAction.SIMULATE);
+        if (!result.isSuccess()) { return false; }
+        ItemStack outputStack = inv.getStackInSlot(emptySlot);
+        if (ICItemUtils.overflows(outputStack, result.getResult())) { return false; }
+        result = tryEmptyContainer(filledContainer, tank, FluidType.BUCKET_VOLUME, FluidAction.EXECUTE);
+        filledContainer.shrink(1);
+        inv.setStackInSlot(filledSlot, filledContainer);
+        ICItemUtils.place(inv, emptySlot, outputStack, result.getResult());
+        return true;
     }
 
     public static boolean fillFluidContainer(IFluidHandler handler, int slotIn, int slotOut, IItemHandlerModifiable inv) {

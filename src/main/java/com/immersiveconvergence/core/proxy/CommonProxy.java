@@ -1,6 +1,6 @@
 package com.immersiveconvergence.core.proxy;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

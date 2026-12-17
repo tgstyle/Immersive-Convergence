@@ -12,12 +12,12 @@ import com.immersiveconvergence.client.manual.view.ManualContext;
 import com.immersiveconvergence.client.manual.view.MaterialsView;
 import com.immersiveconvergence.client.manual.view.SearchView;
 import com.immersiveconvergence.client.manual.view.SpreadView;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.LinkTarget;
 import com.immersiveconvergence.core.manual.nav.SpreadHistory;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedBook;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;

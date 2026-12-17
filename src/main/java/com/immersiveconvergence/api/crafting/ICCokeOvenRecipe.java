@@ -2,19 +2,19 @@ package com.immersiveconvergence.api.crafting;
 
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.registries.ForgeRegistries;
-import javax.annotation.Nullable;
-import java.util.List;
 
 public record ICCokeOvenRecipe(ResourceLocation id, ICIngredientWithSize input, Lazy<ItemStack> output, int time, int creosoteOutput) {
     private static final List<ICCokeOvenRecipe> NO_IE_RECIPES = List.of(

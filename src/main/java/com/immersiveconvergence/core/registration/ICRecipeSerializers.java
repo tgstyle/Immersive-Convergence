@@ -1,7 +1,7 @@
 package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.common.recipes.ManualRecipeSerializer;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;

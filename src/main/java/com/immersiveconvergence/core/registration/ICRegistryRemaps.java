@@ -1,7 +1,6 @@
-package com.immersiveconvergence.core.registry;
+package com.immersiveconvergence.core.registration;
 
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.registration.ICBlocks;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;

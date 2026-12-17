@@ -1,4 +1,4 @@
-package com.immersiveconvergence.common.blocks.logic;
+package com.immersiveconvergence.common.blocks.metal.logic;
 
 import com.immersiveconvergence.api.block.BaseBlockEntity;
 import com.immersiveconvergence.api.block.BlockInterfaces;
@@ -7,7 +7,7 @@ import com.immersiveconvergence.api.block.IServerTickableBE;
 import com.immersiveconvergence.api.multiblock.util.CapabilityUtils;
 import com.immersiveconvergence.api.multiblock.util.DirectionUtils;
 import com.immersiveconvergence.api.util.ICUtils;
-import com.immersiveconvergence.common.blocks.CreativeEnergySourceBlock;
+import com.immersiveconvergence.common.blocks.metal.CreativeEnergySourceBlock;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 
 import net.minecraft.core.BlockPos;
@@ -22,11 +22,11 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 public class CreativeEnergySourceBlockEntity extends BaseBlockEntity implements IServerTickableBE, BlockInterfaces.IConfigurableSides {
     private static final String SIDE_KEY = "sideConfig_";

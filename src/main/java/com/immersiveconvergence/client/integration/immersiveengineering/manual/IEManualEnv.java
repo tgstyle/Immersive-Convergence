@@ -1,8 +1,9 @@
-package com.immersiveconvergence.core.integration.immersiveengineering.manual;
+package com.immersiveconvergence.client.integration.immersiveengineering.manual;
 
 import com.immersiveconvergence.api.manual.ICManualTokens;
+import com.immersiveconvergence.client.integration.immersiveengineering.IEManualBridge;
 import com.immersiveconvergence.client.manual.ManualText;
-import com.immersiveconvergence.core.integration.immersiveengineering.IEManualBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualNames;
 import com.immersiveconvergence.core.manual.compile.CompileEnv;
 import com.immersiveconvergence.core.manual.format.TokenFormatter;
 

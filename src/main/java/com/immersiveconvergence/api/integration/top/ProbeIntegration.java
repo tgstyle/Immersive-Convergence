@@ -6,7 +6,7 @@ import com.immersiveconvergence.api.integration.DisplayContexts;
 import com.immersiveconvergence.api.integration.DisplayLines;
 import com.immersiveconvergence.api.multiblock.IDisplayContext;
 import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockBE;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import mcjty.theoneprobe.Tools;
 import mcjty.theoneprobe.api.ElementAlignment;
@@ -38,8 +38,8 @@ import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
-import javax.annotation.Nullable;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 
 public class ProbeIntegration {
     public static final String MODID = "theoneprobe";

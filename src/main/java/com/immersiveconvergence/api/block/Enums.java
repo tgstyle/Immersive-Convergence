@@ -1,11 +1,11 @@
 package com.immersiveconvergence.api.block;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.Locale;
+import javax.annotation.Nonnull;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
-import javax.annotation.Nonnull;
-import java.util.Locale;
 
 public class Enums {
     public enum IOSideConfig implements StringRepresentable {

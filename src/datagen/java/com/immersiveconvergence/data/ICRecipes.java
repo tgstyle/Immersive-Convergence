@@ -1,10 +1,10 @@
 package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.api.crafting.builders.ICIEConditional;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.registration.ICRecipeSerializers;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.gson.JsonObject;
 import net.minecraft.data.PackOutput;
@@ -23,9 +23,9 @@ import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.ItemExistsCondition;
 
+import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.function.Consumer;
 
 public class ICRecipes extends RecipeProvider {
     public ICRecipes(PackOutput output) { super(output); }

@@ -1,11 +1,11 @@
 package com.immersiveconvergence.core.integration.immersiveengineering;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import blusunrize.immersiveengineering.api.utils.CapabilityReference;
-import net.minecraftforge.common.util.LazyOptional;
-import javax.annotation.Nullable;
 import java.lang.reflect.Field;
+import javax.annotation.Nullable;
+import net.minecraftforge.common.util.LazyOptional;
 
 public final class IECapReferenceReset {
     private static final String TYPE_NAME = "blusunrize.immersiveengineering.api.utils.CapabilityReference$BECapReference";

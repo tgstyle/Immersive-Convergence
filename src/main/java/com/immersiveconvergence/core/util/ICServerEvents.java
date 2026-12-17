@@ -1,6 +1,5 @@
 package com.immersiveconvergence.core.util;
 
-import com.immersiveconvergence.core.lib.ICLib;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 

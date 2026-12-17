@@ -1,6 +1,6 @@
-package com.immersiveconvergence.core.registry;
+package com.immersiveconvergence.core.registration;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;

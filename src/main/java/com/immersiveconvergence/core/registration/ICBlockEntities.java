@@ -1,13 +1,13 @@
 package com.immersiveconvergence.core.registration;
 
-import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.common.blocks.metal.logic.CreativeEnergySourceBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.HeatCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
