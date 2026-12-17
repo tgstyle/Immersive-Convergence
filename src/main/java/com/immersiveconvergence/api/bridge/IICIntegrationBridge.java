@@ -1,5 +1,7 @@
 package com.immersiveconvergence.api.bridge;
 
+import com.immersiveconvergence.api.crafting.ICFurnaceRecipe;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.ITextComponent;
@@ -8,6 +10,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.List;
 
 public interface IICIntegrationBridge {
     void addRenderCacheClearer(@Nonnull Runnable clearer);
@@ -21,6 +24,12 @@ public interface IICIntegrationBridge {
     @Nullable Fluid creosote();
 
     @Nonnull ItemStack cokeOven();
+
+    @Nonnull List<ICFurnaceRecipe> furnaceRecipes();
+
+    @Nonnull ItemStack preferredOre(@Nonnull String oreName);
+
+    @Nonnull ItemStack cokeBlock();
 
     boolean isWireCoil(@Nonnull ItemStack stack);
 

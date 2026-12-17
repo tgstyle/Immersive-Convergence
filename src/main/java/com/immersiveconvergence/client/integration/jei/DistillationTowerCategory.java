@@ -1,6 +1,7 @@
 package com.immersiveconvergence.client.integration.jei;
 
 import com.immersiveconvergence.api.ICLib;
+import com.immersiveconvergence.api.jei.ICRecipeCategory;
 
 import flaxbeard.immersivepetroleum.api.crafting.DistillationRecipe;
 import flaxbeard.immersivepetroleum.common.IPContent;
@@ -19,8 +20,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 
-import javax.annotation.Nonnull;
 import java.util.List;
+import javax.annotation.Nonnull;
 
 public class DistillationTowerCategory extends ICRecipeCategory<DistillationRecipe, DistillationTowerWrapper> {
     public static final ResourceLocation BACKGROUND = new ResourceLocation("immersivepetroleum", "textures/gui/distillation.png");

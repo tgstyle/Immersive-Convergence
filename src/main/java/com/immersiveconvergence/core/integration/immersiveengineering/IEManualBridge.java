@@ -3,7 +3,6 @@ package com.immersiveconvergence.core.integration.immersiveengineering;
 import com.immersiveconvergence.api.manual.ICManualPage;
 import com.immersiveconvergence.api.manual.ICManualTokens;
 import com.immersiveconvergence.api.multiblock.ICMultiblock;
-import com.immersiveconvergence.common.IEIntegrationBridge;
 
 import blusunrize.immersiveengineering.api.ManualPageMultiblock;
 import blusunrize.lib.manual.IManualPage;
@@ -11,9 +10,9 @@ import blusunrize.lib.manual.ManualInstance;
 import blusunrize.lib.manual.ManualPages;
 import blusunrize.lib.manual.ManualUtils;
 
-import javax.annotation.Nullable;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javax.annotation.Nullable;
 
 public final class IEManualBridge {
     private static final Pattern CONFIG_TAG = Pattern.compile("<config;i;([^;>]+)>");

@@ -2,7 +2,7 @@ package com.immersiveconvergence.mixin.integration.immersiveengineering.common.b
 
 import blusunrize.immersiveengineering.common.blocks.metal.BlockConveyor;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockTypes_Conveyor;
-import com.immersiveconvergence.common.blocks.conveyors.TileEntityConveyorBeltAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityConveyorBeltAlternative;
 import com.immersiveconvergence.core.config.ICMixinConfig;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;

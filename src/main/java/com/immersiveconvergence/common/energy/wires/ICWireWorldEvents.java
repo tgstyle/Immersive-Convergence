@@ -6,8 +6,8 @@ import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.api.wires.ICWireCause;
 import com.immersiveconvergence.api.wires.ICWireDamage;
 import com.immersiveconvergence.api.wires.ICWireEvent;
-import com.immersiveconvergence.common.energy.IEWireEvents;
 import com.immersiveconvergence.common.util.ICWireCollision;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireEvents;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;

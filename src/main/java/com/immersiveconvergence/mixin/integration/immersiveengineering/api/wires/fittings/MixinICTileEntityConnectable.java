@@ -7,11 +7,11 @@ import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.IICEnergyFitting;
 import com.immersiveconvergence.api.wires.fittings.ICTileEntityConnectable;
-import com.immersiveconvergence.common.energy.ICIEWireType;
-import com.immersiveconvergence.common.energy.IEWireBridge;
-import com.immersiveconvergence.common.energy.IEWireEvents;
-import com.immersiveconvergence.common.energy.IEWireGraph;
 import com.immersiveconvergence.common.energy.wires.ICWireSavedData;
+import com.immersiveconvergence.core.integration.immersiveengineering.ICIEWireType;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireEvents;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireGraph;
 
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.TargetingInfo;

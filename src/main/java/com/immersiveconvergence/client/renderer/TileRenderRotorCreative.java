@@ -1,9 +1,9 @@
 package com.immersiveconvergence.client.renderer;
-import com.immersiveconvergence.api.client.RenderUtils;
-import com.immersiveconvergence.common.ICContent;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
 import com.immersiveconvergence.api.block.ICProperties;
 import com.immersiveconvergence.api.client.ICClientUtils;
+import com.immersiveconvergence.api.client.RenderUtils;
+import com.immersiveconvergence.common.ICContent;
+import com.immersiveconvergence.common.tileentities.TileEntityRotorCreative;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;

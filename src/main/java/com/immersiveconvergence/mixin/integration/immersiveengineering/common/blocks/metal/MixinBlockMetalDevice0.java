@@ -3,7 +3,7 @@ package com.immersiveconvergence.mixin.integration.immersiveengineering.common.b
 import blusunrize.immersiveengineering.common.blocks.metal.BlockMetalDevice0;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockTypes_MetalDevice0;
 
-import com.immersiveconvergence.common.blocks.pipes.TileEntityFluidPumpAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityFluidPumpAlternative;
 import com.immersiveconvergence.core.config.ICMixinConfig;
 
 import net.minecraft.tileentity.TileEntity;

@@ -1,7 +1,7 @@
 package com.immersiveconvergence.common.bridge;
 
 import com.immersiveconvergence.api.bridge.IICTileBridge;
-import com.immersiveconvergence.common.blocks.IETileBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IETileBridge;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;

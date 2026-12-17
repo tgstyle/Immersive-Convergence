@@ -2,7 +2,7 @@ package com.immersiveconvergence.client.util;
 
 import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.api.wires.IICWireClientView;
-import com.immersiveconvergence.common.energy.IEWireView;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireView;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.energy.wires.ImmersiveNetHandler;
@@ -12,10 +12,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 
-import javax.annotation.Nonnull;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import javax.annotation.Nonnull;
 
 public final class IEWireClientView implements IICWireClientView {
     @Nonnull @Override public Collection<ICWire> wiresAt(@Nonnull BlockPos pos) {

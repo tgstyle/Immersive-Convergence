@@ -5,12 +5,13 @@ import com.immersiveconvergence.api.block.ICBlockTileProvider;
 import com.immersiveconvergence.api.block.ICItemBlockBase;
 import com.immersiveconvergence.api.block.ICProperties;
 import com.immersiveconvergence.common.ICBlockContext;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelCreative;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelMetal;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelOpen;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelSteel;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
+import com.immersiveconvergence.common.tileentities.TileEntityBarrelCreative;
+import com.immersiveconvergence.common.tileentities.TileEntityBarrelMetal;
+import com.immersiveconvergence.common.tileentities.TileEntityBarrelOpen;
+import com.immersiveconvergence.common.tileentities.TileEntityBarrelSteel;
 
+import javax.annotation.Nonnull;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.block.state.IBlockState;
@@ -20,7 +21,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import javax.annotation.Nonnull;
 
 public class ICBlockMetalBarrel extends ICBlockTileProvider<ICBlockType_MetalBarrel> {
     public ICBlockMetalBarrel() {

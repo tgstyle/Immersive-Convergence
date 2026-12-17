@@ -10,7 +10,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import com.immersiveconvergence.api.fluid.IICPipe;
 import com.immersiveconvergence.core.config.ICMixinConfig;
 
-import com.immersiveconvergence.common.blocks.pipes.TileEntityFluidPipeAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityFluidPipeAlternative;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;

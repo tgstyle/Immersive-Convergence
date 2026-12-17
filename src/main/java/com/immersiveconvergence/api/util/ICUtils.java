@@ -25,6 +25,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.EnumHand;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
@@ -324,6 +325,15 @@ import java.util.Set;
         if (contents == null) { return false; }
         return tank.getFluidAmount() <= 0 || contents.isFluidEqual(tank.getFluid());
     }
+
+    public static boolean heldRefused(IItemHandler input, EntityPlayer player, ItemStack held) {
+        ItemStack remaining = input.insertItem(0, held, false);
+        int accepted = held.getCount() - remaining.getCount();
+        if (accepted > 0 && !player.capabilities.isCreativeMode) { held.shrink(accepted); }
+        return accepted <= 0;
+    }
+
+    public static void giveBack(EntityPlayer player, EnumHand hand, ItemStack stack) { ItemHandlerHelper.giveItemToPlayer(player, stack, hand == EnumHand.MAIN_HAND ? player.inventory.currentItem : -1); }
 
     public static void improvedMarkBlockForUpdate(World world, BlockPos pos, @Nullable IBlockState newState, EnumSet<EnumFacing> directions) {
         IBlockState state = world.getBlockState(pos);

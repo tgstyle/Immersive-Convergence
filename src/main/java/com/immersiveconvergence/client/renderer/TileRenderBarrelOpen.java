@@ -1,6 +1,6 @@
 package com.immersiveconvergence.client.renderer;
 
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityBarrelOpen;
+import com.immersiveconvergence.common.tileentities.TileEntityBarrelOpen;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;

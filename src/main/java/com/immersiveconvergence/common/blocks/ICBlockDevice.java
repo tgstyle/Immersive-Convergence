@@ -1,12 +1,12 @@
 package com.immersiveconvergence.common.blocks;
 
 import com.immersiveconvergence.api.block.ICBlockTileProvider;
-import com.immersiveconvergence.api.block.ICProperties;
 import com.immersiveconvergence.api.block.ICItemBlockBase;
+import com.immersiveconvergence.api.block.ICProperties;
 import com.immersiveconvergence.common.ICBlockContext;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityHeatCreative;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_Device;
+import com.immersiveconvergence.common.tileentities.TileEntityHeatCreative;
+import com.immersiveconvergence.common.tileentities.TileEntityRotorCreative;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;

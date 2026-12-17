@@ -6,10 +6,10 @@ import com.immersiveconvergence.api.wires.IICWireCollision;
 import com.immersiveconvergence.api.wires.IICWireNetwork;
 import com.immersiveconvergence.api.wires.IICWireService;
 import com.immersiveconvergence.api.wires.fittings.ICTileEntityConnectable;
-import com.immersiveconvergence.common.energy.IEWireBridge;
-import com.immersiveconvergence.common.energy.IEWireGraph;
-import com.immersiveconvergence.common.energy.IEWireView;
 import com.immersiveconvergence.common.util.ICWireCollision;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireGraph;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireView;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumActionResult;

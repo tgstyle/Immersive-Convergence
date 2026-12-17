@@ -7,8 +7,8 @@ import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.api.wires.ICWireCategory;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.fittings.ICTileEntityConnectable;
-import com.immersiveconvergence.common.energy.IEWireBridge;
-import com.immersiveconvergence.common.energy.IEWireGraph;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireGraph;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagDouble;

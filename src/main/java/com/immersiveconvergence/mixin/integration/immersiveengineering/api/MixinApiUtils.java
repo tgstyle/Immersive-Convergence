@@ -1,6 +1,6 @@
 package com.immersiveconvergence.mixin.integration.immersiveengineering.api;
 
-import com.immersiveconvergence.common.energy.IEWireEvents;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireEvents;
 
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.wires.IWireCoil;

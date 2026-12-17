@@ -1,7 +1,7 @@
 package com.immersiveconvergence.client.util;
 
 import com.immersiveconvergence.api.client.IICOBJModelCallback;
-import com.immersiveconvergence.common.blocks.IEOBJCallbackAdapter;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEOBJCallbackAdapter;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
 public class IEClientOBJCallbackAdapter<T> extends IEOBJCallbackAdapter<T> {

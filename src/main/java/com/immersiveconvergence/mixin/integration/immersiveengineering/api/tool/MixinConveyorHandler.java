@@ -5,7 +5,7 @@ import blusunrize.immersiveengineering.api.tool.ConveyorHandler.IConveyorBelt;
 import com.google.common.collect.Maps;
 import com.immersiveconvergence.api.util.ICLogger;
 import com.immersiveconvergence.common.blocks.conveyors.*;
-import com.immersiveconvergence.common.blocks.conveyors.TileEntityConveyorBeltAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityConveyorBeltAlternative;
 import com.immersiveconvergence.core.config.ICMixinConfig;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;

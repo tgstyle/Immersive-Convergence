@@ -7,9 +7,9 @@ import com.immersiveconvergence.api.network.BinaryTileSyncMessage;
 import com.immersiveconvergence.api.network.MessageStopSound;
 import com.immersiveconvergence.api.network.TileSyncMessage;
 import com.immersiveconvergence.api.particles.ICParticleKind;
-import com.immersiveconvergence.common.IEIntegrationBridge;
-import com.immersiveconvergence.common.blocks.IEOBJCallbackAdapter;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
+import com.immersiveconvergence.common.tileentities.TileEntityRotorCreative;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEIntegrationBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEOBJCallbackAdapter;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
@@ -21,8 +21,8 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-import javax.annotation.Nullable;
 import java.util.Random;
+import javax.annotation.Nullable;
 
 public class CommonProxy {
 

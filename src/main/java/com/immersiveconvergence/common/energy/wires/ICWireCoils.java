@@ -10,7 +10,7 @@ import com.immersiveconvergence.api.wires.ICWireLink;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.IICFitting;
 import com.immersiveconvergence.api.wires.IICWireCoil;
-import com.immersiveconvergence.common.energy.IEWireBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

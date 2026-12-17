@@ -1,16 +1,18 @@
 package com.immersiveconvergence.client.event;
 
 import com.immersiveconvergence.api.ICMods;
-import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IBlockOverlayText;
-import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.ISelectionBounds;
 import com.immersiveconvergence.api.energy.IICFluxAcceptor;
 import com.immersiveconvergence.api.energy.IICFluxProvider;
-import com.immersiveconvergence.common.client.IEClientBridge;
-import com.immersiveconvergence.api.util.ICUtils;
+import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IBlockOverlayText;
+import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.ISelectionBounds;
 import com.immersiveconvergence.api.shapes.IBooleanOp;
 import com.immersiveconvergence.api.shapes.Shapes;
 import com.immersiveconvergence.api.shapes.VoxelShape;
+import com.immersiveconvergence.api.util.ICUtils;
+import com.immersiveconvergence.client.util.IEClientBridge;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.BufferBuilder;
@@ -18,9 +20,9 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
@@ -31,8 +33,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.lwjgl.opengl.GL11;
-import java.util.ArrayList;
-import java.util.List;
 
 @SideOnly(Side.CLIENT) public class ICClientEventHandler {
     private static BlockPos cachedPos;

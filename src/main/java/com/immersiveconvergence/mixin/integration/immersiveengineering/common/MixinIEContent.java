@@ -1,17 +1,17 @@
 package com.immersiveconvergence.mixin.integration.immersiveengineering.common;
 
-import com.immersiveconvergence.api.util.ICLogger;
-import com.immersiveconvergence.common.blocks.conveyors.TileEntityConveyorBeltAlternative;
-import com.immersiveconvergence.common.blocks.conveyors.TileEntityConveyorVerticalAlternative;
-import com.immersiveconvergence.common.blocks.pipes.TileEntityFluidPipeAlternative;
-import com.immersiveconvergence.common.blocks.pipes.TileEntityFluidPumpAlternative;
-import com.immersiveconvergence.core.config.ICMixinConfig;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.common.IEContent;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorBelt;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityConveyorVertical;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPipe;
 import blusunrize.immersiveengineering.common.blocks.metal.TileEntityFluidPump;
+import com.immersiveconvergence.api.util.ICLogger;
+import com.immersiveconvergence.common.tileentities.TileEntityConveyorBeltAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityConveyorVerticalAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityFluidPipeAlternative;
+import com.immersiveconvergence.common.tileentities.TileEntityFluidPumpAlternative;
+import com.immersiveconvergence.core.config.ICMixinConfig;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.GameRegistry;

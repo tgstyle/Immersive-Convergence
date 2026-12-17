@@ -6,6 +6,8 @@ import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 import it.unimi.dsi.fastutil.doubles.DoubleList;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
+import java.util.ArrayList;
+import java.util.List;
 
 @SuppressWarnings("unused") public final class Shapes {
     private static final VoxelShape BLOCK = makeBlock();
@@ -99,6 +101,24 @@ import net.minecraft.util.math.AxisAlignedBB;
 
     public interface DoubleLineConsumer {
         void consume(double minX, double minY, double minZ, double maxX, double maxY, double maxZ);
+    }
+
+    public static List<AxisAlignedBB> carve(List<AxisAlignedBB> boxes, AxisAlignedBB cut) {
+        List<AxisAlignedBB> kept = new ArrayList<>(boxes.size());
+        for (AxisAlignedBB box : boxes) {
+            if (!box.intersects(cut)) { kept.add(box); continue; }
+            double x0 = Math.max(box.minX, cut.minX);
+            double x1 = Math.min(box.maxX, cut.maxX);
+            double y0 = Math.max(box.minY, cut.minY);
+            double y1 = Math.min(box.maxY, cut.maxY);
+            if (box.minX < x0) { kept.add(new AxisAlignedBB(box.minX, box.minY, box.minZ, x0, box.maxY, box.maxZ)); }
+            if (box.maxX > x1) { kept.add(new AxisAlignedBB(x1, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ)); }
+            if (box.minY < y0) { kept.add(new AxisAlignedBB(x0, box.minY, box.minZ, x1, y0, box.maxZ)); }
+            if (box.maxY > y1) { kept.add(new AxisAlignedBB(x0, y1, box.minZ, x1, box.maxY, box.maxZ)); }
+            if (box.minZ < cut.minZ) { kept.add(new AxisAlignedBB(x0, y0, box.minZ, x1, y1, cut.minZ)); }
+            if (box.maxZ > cut.maxZ) { kept.add(new AxisAlignedBB(x0, y0, cut.maxZ, x1, y1, box.maxZ)); }
+        }
+        return kept;
     }
 
     public static AxisAlignedBB rotateAABB(AxisAlignedBB aabb, EnumFacing facing, boolean mirrored) {

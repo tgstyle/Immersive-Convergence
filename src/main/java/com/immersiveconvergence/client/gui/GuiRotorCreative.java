@@ -2,7 +2,7 @@ package com.immersiveconvergence.client.gui;
 
 import com.immersiveconvergence.ImmersiveConvergence;
 import com.immersiveconvergence.api.network.TileSyncMessage;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityRotorCreative;
+import com.immersiveconvergence.common.tileentities.TileEntityRotorCreative;
 
 import com.immersiveconvergence.api.client.ICClientUtils;
 import com.immersiveconvergence.api.client.gui.ICNumericTextFields;
@@ -14,9 +14,9 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.nbt.NBTTagCompound;
 import org.lwjgl.input.Keyboard;
 
-import javax.annotation.Nonnull;
 import java.awt.Color;
 import java.io.IOException;
+import javax.annotation.Nonnull;
 
 public class GuiRotorCreative extends GuiScreen {
     private static final int PANEL_WIDTH = 96;

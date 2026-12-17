@@ -1,8 +1,8 @@
 package com.immersiveconvergence.mixin.integration.immersiveengineering.api.energy.wires;
 
 import com.immersiveconvergence.api.wires.ICWireCause;
-import com.immersiveconvergence.common.energy.IEWireEvents;
-import com.immersiveconvergence.common.energy.IEWireGraph;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireEvents;
+import com.immersiveconvergence.core.integration.immersiveengineering.IEWireGraph;
 
 import blusunrize.immersiveengineering.api.TargetingInfo;
 import blusunrize.immersiveengineering.api.energy.wires.IImmersiveConnectable;

@@ -6,8 +6,8 @@ import com.immersiveconvergence.api.block.ICSideConfig;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IConfigurableSides;
 import com.immersiveconvergence.api.util.ICUtils;
 import com.immersiveconvergence.common.ICBlockContext;
-import com.immersiveconvergence.common.blocks.tileentities.TileEntityCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_CreativeEnergySource;
+import com.immersiveconvergence.common.tileentities.TileEntityCreativeEnergySource;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;
