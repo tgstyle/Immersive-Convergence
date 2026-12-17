@@ -1,7 +1,7 @@
-package com.immersiveconvergence.common.blocks;
+package com.immersiveconvergence.common.blocks.metal;
 
 import com.immersiveconvergence.api.block.ModEntityBlock;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -21,8 +21,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import javax.annotation.Nonnull;
 import java.util.function.BiFunction;
+import javax.annotation.Nonnull;
 
 public class RotorCreativeBlock extends ModEntityBlock<RotorCreativeBlockEntity> {
     public static final net.minecraft.world.level.block.state.properties.Property<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

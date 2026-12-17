@@ -5,13 +5,13 @@ import com.immersiveconvergence.api.manual.ICManualWidgetType;
 import com.immersiveconvergence.client.manual.ManualText;
 import com.immersiveconvergence.client.manual.view.ManualContext;
 import com.immersiveconvergence.client.manual.widget.OpensSpread;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.layout.ManualPage;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.layout.PageItem;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.ItemStack;

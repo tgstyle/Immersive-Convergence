@@ -1,9 +1,10 @@
 package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.api.particles.ColoredSmoke;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.serialization.MapCodec;
+import javax.annotation.Nonnull;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +13,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import javax.annotation.Nonnull;
 
 public class ICParticles {
     public static final DeferredRegister<ParticleType<?>> REGISTER = DeferredRegister.create(Registries.PARTICLE_TYPE, ICLib.MODID);

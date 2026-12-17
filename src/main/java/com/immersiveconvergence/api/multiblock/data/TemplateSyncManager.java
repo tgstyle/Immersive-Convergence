@@ -3,9 +3,9 @@ package com.immersiveconvergence.api.multiblock.data;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler;
 import com.immersiveconvergence.api.multiblock.MultiblockHandler.IMultiblock;
 import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
+import com.immersiveconvergence.api.network.ICChannel;
 import com.immersiveconvergence.api.network.MessageMultiblockTemplates;
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.network.PacketHandler;
+import com.immersiveconvergence.core.util.ICLib;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -26,6 +26,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEven
         for (IMultiblock multiblock : MultiblockHandler.getMultiblocks()) {
             if (multiblock instanceof TemplateMultiblock template) { templates.put(template.getTemplateLocation(), template.getTemplate(level).template().save(new CompoundTag())); }
         }
-        if (!templates.isEmpty()) { PacketHandler.sendToPlayer(player, new MessageMultiblockTemplates(templates)); }
+        if (!templates.isEmpty()) { ICChannel.sendToPlayer(player, new MessageMultiblockTemplates(templates)); }
     }
 }

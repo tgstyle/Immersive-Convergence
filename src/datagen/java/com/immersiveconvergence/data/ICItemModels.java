@@ -1,7 +1,7 @@
 package com.immersiveconvergence.data;
 
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.registration.ICBlocks;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.ItemDisplayContext;

@@ -1,8 +1,8 @@
 package com.immersiveconvergence.data;
 
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICItems;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;

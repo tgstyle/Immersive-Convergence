@@ -3,9 +3,8 @@ package com.immersiveconvergence.api.multiblock;
 import com.immersiveconvergence.api.multiblock.shape.FullblockShape;
 import com.immersiveconvergence.api.multiblock.shape.GenericShape;
 import com.immersiveconvergence.api.multiblock.shape.RedstonePortShape;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -14,6 +13,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;

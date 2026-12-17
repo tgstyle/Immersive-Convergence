@@ -1,8 +1,9 @@
-package com.immersiveconvergence.core.integration.immersiveengineering.manual;
+package com.immersiveconvergence.client.integration.immersiveengineering.manual;
 
 import com.immersiveconvergence.api.manual.ICManualMultiblock;
 import com.immersiveconvergence.api.manual.ICManualMultiblocks;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEMultiblockBridge;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEPage;
 import com.immersiveconvergence.core.manual.compile.CompiledPage;
 import com.immersiveconvergence.core.manual.registry.ICMultiblockAdapter;
 
@@ -26,8 +27,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 
-import javax.annotation.Nullable;
 import java.util.List;
+import javax.annotation.Nullable;
 
 public final class IEPageFactory {
     private IEPageFactory() {}

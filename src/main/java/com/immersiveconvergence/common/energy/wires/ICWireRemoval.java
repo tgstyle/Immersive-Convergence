@@ -5,7 +5,7 @@ import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.api.wires.ICWireCause;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.api.wires.fittings.ICConnectableBlockEntity;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;

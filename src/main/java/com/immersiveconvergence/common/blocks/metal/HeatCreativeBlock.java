@@ -1,7 +1,7 @@
-package com.immersiveconvergence.common.blocks;
+package com.immersiveconvergence.common.blocks.metal;
 
 import com.immersiveconvergence.api.block.ModEntityBlock;
-import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.HeatCreativeBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 

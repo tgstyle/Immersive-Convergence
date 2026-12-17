@@ -1,10 +1,11 @@
 package com.immersiveconvergence.core.network;
 
 import com.immersiveconvergence.api.ICMods;
+import com.immersiveconvergence.api.network.ICChannel;
 import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.client.util.ICClientWires;
 import com.immersiveconvergence.common.energy.wires.ICWireSavedData;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -40,7 +41,7 @@ import javax.annotation.Nonnull;
         if (ICMods.immersiveEngineering()) { return; }
         ServerLevel level = event.getLevel();
         Collection<ICWire> watched = ICWireSavedData.get(level).wiresIn(event.getPos());
-        if (!watched.isEmpty()) { PacketHandler.sendToPlayer(event.getPlayer(), new ICWireSyncPacket(level.dimension(), watched)); }
+        if (!watched.isEmpty()) { ICChannel.sendToPlayer(event.getPlayer(), new ICWireSyncPacket(level.dimension(), watched)); }
     }
 
     private static void write(FriendlyByteBuf buf, ICWireSyncPacket message) {

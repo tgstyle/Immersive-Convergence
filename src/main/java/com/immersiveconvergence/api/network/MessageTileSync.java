@@ -1,8 +1,9 @@
 package com.immersiveconvergence.api.network;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -12,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import javax.annotation.Nonnull;
 
 public record MessageTileSync(BlockPos pos, CompoundTag nbt) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<MessageTileSync> TYPE = new CustomPacketPayload.Type<>(ICLib.rl("tilesync"));

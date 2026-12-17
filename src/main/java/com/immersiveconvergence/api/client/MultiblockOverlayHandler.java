@@ -4,8 +4,10 @@ import com.immersiveconvergence.api.block.IMBOverlayText;
 import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockBEHelper;
 import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockBE;
 import com.immersiveconvergence.api.util.ICUtils;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -23,8 +25,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import javax.annotation.Nullable;
-import java.util.List;
 
 @EventBusSubscriber(modid = ICLib.MODID, value = Dist.CLIENT) public final class MultiblockOverlayHandler {
     private MultiblockOverlayHandler() {}

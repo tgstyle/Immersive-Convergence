@@ -2,7 +2,7 @@ package com.immersiveconvergence.api.multiblock.shape;
 
 import com.immersiveconvergence.api.multiblock.MultiblockData;
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

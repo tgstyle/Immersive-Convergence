@@ -2,8 +2,8 @@ package com.immersiveconvergence.client.manual;
 
 import com.immersiveconvergence.api.manual.ICManual;
 import com.immersiveconvergence.client.gui.ManualScreen;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;

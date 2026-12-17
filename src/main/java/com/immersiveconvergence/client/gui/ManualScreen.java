@@ -13,11 +13,11 @@ import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.client.manual.gfx.SheetPainter;
 import com.immersiveconvergence.client.manual.view.EntryView;
 import com.immersiveconvergence.client.manual.view.SpreadView;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.layout.PageGeometry;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedBook;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -25,12 +25,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import javax.annotation.Nonnull;
 import java.io.UncheckedIOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import javax.annotation.Nonnull;
 
 public class ManualScreen extends Screen {
     private static final int BANNER_CENTER = 136;

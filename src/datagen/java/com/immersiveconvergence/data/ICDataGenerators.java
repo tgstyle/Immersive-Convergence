@@ -1,6 +1,6 @@
 package com.immersiveconvergence.data;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;

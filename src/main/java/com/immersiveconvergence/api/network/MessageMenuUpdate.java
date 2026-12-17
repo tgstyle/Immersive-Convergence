@@ -1,9 +1,10 @@
 package com.immersiveconvergence.api.network;
 
 import com.immersiveconvergence.api.gui.BaseContainerMenu;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nonnull;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -11,7 +12,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import javax.annotation.Nonnull;
 
 public record MessageMenuUpdate(int windowId, CompoundTag nbt) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<MessageMenuUpdate> TYPE = new CustomPacketPayload.Type<>(ICLib.rl("menuupdate"));

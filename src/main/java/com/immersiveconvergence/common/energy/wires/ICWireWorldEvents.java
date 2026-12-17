@@ -7,7 +7,7 @@ import com.immersiveconvergence.api.wires.ICWireDamage;
 import com.immersiveconvergence.api.wires.ICWireEvent;
 import com.immersiveconvergence.common.util.ICWireCollision;
 import com.immersiveconvergence.core.integration.immersiveengineering.IEWireEvents;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

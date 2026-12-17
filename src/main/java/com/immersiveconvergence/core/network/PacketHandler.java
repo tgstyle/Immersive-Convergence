@@ -7,14 +7,10 @@ import com.immersiveconvergence.api.network.MessageMultiblockTemplates;
 import com.immersiveconvergence.api.network.MessageOSDRequest;
 import com.immersiveconvergence.api.network.MessageOSDSync;
 import com.immersiveconvergence.api.network.MessageTileSync;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -33,8 +29,4 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
         registrar.playToServer(MessageOSDRequest.TYPE, MessageOSDRequest.STREAM_CODEC, MessageOSDRequest::handle);
         registrar.playToClient(MessageOSDSync.TYPE, MessageOSDSync.STREAM_CODEC, MessageOSDSync::handle);
     }
-
-    public static void sendToServer(CustomPacketPayload message) { if (message != null) { PacketDistributor.sendToServer(message); } }
-
-    public static void sendToPlayer(Player player, CustomPacketPayload message) { if (player instanceof ServerPlayer serverPlayer && message != null) { PacketDistributor.sendToPlayer(serverPlayer, message); } }
 }

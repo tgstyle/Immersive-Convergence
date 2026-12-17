@@ -6,6 +6,7 @@ import com.immersiveconvergence.api.crafting.conditions.ICIEEnabledCondition;
 import com.immersiveconvergence.api.integration.top.ProbeIntegration;
 import com.immersiveconvergence.api.loot.LootEntryTypes;
 import com.immersiveconvergence.api.multiblock.MultiblockRegistry;
+import com.immersiveconvergence.api.util.ICProxies;
 import com.immersiveconvergence.api.wires.ICWireType;
 import com.immersiveconvergence.api.wires.ICWires;
 import com.immersiveconvergence.common.bridge.ICBridgeService;
@@ -17,8 +18,6 @@ import com.immersiveconvergence.core.integration.immersiveengineering.IEClearTan
 import com.immersiveconvergence.core.integration.immersiveengineering.IEWireBridge;
 import com.immersiveconvergence.core.integration.immersivepetroleum.IPClearTanks;
 import com.immersiveconvergence.core.integration.opencomputers.ICOpenComputers;
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.proxy.ClientProxySupplier;
 import com.immersiveconvergence.core.proxy.CommonProxy;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 import com.immersiveconvergence.core.registration.ICBlocks;
@@ -29,7 +28,8 @@ import com.immersiveconvergence.core.registration.ICMenuTypes;
 import com.immersiveconvergence.core.registration.ICOreWorldGen;
 import com.immersiveconvergence.core.registration.ICParticles;
 import com.immersiveconvergence.core.registration.ICRecipeSerializers;
-import com.immersiveconvergence.core.registry.ICRegistryAliases;
+import com.immersiveconvergence.core.registration.ICRegistryAliases;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -39,9 +39,10 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
+import net.neoforged.fml.loading.FMLLoader;
 
 @Mod(ICLib.MODID) public class ImmersiveConvergence {
-    public static final CommonProxy proxy = ClientProxySupplier.forDist();
+    public static final CommonProxy proxy = FMLLoader.getDist().isClient() ? ICProxies.createClient(CommonProxy.class, "com.immersiveconvergence.core.proxy.ClientProxy") : new CommonProxy();
 
     public ImmersiveConvergence(IEventBus modEventBus, ModContainer container) {
         ICWires.install(new ICWireService());

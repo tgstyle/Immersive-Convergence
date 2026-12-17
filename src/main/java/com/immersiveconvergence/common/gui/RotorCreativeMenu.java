@@ -1,7 +1,8 @@
 package com.immersiveconvergence.common.gui;
 
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
 
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,7 +11,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import javax.annotation.Nonnull;
 
 public class RotorCreativeMenu extends AbstractContainerMenu {
     public RotorCreativeBlockEntity tile;
@@ -34,10 +34,6 @@ public class RotorCreativeMenu extends AbstractContainerMenu {
             @Override public void set(int value) { rpm = value; }
         });
     }
-
-    public static RotorCreativeMenu makeServer(MenuType<RotorCreativeMenu> type, int id, Inventory inv, RotorCreativeBlockEntity tile) { return new RotorCreativeMenu(type, id, tile); }
-
-    public static RotorCreativeMenu makeClient(MenuType<RotorCreativeMenu> type, int id, Inventory inv, FriendlyByteBuf buffer) { return new RotorCreativeMenu(type, id, inv, buffer); }
 
     @Override public boolean stillValid(@Nonnull Player player) { return tile != null && tile.stillValid(player); }
 

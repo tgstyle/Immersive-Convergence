@@ -1,13 +1,15 @@
-package com.immersiveconvergence.core.integration.immersiveengineering.manual;
+package com.immersiveconvergence.client.integration.immersiveengineering.manual;
 
+import com.immersiveconvergence.client.integration.immersiveengineering.IEManualBridge;
 import com.immersiveconvergence.client.manual.ManualText;
 import com.immersiveconvergence.client.manual.gfx.ManualCanvas;
-import com.immersiveconvergence.core.integration.immersiveengineering.IEManualBridge;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEManualNames;
+import com.immersiveconvergence.core.integration.immersiveengineering.manual.IEPage;
 import com.immersiveconvergence.core.manual.compile.BookCompiler;
 import com.immersiveconvergence.core.manual.compile.CompiledEntry;
 import com.immersiveconvergence.core.manual.compile.CompiledPage;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import blusunrize.immersiveengineering.api.ManualHelper;
 import blusunrize.lib.manual.ManualEntry;

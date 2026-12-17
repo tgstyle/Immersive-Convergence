@@ -1,12 +1,10 @@
 package com.immersiveconvergence.client.util;
 
 import com.immersiveconvergence.api.ICMods;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.api.util.ICPacks;
+import com.immersiveconvergence.core.util.ICLib;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -17,6 +15,6 @@ public final class IfabLookPackInstaller {
 
     public static void install(AddPackFindersEvent event) {
         if (!ModList.get().isLoaded(ICMods.IMMERSIVE_FABRICATION)) { return; }
-        event.addPackFinders(ICLib.rl(PACK_PATH), PackType.CLIENT_RESOURCES, Component.literal("Immersive Convergence Immersive Fabrication look"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        ICPacks.addBuiltIn(event, ICLib.MODID, PACK_PATH, "Immersive Convergence Immersive Fabrication look", PackType.CLIENT_RESOURCES);
     }
 }

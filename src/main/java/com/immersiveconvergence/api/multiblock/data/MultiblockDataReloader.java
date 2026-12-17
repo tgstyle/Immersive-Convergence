@@ -2,9 +2,9 @@ package com.immersiveconvergence.api.multiblock.data;
 
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
 import com.immersiveconvergence.api.multiblock.shape.GenericShape;
+import com.immersiveconvergence.api.network.ICChannel;
 import com.immersiveconvergence.api.network.MessageMultiblockData;
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.network.PacketHandler;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.OnDatapackSyncEvent;
         List<ServerPlayer> remote = event.getRelevantPlayers().filter(player -> !player.server.isSingleplayerOwner(player.getGameProfile())).toList();
         if (remote.isEmpty()) { return; }
         MessageMultiblockData message = new MessageMultiblockData(MultiblockDataLoader.encode());
-        for (ServerPlayer player : remote) { PacketHandler.sendToPlayer(player, message); }
+        for (ServerPlayer player : remote) { ICChannel.sendToPlayer(player, message); }
     }
 
     @Override @Nonnull protected Prepared prepare(@Nonnull ResourceManager manager, @Nonnull ProfilerFiller profiler) {

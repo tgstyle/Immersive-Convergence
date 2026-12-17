@@ -2,8 +2,12 @@ package com.immersiveconvergence.api.util;
 
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.bridge.ICBridges;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Random;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,10 +25,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.IFluidTank;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import javax.annotation.Nullable;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Random;
 
 public class ICUtils {
     public static final Random RANDOM = new Random();

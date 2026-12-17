@@ -3,12 +3,12 @@ package com.immersiveconvergence.client.manual.bar;
 import com.immersiveconvergence.client.manual.ManualText;
 import com.immersiveconvergence.client.manual.gfx.ManualTextures;
 import com.immersiveconvergence.client.manual.view.ManualContext;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.ManualBlock;
 import com.immersiveconvergence.core.manual.format.ManualSpan;
 import com.immersiveconvergence.core.manual.nav.BookmarkStore;
 import com.immersiveconvergence.core.manual.nav.SpreadRef;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.client.resources.language.I18n;
 

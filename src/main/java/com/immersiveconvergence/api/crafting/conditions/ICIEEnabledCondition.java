@@ -1,14 +1,14 @@
 package com.immersiveconvergence.api.crafting.conditions;
 
 import com.immersiveconvergence.api.ICMods;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.serialization.MapCodec;
+import javax.annotation.Nonnull;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import javax.annotation.Nonnull;
 
 public final class ICIEEnabledCondition implements ICondition {
     public static final ICIEEnabledCondition INSTANCE = new ICIEEnabledCondition();

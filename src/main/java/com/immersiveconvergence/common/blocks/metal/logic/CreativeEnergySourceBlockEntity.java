@@ -1,4 +1,4 @@
-package com.immersiveconvergence.common.blocks.logic;
+package com.immersiveconvergence.common.blocks.metal.logic;
 
 import com.immersiveconvergence.api.block.BaseBlockEntity;
 import com.immersiveconvergence.api.block.BlockInterfaces;
@@ -6,7 +6,7 @@ import com.immersiveconvergence.api.block.Enums;
 import com.immersiveconvergence.api.block.IServerTickableBE;
 import com.immersiveconvergence.api.multiblock.util.CapabilityUtils;
 import com.immersiveconvergence.api.multiblock.util.DirectionUtils;
-import com.immersiveconvergence.common.blocks.CreativeEnergySourceBlock;
+import com.immersiveconvergence.common.blocks.metal.CreativeEnergySourceBlock;
 import com.immersiveconvergence.core.registration.ICBlockEntities;
 
 import net.minecraft.core.BlockPos;
@@ -17,8 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
+import javax.annotation.Nullable;
 
 public class CreativeEnergySourceBlockEntity extends BaseBlockEntity implements IServerTickableBE, BlockInterfaces.IConfigurableSides {
     private final SideStorage[] storages = new SideStorage[DirectionUtils.VALUES.length];

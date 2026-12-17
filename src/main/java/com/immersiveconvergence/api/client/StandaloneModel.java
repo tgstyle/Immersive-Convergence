@@ -1,7 +1,9 @@
 package com.immersiveconvergence.api.client;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.resources.model.BakedModel;
@@ -11,8 +13,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import java.util.ArrayList;
-import java.util.List;
 
 @EventBusSubscriber(modid = ICLib.MODID, value = Dist.CLIENT) public class StandaloneModel {
     private static final List<ModelResourceLocation> MODELS = new ArrayList<>();

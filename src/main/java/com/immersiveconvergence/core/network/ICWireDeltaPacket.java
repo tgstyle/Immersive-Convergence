@@ -1,9 +1,10 @@
 package com.immersiveconvergence.core.network;
 
 import com.immersiveconvergence.api.ICMods;
+import com.immersiveconvergence.api.network.ICChannel;
 import com.immersiveconvergence.api.wires.ICWire;
 import com.immersiveconvergence.client.util.ICClientWires;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -48,7 +49,7 @@ public final class ICWireDeltaPacket implements CustomPacketPayload {
         for (ICWire wire : removed) { addWatchers(level, wire, watchers); }
         if (watchers.isEmpty()) { return; }
         ICWireDeltaPacket packet = new ICWireDeltaPacket(level.dimension(), added, removed);
-        for (ServerPlayer player : watchers) { PacketHandler.sendToPlayer(player, packet); }
+        for (ServerPlayer player : watchers) { ICChannel.sendToPlayer(player, packet); }
     }
 
     private static void addWatchers(ServerLevel level, ICWire wire, Set<ServerPlayer> watchers) {

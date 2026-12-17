@@ -1,7 +1,7 @@
 package com.immersiveconvergence.api.network;
 
 import com.immersiveconvergence.api.multiblock.MultiblockDataLoader;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

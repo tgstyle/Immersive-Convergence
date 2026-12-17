@@ -10,6 +10,24 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.phys.Vec3;
 
 public class BakedQuadUtils {
+    private static final int RETEXTURE_STRIDE = DefaultVertexFormat.BLOCK.getVertexSize() / 4;
+    private static final int RETEXTURE_UV = 4;
+    private static final float RETEXTURE_SHEET = 64.0F;
+    private static final float RETEXTURE_TILE = 16.0F;
+
+    public static BakedQuad retexture(BakedQuad quad, int[] source, TextureAtlasSprite sprite, int[] target) {
+        TextureAtlasSprite from = quad.getSprite();
+        float size = sprite == from ? RETEXTURE_SHEET : RETEXTURE_TILE;
+        int[] data = quad.getVertices().clone();
+        for (int vertex = 0; vertex < 4; vertex++) {
+            int at = vertex * RETEXTURE_STRIDE + RETEXTURE_UV;
+            float x = from.getUOffset(Float.intBitsToFloat(data[at])) * RETEXTURE_SHEET - source[0] + target[0];
+            float y = from.getVOffset(Float.intBitsToFloat(data[at + 1])) * RETEXTURE_SHEET - source[1] + target[1];
+            data[at] = Float.floatToRawIntBits(sprite.getU(x / size));
+            data[at + 1] = Float.floatToRawIntBits(sprite.getV(y / size));
+        }
+        return new BakedQuad(data, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), quad.hasAmbientOcclusion());
+    }
 
     public static BakedQuad createBakedQuad(Vec3[] vertices, Direction facing, TextureAtlasSprite sprite, double[] uvs, float[] colour, boolean invert) {
         ITBakedQuadBuilder builder = new ITBakedQuadBuilder();

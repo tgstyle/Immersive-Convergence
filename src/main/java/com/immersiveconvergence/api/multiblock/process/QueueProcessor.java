@@ -10,7 +10,7 @@ import com.immersiveconvergence.api.multiblock.disassembly.DisassemblyMode;
 import com.immersiveconvergence.api.multiblock.machine.MachineBlockEntityDummy;
 import com.immersiveconvergence.api.multiblock.machine.MachineBlockEntityMaster;
 import com.immersiveconvergence.core.config.ICCommonConfig;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.authlib.GameProfile;
 import java.util.ArrayDeque;

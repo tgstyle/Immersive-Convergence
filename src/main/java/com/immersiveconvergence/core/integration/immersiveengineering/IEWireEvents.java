@@ -5,7 +5,7 @@ import com.immersiveconvergence.api.wires.ICWireCause;
 import com.immersiveconvergence.api.wires.ICWireEvent;
 import com.immersiveconvergence.api.wires.IICFitting;
 import com.immersiveconvergence.common.energy.wires.ICWireEventBus;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.TargetingInfo;

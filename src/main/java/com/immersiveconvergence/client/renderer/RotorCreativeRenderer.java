@@ -1,13 +1,14 @@
 package com.immersiveconvergence.client.renderer;
 
-import com.immersiveconvergence.client.models.ICRotorModels;
 import com.immersiveconvergence.api.client.RenderUtils;
 import com.immersiveconvergence.api.client.StandaloneModel;
 import com.immersiveconvergence.api.util.ICUtils;
-import com.immersiveconvergence.common.blocks.RotorCreativeBlock;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.client.models.ICRotorModels;
+import com.immersiveconvergence.common.blocks.metal.RotorCreativeBlock;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.List;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -21,7 +22,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Quaternionf;
-import java.util.List;
 
 import javax.annotation.Nonnull;
 

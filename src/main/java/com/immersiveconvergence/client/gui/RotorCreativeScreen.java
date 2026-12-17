@@ -1,10 +1,10 @@
 package com.immersiveconvergence.client.gui;
 import com.immersiveconvergence.api.client.gui.ICNumericTextFields;
+import com.immersiveconvergence.api.network.ICChannel;
 import com.immersiveconvergence.api.network.MessageTileSync;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
 import com.immersiveconvergence.common.gui.RotorCreativeMenu;
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.network.PacketHandler;
+import com.immersiveconvergence.core.util.ICLib;
 import javax.annotation.Nonnull;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -48,7 +48,7 @@ public class RotorCreativeScreen extends AbstractContainerScreen<RotorCreativeMe
         int r = rStr.isEmpty() || rStr.equals("-") ? 0 : ICNumericTextFields.parseInt(rStr);
         CompoundTag message = new CompoundTag();
         message.putInt("rpm", r);
-        PacketHandler.sendToServer(new MessageTileSync(tile.getBlockPos(), message));
+        ICChannel.sendToServer(new MessageTileSync(tile.getBlockPos(), message));
         onClose();
     }
     @Override public void containerTick() {

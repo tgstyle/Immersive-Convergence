@@ -1,10 +1,16 @@
 package com.immersiveconvergence.api.bridge;
 
 import com.immersiveconvergence.api.crafting.ICCokeOvenRecipe;
+import com.immersiveconvergence.api.crafting.ICFurnaceRecipe;
 import com.immersiveconvergence.api.crafting.ICRecipeType;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,4 +46,12 @@ public interface IICIntegrationBridge {
     @Nonnull ItemStack preferredStack(@Nonnull ItemStack[] stacks);
 
     int heatExternal(@Nonnull BlockEntity target, int energyAvailable, boolean redstone);
+
+    @Nonnull List<ICFurnaceRecipe> furnaceRecipes(@Nonnull Level level);
+
+    @Nonnull ItemStack preferredOre(@Nonnull Level level, @Nonnull TagKey<Item> tag);
+
+    @Nonnull ItemStack cokeBlock();
+
+    @Nullable InteractionResult toggleSide(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Direction side, @Nonnull Player player);
 }

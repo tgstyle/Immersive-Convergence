@@ -2,9 +2,12 @@ package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.api.worldgen.ICOres;
 import com.immersiveconvergence.common.worldgen.ICOreRetrogen;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.serialization.MapCodec;
+import java.util.Optional;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -17,9 +20,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import java.util.Optional;
-import java.util.stream.Stream;
-import javax.annotation.Nonnull;
 
 public class ICOreWorldGen {
     public static final DeferredRegister<PlacementModifierType<?>> REGISTER = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ICLib.MODID);

@@ -5,10 +5,10 @@ import com.immersiveconvergence.api.manual.ICManual;
 import com.immersiveconvergence.api.manual.ICManualCategory;
 import com.immersiveconvergence.api.manual.ICManualEntry;
 import com.immersiveconvergence.api.manual.ICManualPage;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.format.ManualDocument;
 import com.immersiveconvergence.core.manual.registry.LoadedBook;
 import com.immersiveconvergence.core.manual.registry.LoadedEntry;
+import com.immersiveconvergence.core.util.ICLib;
 
 import java.util.ArrayList;
 import java.util.Arrays;

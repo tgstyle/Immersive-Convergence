@@ -1,11 +1,14 @@
 package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.api.crafting.conditions.ICIEEnabledCondition;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.common.recipes.ManualRecipe;
 import com.immersiveconvergence.core.registration.ICBlocks;
 import com.immersiveconvergence.core.registration.ICItems;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.concurrent.CompletableFuture;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderLookup;
@@ -24,9 +27,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ItemExistsCondition;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import java.util.concurrent.CompletableFuture;
 
 public class ICRecipes extends RecipeProvider {
     public ICRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) { super(output, registries); }

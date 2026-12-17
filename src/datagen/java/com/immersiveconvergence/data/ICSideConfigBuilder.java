@@ -1,15 +1,15 @@
 package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.api.client.ConfigurableSidesModel;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.common.base.Preconditions;
 import com.google.gson.JsonObject;
+import javax.annotation.Nonnull;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import javax.annotation.Nonnull;
 
 public class ICSideConfigBuilder<T extends ModelBuilder<T>> extends CustomLoaderBuilder<T> {
     private ConfigurableSidesModel.Type type;

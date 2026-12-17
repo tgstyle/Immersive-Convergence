@@ -1,4 +1,4 @@
-package com.immersiveconvergence.core.lib;
+package com.immersiveconvergence.core.util;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;

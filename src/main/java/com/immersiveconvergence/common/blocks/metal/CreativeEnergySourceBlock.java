@@ -1,10 +1,10 @@
-package com.immersiveconvergence.common.blocks;
+package com.immersiveconvergence.common.blocks.metal;
 
 import com.immersiveconvergence.api.block.Enums;
 import com.immersiveconvergence.api.block.ModEntityBlock;
 import com.immersiveconvergence.api.multiblock.util.DirectionUtils;
 import com.immersiveconvergence.api.util.ICUtils;
-import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.CreativeEnergySourceBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,11 +22,11 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
-import javax.annotation.Nonnull;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
+import javax.annotation.Nonnull;
 
 public class CreativeEnergySourceBlock extends ModEntityBlock<CreativeEnergySourceBlockEntity> {
     public static final Map<Direction, EnumProperty<Enums.IOSideConfig>> SIDES = createSideProperties();

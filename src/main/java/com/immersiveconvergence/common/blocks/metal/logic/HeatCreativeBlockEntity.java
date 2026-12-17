@@ -1,4 +1,4 @@
-package com.immersiveconvergence.common.blocks.logic;
+package com.immersiveconvergence.common.blocks.metal.logic;
 
 import com.immersiveconvergence.api.capability.HeatCapabilities;
 import com.immersiveconvergence.api.capability.IHeatProvider;

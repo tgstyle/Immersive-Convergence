@@ -1,4 +1,4 @@
-package com.immersiveconvergence.core.integration.immersiveengineering.manual;
+package com.immersiveconvergence.client.integration.immersiveengineering.manual;
 
 import com.immersiveconvergence.api.manual.ICManualMaterial;
 import com.immersiveconvergence.api.manual.ICManualMultiblock;

@@ -2,7 +2,7 @@ package com.immersiveconvergence.core.config;
 
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.multiblock.disassembly.DisassemblyMode;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.google.common.base.Enums;
 import net.neoforged.bus.api.SubscribeEvent;

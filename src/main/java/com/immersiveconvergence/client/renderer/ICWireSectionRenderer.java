@@ -2,7 +2,7 @@ package com.immersiveconvergence.client.renderer;
 
 import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.client.util.ICClientWires;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;

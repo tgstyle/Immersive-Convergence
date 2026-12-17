@@ -1,12 +1,10 @@
 package com.immersiveconvergence.api.multiblock;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
-import com.immersiveconvergence.api.multiblock.blocks.util.RelativeBlockFace;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import net.minecraft.resources.ResourceLocation;
-import javax.annotation.Nullable;
+import com.immersiveconvergence.api.multiblock.blocks.util.RelativeBlockFace;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -29,6 +27,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
+import javax.annotation.Nullable;
+import net.minecraft.resources.ResourceLocation;
 
 public class MultiblockDataLoader {
     private static final Map<String, Optional<MultiblockData>> JAR = new ConcurrentHashMap<>();

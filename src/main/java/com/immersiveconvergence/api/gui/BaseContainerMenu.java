@@ -1,13 +1,17 @@
 package com.immersiveconvergence.api.gui;
 
 import com.immersiveconvergence.api.block.BaseBlockEntity;
-import com.immersiveconvergence.api.network.MessageMenuSync;
-import com.immersiveconvergence.core.lib.ICLib;
-import com.immersiveconvergence.core.network.PacketHandler;
 import com.immersiveconvergence.api.multiblock.blocks.env.IMultiblockContext;
 import com.immersiveconvergence.api.multiblock.blocks.logic.IMultiblockState;
+import com.immersiveconvergence.api.network.ICChannel;
+import com.immersiveconvergence.api.network.MessageMenuSync;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,10 +27,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
 
 @EventBusSubscriber(modid = ICLib.MODID) public abstract class BaseContainerMenu extends AbstractContainerMenu {
     protected final List<MenuSyncData<?>> genericData = new ArrayList<>();
@@ -55,7 +55,7 @@ import java.util.function.Predicate;
             MenuSyncData<?> data = genericData.get(i);
             if (data.needsUpdate()) { toSync.add(Pair.of(i, data.dataPair())); }
         }
-        if (!toSync.isEmpty()) { for (ServerPlayer player : usingPlayers) { PacketHandler.sendToPlayer(player, new MessageMenuSync(toSync)); } }
+        if (!toSync.isEmpty()) { for (ServerPlayer player : usingPlayers) { ICChannel.sendToPlayer(player, new MessageMenuSync(toSync)); } }
     }
 
     public void receiveSync(List<Pair<Integer, MenuSyncSerializers.DataPair<?>>> synced) {
@@ -141,7 +141,7 @@ import java.util.function.Predicate;
                 data.needsUpdate();
                 list.add(Pair.of(i, data.dataPair()));
             }
-            PacketHandler.sendToPlayer(serverPlayer, new MessageMenuSync(list));
+            ICChannel.sendToPlayer(serverPlayer, new MessageMenuSync(list));
         }
     }
 

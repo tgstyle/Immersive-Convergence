@@ -1,9 +1,12 @@
 package com.immersiveconvergence.api.network;
 
 import com.immersiveconvergence.api.multiblock.TemplateMultiblock;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.HashMap;
+import java.util.Map;
+import javax.annotation.Nonnull;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -13,9 +16,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import javax.annotation.Nonnull;
-import java.util.HashMap;
-import java.util.Map;
 
 public record MessageMultiblockTemplates(Map<ResourceLocation, CompoundTag> templates) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<MessageMultiblockTemplates> TYPE = new CustomPacketPayload.Type<>(ICLib.rl("multiblock_templates"));

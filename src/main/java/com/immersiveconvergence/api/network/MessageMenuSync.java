@@ -3,18 +3,18 @@ package com.immersiveconvergence.api.network;
 import com.immersiveconvergence.api.gui.BaseContainerMenu;
 import com.immersiveconvergence.api.gui.MenuSyncSerializers;
 import com.immersiveconvergence.api.gui.MenuSyncSerializers.DataPair;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nonnull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.List;
 
 public record MessageMenuSync(List<Pair<Integer, DataPair<?>>> synced) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<MessageMenuSync> TYPE = new CustomPacketPayload.Type<>(ICLib.rl("menusync"));

@@ -2,12 +2,9 @@ package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.api.block.ModBlockItem;
 import com.immersiveconvergence.api.registration.BlockEntry;
-import com.immersiveconvergence.common.blocks.CreativeEnergySourceBlock;
-import com.immersiveconvergence.common.blocks.HeatCreativeBlock;
-import com.immersiveconvergence.common.blocks.RotorCreativeBlock;
-import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.CreativeEnergySourceBlock;
+import com.immersiveconvergence.common.blocks.metal.HeatCreativeBlock;
+import com.immersiveconvergence.common.blocks.metal.RotorCreativeBlock;
 import com.immersiveconvergence.common.blocks.metal.barrel.BarrelCreativeBlock;
 import com.immersiveconvergence.common.blocks.metal.barrel.BarrelMetalBlock;
 import com.immersiveconvergence.common.blocks.metal.barrel.BarrelOpenBlock;
@@ -16,20 +13,23 @@ import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeB
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.CreativeEnergySourceBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.HeatCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
 import com.immersiveconvergence.core.config.ICCommonConfig;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 public class ICBlocks {
     public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(ICLib.MODID);

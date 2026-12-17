@@ -1,6 +1,6 @@
 package com.immersiveconvergence.core.registration;
 
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;

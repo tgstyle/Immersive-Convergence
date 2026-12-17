@@ -2,9 +2,9 @@ package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.api.block.Enums;
 import com.immersiveconvergence.api.multiblock.util.DirectionUtils;
-import com.immersiveconvergence.common.blocks.CreativeEnergySourceBlock;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.common.blocks.metal.CreativeEnergySourceBlock;
 import com.immersiveconvergence.core.registration.ICBlocks;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;

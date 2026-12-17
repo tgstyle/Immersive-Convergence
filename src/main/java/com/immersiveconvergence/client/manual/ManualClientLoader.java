@@ -4,7 +4,6 @@ import com.immersiveconvergence.api.manual.ICBook;
 import com.immersiveconvergence.api.manual.ICManualEvents;
 import com.immersiveconvergence.api.manual.client.ICLayout;
 import com.immersiveconvergence.client.manual.widget.BuiltInWidgets;
-import com.immersiveconvergence.core.lib.ICLib;
 import com.immersiveconvergence.core.manual.layout.DefaultLayout;
 import com.immersiveconvergence.core.manual.layout.FontMetrics;
 import com.immersiveconvergence.core.manual.registry.BookLoader;
@@ -12,6 +11,7 @@ import com.immersiveconvergence.core.manual.registry.LoadedBook;
 import com.immersiveconvergence.core.manual.registry.ManualRegistry;
 import com.immersiveconvergence.core.manual.registry.PackResourceSource;
 import com.immersiveconvergence.core.manual.validate.ValidationIssue;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.packs.resources.ResourceManager;

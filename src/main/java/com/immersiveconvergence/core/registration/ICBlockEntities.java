@@ -1,15 +1,15 @@
 package com.immersiveconvergence.core.registration;
 
-import com.immersiveconvergence.common.blocks.logic.CreativeEnergySourceBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.HeatCreativeBlockEntity;
-import com.immersiveconvergence.common.blocks.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.api.capability.HeatCapabilities;
+import com.immersiveconvergence.api.capability.MechanicalCapabilities;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
-import com.immersiveconvergence.api.capability.HeatCapabilities;
-import com.immersiveconvergence.api.capability.MechanicalCapabilities;
-import com.immersiveconvergence.core.lib.ICLib;
+import com.immersiveconvergence.common.blocks.metal.logic.CreativeEnergySourceBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.HeatCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;
+import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,8 +18,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import javax.annotation.Nullable;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 
 @SuppressWarnings("DataFlowIssue") public class ICBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ICLib.MODID);
