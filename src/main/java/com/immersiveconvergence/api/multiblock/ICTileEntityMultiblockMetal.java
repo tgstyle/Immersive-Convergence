@@ -1,8 +1,6 @@
 package com.immersiveconvergence.api.multiblock;
 
 import com.immersiveconvergence.api.ICLib;
-import com.immersiveconvergence.api.block.ICProperties;
-import com.immersiveconvergence.api.block.ICProperties.PropertyBoolInverted;
 import com.immersiveconvergence.api.block.ICSideConfig;
 import com.immersiveconvergence.api.compat.ICComputerControl;
 import com.immersiveconvergence.api.crafting.ICIngredient;
@@ -14,7 +12,6 @@ import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IActiveState;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IHammerInteraction;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IMirrorAble;
 import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IProcessTile;
-import com.immersiveconvergence.api.multiblock.ICBlockInterfaces.IUsesBooleanProperty;
 import com.immersiveconvergence.api.util.ICFluxStorage;
 import com.immersiveconvergence.api.util.ICFluxStorageAdvanced;
 import com.immersiveconvergence.api.util.ICUtils;
@@ -237,8 +234,6 @@ import java.util.function.ToIntFunction;
     }
 
     @Override public boolean getIsMirrored() { return this.mirrored; }
-
-    @Override @Nonnull public PropertyBoolInverted getBoolProperty(@Nonnull Class<? extends IUsesBooleanProperty> inf) { return ICProperties.BOOLEANS[0]; }
 
     protected void tickPendingNotifications() {}
 
