@@ -12,6 +12,7 @@ public class ICItemModels extends ItemModelProvider {
     public ICItemModels(PackOutput output, ExistingFileHelper helper) { super(output, ICLib.MODID, helper); }
 
     @Override protected void registerModels() {
+        getBuilder("formation_tool").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/formation_tool"));
         generateBlockItem();
         getBuilder("manual").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/manual")).texture("layer1", modLoc("item/manual_cover"));
         generateBlockItem("creative_energy_source", "creative_energy_source", true, 0, 0, 0.625f);

@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Llave del tecnólogo",
+  "ie.manual.entry.technologistsWrench.name": "Llave del tecnólogo",
+  "ie.manual.entry.technologistsWrench.subtext": "Aprieta y afloja",
+  "ie.manual.entry.technologistsWrench0": "La §6Llave del tecnólogo§r forma y configura los multibloques. Hace todo lo que hace el Martillo del ingeniero. Forma estructuras, gira bloques y cambia los paneles de control entre redstone normal e invertida.",
   "block.immersiveconvergence.barrel_creative": "Barril de fluidos creativo",
   "block.immersiveconvergence.barrel_metal": "Barril metálico",
   "block.immersiveconvergence.barrel_open": "Barril metálico abierto",

@@ -35,6 +35,14 @@ public class ICRecipes extends RecipeProvider {
         barrel(consumer, ICBlocks.BARREL_STEEL, "barrel_steel", "SSS", "sheetmetal_steel");
         barrel(consumer, ICBlocks.BARREL_METAL, "barrel_metal", "SSS", "sheetmetal_iron");
         manual(consumer);
+        formationTool(consumer);
+    }
+
+    private void formationTool(Consumer<FinishedRecipe> consumer) {
+        if (ICItems.FORMATION_TOOL == null) { return; }
+        TagKey<Item> iron = ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "ingots/iron"));
+        TagKey<Item> electrum = ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "ingots/electrum"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ICItems.FORMATION_TOOL.get(), 1).define('I', iron).define('E', electrum).pattern(" I ").pattern(" EI").pattern("I  ").unlockedBy("has_iron_ingot", has(iron)).save(ICIEConditional.wrap(consumer, new ItemExistsCondition(ICLib.MODID, "formation_tool")), ICLib.rl("formation_tool"));
     }
 
     private void manual(Consumer<FinishedRecipe> consumer) {

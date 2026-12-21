@@ -67,6 +67,10 @@ public class ICLanguage extends LanguageProvider {
         add("chat.immersiveconvergence.info.wire.wrongCable", "This fitting does not take this wire");
         add("chat.immersiveconvergence.info.wire.wrongDimension", "The other end of this wire is in another dimension");
         if (ICItems.MANUAL != null) { add(ICItems.MANUAL.get(), "Immersive Manual"); }
+        if (ICItems.FORMATION_TOOL != null) { add(ICItems.FORMATION_TOOL.get(), "Technologist's Wrench"); }
+        add("ie.manual.entry.technologistsWrench.name", "Technologist's Wrench");
+        add("ie.manual.entry.technologistsWrench.subtext", "Righty tighty");
+        add("ie.manual.entry.technologistsWrench0", "The §6Technologist's Wrench§r forms and configures multiblocks. Anything the Engineer's Hammer does, it does too. It forms structures, rotates blocks, and switches control panels between normal and inverted redstone.");
         add("manual.immersiveconvergence.title", "Immersive Manual");
         add("manual.immersiveconvergence.landing", "Welcome to the Immersive Manual.");
         add("manual.immersiveconvergence.category.general", "General");

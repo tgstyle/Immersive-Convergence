@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "conditions": [
+    {
+      "type": "immersiveconvergence:ie_enabled"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "immersiveconvergence:formation_tool"
+    }
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ingots/electrum"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "pattern": [
+    " I ",
+    " EI",
+    "I  "
+  ],
+  "result": {
+    "item": "immersiveconvergence:formation_tool"
+  },
+  "show_notification": true
+}

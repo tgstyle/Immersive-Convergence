@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Klíč technologa",
+  "ie.manual.entry.technologistsWrench.name": "Klíč technologa",
+  "ie.manual.entry.technologistsWrench.subtext": "Utáhni a povol",
+  "ie.manual.entry.technologistsWrench0": "§6Klíč technologa§r formuje a nastavuje multibloky. Zvládne vše, co Engineer's Hammer. Formuje struktury, otáčí bloky a přepíná ovládací panely mezi normálním a obráceným signálem redstonu.",
   "block.immersiveconvergence.barrel_creative": "Kreativní sud na tekutiny",
   "block.immersiveconvergence.barrel_metal": "Kovový sud",
   "block.immersiveconvergence.barrel_open": "Otevřený kovový sud",

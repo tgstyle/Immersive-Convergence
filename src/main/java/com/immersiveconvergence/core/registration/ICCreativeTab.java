@@ -17,6 +17,7 @@ public class ICCreativeTab {
             .title(Component.translatable("itemGroup." + ICLib.MODID))
             .displayItems((params, output) -> {
                 for (ICBlocks.ICBlockEntry<?> entry : ICBlocks.ICBlockEntry.ALL_ENTRIES) { output.accept(new ItemStack(entry.get())); }
+                if (ICItems.FORMATION_TOOL != null) { output.accept(ICItems.FORMATION_TOOL.get()); }
                 if (ICItems.MANUAL != null) { output.accept(ICItems.MANUAL.get()); }
             })
             .build()); }

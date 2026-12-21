@@ -92,6 +92,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
             if (ICBlocks.BARREL_OPEN != null) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICBlocks.BARREL_OPEN.get(), 1)), ICManual.text("openBarrel1")); }
             if (ICBlocks.BARREL_STEEL != null) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICBlocks.BARREL_STEEL.get(), 2))); }
             if (ICBlocks.BARREL_METAL != null) { ICManual.addEntry("metalBarrel", ICManual.CAT_GENERAL, ICManual.crafting("metalBarrel0", new ItemStack(ICBlocks.BARREL_METAL.get(), 1))); }
+            if (ICItems.FORMATION_TOOL != null) { ICManual.addEntry("technologistsWrench", ICManual.CAT_TOOLS, ICManual.crafting("technologistsWrench0", new ItemStack(ICItems.FORMATION_TOOL.get()))); }
             ICManualTokens.registerConfigGetter(ICLib.MODID, key -> "barrel_creative_outputAmount".equals(key) ? ICCommonConfig.barrelCreativeOutputAmount : null);
             if (ICMods.immersiveEngineering()) { ICManualEvents.onReload(IEManualCompiler::compileAll); }
             MultiblockDataLoader.onReload(() -> Minecraft.getInstance().execute(() -> ManualRegistry.get().reload()));

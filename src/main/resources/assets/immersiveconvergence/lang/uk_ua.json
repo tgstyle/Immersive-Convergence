@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Ключ технолога",
+  "ie.manual.entry.technologistsWrench.name": "Ключ технолога",
+  "ie.manual.entry.technologistsWrench.subtext": "Затягнути й послабити",
+  "ie.manual.entry.technologistsWrench0": "§6Ключ технолога§r формує та налаштовує мультиблоки. Він уміє все те саме, що й Engineer's Hammer. Формує структури, обертає блоки та перемикає панелі керування між звичайним та інвертованим сигналом редстоуну.",
   "block.immersiveconvergence.barrel_creative": "Креативна бочка для рідин",
   "block.immersiveconvergence.barrel_metal": "Металева бочка",
   "block.immersiveconvergence.barrel_open": "Відкрита металева бочка",

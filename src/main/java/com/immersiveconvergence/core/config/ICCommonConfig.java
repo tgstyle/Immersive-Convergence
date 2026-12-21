@@ -99,6 +99,13 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
                 .defineEnum("energySource", RegistrationMode.AUTO);
         BUILDER.pop();
 
+        BUILDER.comment("Tool settings").push("tools");
+        BUILDER
+                .comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed.")
+                .worldRestart()
+                .define("formation_tool_enable", true);
+        BUILDER.pop();
+
         BUILDER.comment("Manual settings").push("manual");
         BUILDER
                 .comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does. Read once at startup; a change needs a game restart.")
@@ -180,6 +187,8 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
     public static boolean manualEnabled() {
         return registers("manual.registration");
     }
+
+    public static boolean formationToolEnabled() { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "tools.formation_tool_enable", true); }
 
     public static boolean metalBarrelEnabled() {
         return registers("blocks.barrels.barrel_metal_registration");

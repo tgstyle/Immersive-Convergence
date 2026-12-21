@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Techniker-Schlüssel",
+  "ie.manual.entry.technologistsWrench.name": "Techniker-Schlüssel",
+  "ie.manual.entry.technologistsWrench.subtext": "Fest ist fest",
+  "ie.manual.entry.technologistsWrench0": "Der §6Techniker-Schlüssel§r formt und konfiguriert Multiblöcke. Er kann alles, was auch der Ingenieurshammer kann. Er formt Strukturen, dreht Blöcke und schaltet Bedienfelder zwischen normalem und invertiertem Redstone-Signal um.",
   "block.immersiveconvergence.barrel_creative": "Kreatives Flüssigkeitsfass",
   "block.immersiveconvergence.barrel_metal": "Metallfass",
   "block.immersiveconvergence.barrel_open": "Offenes Metallfass",

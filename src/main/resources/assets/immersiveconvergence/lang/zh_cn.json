@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "技术扳手",
+  "ie.manual.entry.technologistsWrench.name": "技术扳手",
+  "ie.manual.entry.technologistsWrench.subtext": "拧紧拧松",
+  "ie.manual.entry.technologistsWrench0": "§6技术扳手§r用于形成和配置多方块结构。工程师锤能做的它都能做：形成结构、旋转方块，以及在正常与反转红石信号之间切换控制面板。",
   "block.immersiveconvergence.barrel_creative": "创造模式流体桶",
   "block.immersiveconvergence.barrel_metal": "金属桶",
   "block.immersiveconvergence.barrel_open": "开放式金属桶",

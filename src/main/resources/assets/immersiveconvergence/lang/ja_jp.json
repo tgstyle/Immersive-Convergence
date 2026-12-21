@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "技術者のレンチ",
+  "ie.manual.entry.technologistsWrench.name": "技術者のレンチ",
+  "ie.manual.entry.technologistsWrench.subtext": "締めて緩めて",
+  "ie.manual.entry.technologistsWrench0": "§6技術者のレンチ§rはマルチブロックを形成し、設定します。エンジニア・ハンマーにできることはすべて行えます。構造物を形成し、ブロックを回転させ、制御パネルのレッドストーン信号を通常と反転で切り替えます。",
   "block.immersiveconvergence.barrel_creative": "クリエイティブ液体バレル",
   "block.immersiveconvergence.barrel_metal": "金属バレル",
   "block.immersiveconvergence.barrel_open": "開いた金属バレル",

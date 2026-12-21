@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Clé du technologue",
+  "ie.manual.entry.technologistsWrench.name": "Clé du technologue",
+  "ie.manual.entry.technologistsWrench.subtext": "Un bon tour de clé",
+  "ie.manual.entry.technologistsWrench0": "La §6Clé du technologue§r forme et configure les multiblocs. Elle fait tout ce que fait l’Engineer's Hammer. Elle forme les structures, fait pivoter les blocs et bascule les panneaux de contrôle entre redstone normale et inversée.",
   "block.immersiveconvergence.barrel_creative": "Baril de fluides créatif",
   "block.immersiveconvergence.barrel_metal": "Baril métallique",
   "block.immersiveconvergence.barrel_open": "Baril métallique ouvert",

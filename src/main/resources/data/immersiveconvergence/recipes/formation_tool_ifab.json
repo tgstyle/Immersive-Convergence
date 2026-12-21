@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "immersiveconvergence:formation_tool"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersivefabrication"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "immersiveengineering"
+      }
+    }
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ingots/aluminum"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "pattern": [
+    " I ",
+    " EI",
+    "I  "
+  ],
+  "result": {
+    "item": "immersiveconvergence:formation_tool"
+  },
+  "show_notification": true
+}

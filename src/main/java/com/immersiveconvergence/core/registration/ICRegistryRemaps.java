@@ -25,6 +25,7 @@ public final class ICRegistryRemaps {
     static {
         rename("immersivetechnology", "rotor_creative", ICBlocks.ROTOR_CREATIVE.getId());
         rename("immersivetechnology", "heat_creative", ICBlocks.HEAT_CREATIVE.getId());
+        if (ICItems.FORMATION_TOOL != null) { rename("immersivetechnology", "formation_tool", ICItems.FORMATION_TOOL.getId()); }
         boolean anyBarrel = ICBlocks.BARREL_CREATIVE != null || ICBlocks.BARREL_OPEN != null || ICBlocks.BARREL_STEEL != null || ICBlocks.BARREL_METAL != null;
         barrel("immersivetechnology", "barrel_creative", "barrel_creative", ICBlocks.BARREL_CREATIVE, anyBarrel);
         barrel("immersivetechnology", "barrel_open", "barrel_open", ICBlocks.BARREL_OPEN, anyBarrel);

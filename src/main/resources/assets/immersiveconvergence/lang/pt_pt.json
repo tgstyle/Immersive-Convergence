@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "Chave do Tecnólogo",
+  "ie.manual.entry.technologistsWrench.name": "Chave do Tecnólogo",
+  "ie.manual.entry.technologistsWrench.subtext": "Aperta e afrouxa",
+  "ie.manual.entry.technologistsWrench0": "A §6Chave do Tecnólogo§r forma e configura os multiblocos. Faz tudo o que o Engineer's Hammer faz. Forma estruturas, roda blocos e alterna os painéis de controlo entre redstone normal e invertida.",
   "block.immersiveconvergence.barrel_creative": "Barril de Fluidos Criativo",
   "block.immersiveconvergence.barrel_metal": "Barril Metálico",
   "block.immersiveconvergence.barrel_open": "Barril Metálico Aberto",

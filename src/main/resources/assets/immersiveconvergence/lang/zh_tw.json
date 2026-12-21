@@ -1,4 +1,8 @@
 {
+  "item.immersiveconvergence.formation_tool": "技術扳手",
+  "ie.manual.entry.technologistsWrench.name": "技術扳手",
+  "ie.manual.entry.technologistsWrench.subtext": "擰緊擰鬆",
+  "ie.manual.entry.technologistsWrench0": "§6技術扳手§r用於形成和配置多方塊結構。工程師槌能做的它都能做：形成結構、旋轉方塊，以及在正常與反轉紅石訊號之間切換控制面板。",
   "block.immersiveconvergence.barrel_creative": "創造模式流體桶",
   "block.immersiveconvergence.barrel_metal": "金屬桶",
   "block.immersiveconvergence.barrel_open": "開放式金屬桶",
