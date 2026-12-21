@@ -18,7 +18,7 @@ public final class ICToggleTools {
 
     public static void register() {
         register(ICMods.IMMERSIVE_ENGINEERING, "tool", ItemIETool.HAMMER_META);
-        register("immersivetech", "formation_tool", OreDictionary.WILDCARD_VALUE);
+        register("immersiveconvergence", "formation_tool", OreDictionary.WILDCARD_VALUE);
         register(ICMods.IMMERSIVE_FABRICATION, "screwdriver", OreDictionary.WILDCARD_VALUE);
     }
 
