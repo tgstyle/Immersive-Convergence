@@ -123,6 +123,7 @@ import java.util.Random;
             if (ICModelSupport.isMetaBlock(block)) { ICModelSupport.registerMetaBlock(block, loc, blockItem); }
             else { ModelLoader.setCustomModelResourceLocation(blockItem, 0, new ModelResourceLocation(loc, "inventory")); }
         }
+        if (ICContent.itemFormationTool != null) { ModelLoader.setCustomModelResourceLocation(ICContent.itemFormationTool, 0, new ModelResourceLocation(Objects.requireNonNull(ICContent.itemFormationTool.getRegistryName()), "inventory")); }
         if (ICContent.itemManual != null) { ModelLoader.setCustomModelResourceLocation(ICContent.itemManual, 0, new ModelResourceLocation(Objects.requireNonNull(ICContent.itemManual.getRegistryName()), "inventory")); }
     }
 
@@ -144,6 +145,7 @@ import java.util.Random;
         super.postInit();
         ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
         ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
+        if (ICContent.itemFormationTool != null) { ICManual.addEntry("formationTool", ICManual.CAT_TOOLS, ICManual.crafting("formationTool0", new ItemStack(ICContent.itemFormationTool))); }
         if (ICBlockType_MetalBarrel.BARREL.enabled()) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
         if (ICBlockType_MetalBarrel.BARREL_OPEN.enabled()) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICContent.blockMetalBarrel, 1, ICBlockType_MetalBarrel.BARREL_OPEN.getMeta())), ICManual.text("openBarrel1")); }
         if (ICBlockType_MetalBarrel.BARREL_STEEL.enabled()) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICContent.blockMetalBarrel, 2, ICBlockType_MetalBarrel.BARREL_STEEL.getMeta()))); }

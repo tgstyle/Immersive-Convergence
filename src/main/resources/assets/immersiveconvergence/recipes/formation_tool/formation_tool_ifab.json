@@ -1,0 +1,1 @@
+{"conditions":[{"type":"immersiveconvergence:ifab_only"},{"type":"immersiveconvergence:formation_tool_enabled"}],"type":"forge:ore_shaped","result":{"item":"immersiveconvergence:formation_tool","count":1},"pattern":[" I "," EI","I  "],"key":{"I":{"item":"#ingotIron"},"E":{"item":"#ingotAluminum"}}}

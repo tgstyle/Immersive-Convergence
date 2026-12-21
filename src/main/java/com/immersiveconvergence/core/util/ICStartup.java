@@ -37,6 +37,7 @@ public class ICStartup {
         QueueProcessor.queueEnabled = () -> ICCommonConfig.multiblocks.disassemblyMode == ICCommonConfig.DisassemblyMode.PROCESS_QUEUE;
         MinecraftForge.EVENT_BUS.register(ICRegistryRemaps.class);
         if (ICBlockType_MetalBarrel.anyEnabled()) { ICRegistryRemaps.renameBlockAndItem("immersivetech:metal_barrel", "immersiveconvergence:metal_barrel"); }
+        if (ICCommonConfig.tools.formationTool_enable) { ICRegistryRemaps.rename(ICRegistryRemaps.ITEMS, "immersivetech:formation_tool", "immersiveconvergence:formation_tool"); }
         ICTileRemaps.register();
         ICTickingService ticking = new ICTickingService();
         ICTickingRegistry.install(ticking);

@@ -8,6 +8,7 @@ import com.immersiveconvergence.common.blocks.ICBlockCreativeEnergySource;
 import com.immersiveconvergence.common.blocks.ICBlockDevice;
 import com.immersiveconvergence.common.blocks.ICBlockMetalBarrel;
 import com.immersiveconvergence.common.blocks.types.ICBlockType_MetalBarrel;
+import com.immersiveconvergence.common.items.FormationToolItem;
 import com.immersiveconvergence.common.items.ManualItem;
 import com.immersiveconvergence.common.tileentities.TileEntityBarrelCreative;
 import com.immersiveconvergence.common.tileentities.TileEntityBarrelMetal;
@@ -39,9 +40,11 @@ import java.util.List;
     public static ICBlockCreativeEnergySource creativeEnergySource;
     public static ICBlockMetalBarrel blockMetalBarrel;
     public static ManualItem itemManual;
+    public static FormationToolItem itemFormationTool;
 
     public static void preInit() {
         if (ICCommonConfig.manual.registration.registers()) { itemManual = new ManualItem(ICBlockContext.CONTEXT); }
+        if (ICCommonConfig.tools.formationTool_enable) { itemFormationTool = new FormationToolItem(ICBlockContext.CONTEXT); }
         blockDevice = new ICBlockDevice();
         registerTile(ICTileEntitySlab.class);
         registerTile(TileEntityRotorCreative.class);

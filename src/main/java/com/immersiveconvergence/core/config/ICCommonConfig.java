@@ -15,6 +15,7 @@ import net.minecraftforge.common.config.Config;
     public static Experimental experimental = new Experimental();
     public static Creative creative = new Creative();
     public static Manual manual = new Manual();
+    public static Tools tools = new Tools();
     public static Blocks blocks;
 
     public enum DisassemblyMode { PROCESS_QUEUE, TEMPLATE_BLOCKS }
@@ -51,6 +52,10 @@ import net.minecraftforge.common.config.Config;
 
     public static class Creative {
         @Config.Comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode energySource = RegistrationMode.AUTO;
+    }
+
+    public static class Tools {
+        @Config.Comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed. [Default=true]") @Config.RequiresMcRestart public boolean formationTool_enable = true;
     }
 
     public static class Manual {
