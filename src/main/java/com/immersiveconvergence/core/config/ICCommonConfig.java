@@ -107,6 +107,13 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
                 .defineEnum("registration", RegistrationMode.AUTO);
         BUILDER.pop();
 
+        BUILDER.comment("Tool settings").push("tools");
+        BUILDER
+                .comment("Whether the Formation Tool is registered. Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed. Read once at startup; a change needs a game restart.")
+                .gameRestart()
+                .define("formation_tool_enable", true);
+        BUILDER.pop();
+
         BUILDER.push("blocks").push("barrels");
         BUILDER
                 .comment("Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
@@ -181,6 +188,8 @@ import net.neoforged.neoforge.data.loading.DatagenModLoader;
     public static boolean manualEnabled() {
         return registers("manual.registration");
     }
+
+    public static boolean formationToolEnabled() { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "tools.formation_tool_enable", true); }
 
     public static boolean metalBarrelEnabled() {
         return registers("blocks.barrels.barrel_metal_registration");

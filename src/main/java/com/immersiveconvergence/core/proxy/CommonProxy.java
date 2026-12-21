@@ -11,6 +11,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public class CommonProxy {
     public static void modConstruction() { ICLib.IC_LOGGER.info("Registering IC API!"); }
 
+    public boolean isShiftDown() { return false; }
+
     public boolean particlesVisible(Vec3 pos) { return false; }
 
     public float attenuated(Vec3 pos, double falloff, float volume) { return 0f; }

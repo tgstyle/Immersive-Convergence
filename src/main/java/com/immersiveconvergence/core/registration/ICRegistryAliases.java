@@ -20,6 +20,7 @@ public final class ICRegistryAliases {
             BuiltInRegistries.BLOCK_ENTITY_TYPE.addAlias(ResourceLocation.fromNamespaceAndPath(IMMERSIVE_TECHNOLOGY, path), ICLib.rl(path));
         }
         alias(ICMods.IMMERSIVE_FABRICATION, "metal_barrel", ICLib.rl("barrel_metal"));
+        if (ICItems.FORMATION_TOOL != null) { BuiltInRegistries.ITEM.addAlias(ResourceLocation.fromNamespaceAndPath(IMMERSIVE_TECHNOLOGY, "formation_tool"), ICItems.FORMATION_TOOL.getId()); }
     }
 
     private static void alias(String namespace, String path, ResourceLocation to) {

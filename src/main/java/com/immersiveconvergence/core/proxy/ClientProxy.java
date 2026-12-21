@@ -38,6 +38,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -72,6 +73,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
             ICManual.registerBook(ICBook.builder(ICLib.MODID).title("manual.immersiveconvergence.title").landing("manual.immersiveconvergence.landing").color(0x8B4513).build());
             ICManual.addEntry("multiblockDisassembly", ICManual.CAT_CONSTRUCTION, ICManual.text("multiblockDisassembly0"));
             ICManual.addEntry("clearingTanks", ICManual.CAT_CONSTRUCTION, ICManual.text("clearingTanks0"));
+            if (ICItems.FORMATION_TOOL != null) { ICManual.addEntry("technologistsWrench", ICManual.CAT_TOOLS, ICManual.crafting("technologistsWrench0", new ItemStack(ICItems.FORMATION_TOOL.get()))); }
             if (ICBlocks.BARREL_CREATIVE != null) { ICManual.addEntry("barrelCreative", ICManual.CAT_GENERAL, ICManual.text("barrelCreative0"), ICManual.text("barrelCreative1")); }
             if (ICBlocks.BARREL_OPEN != null) { ICManual.addEntry("openBarrel", ICManual.CAT_GENERAL, ICManual.crafting("openBarrel0", new ItemStack(ICBlocks.BARREL_OPEN.get(), 1)), ICManual.text("openBarrel1")); }
             if (ICBlocks.BARREL_STEEL != null) { ICManual.addEntry("steelBarrel", ICManual.CAT_GENERAL, ICManual.crafting("steelBarrel0", new ItemStack(ICBlocks.BARREL_STEEL.get(), 2))); }
@@ -148,6 +150,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
         }
         pose.popPose();
     }
+
+    @Override public boolean isShiftDown() { return Screen.hasShiftDown(); }
 
     @Override public boolean particlesVisible(Vec3 pos) { return ICClientEffects.particlesVisible(pos); }
 

@@ -66,6 +66,7 @@ public class ICLanguage extends LanguageProvider {
         add("chat.immersiveconvergence.info.noGasAllowed", "This container can't store gasses!");
         add("overlay.immersiveconvergence.osd.barrel.normal.firstline", "%s : %s mB");
         if (ICItems.MANUAL != null) { add(ICItems.MANUAL.get(), "Immersive Manual"); }
+        if (ICItems.FORMATION_TOOL != null) { add(ICItems.FORMATION_TOOL.get(), "Technologist's Wrench"); }
         add("manual.immersiveconvergence.title", "Immersive Manual");
         add("manual.immersiveconvergence.landing", "Welcome to the Immersive Manual.");
         add("manual.immersiveconvergence.category.general", "General");
@@ -115,6 +116,9 @@ public class ICLanguage extends LanguageProvider {
         add("ie.manual.entry.multiblockDisassembly.name", "Multiblock Disassembly");
         add("ie.manual.entry.multiblockDisassembly.subtext", "Take it apart, keep the parts");
         add("ie.manual.entry.multiblockDisassembly0", "Breaking any block of a formed machine dismantles the whole structure. It comes apart block by block over a few moments, and all of its construction materials drop at the block that was broken. Sneak while breaking to revert to the classic behavior instead, where the structure instantly turns back into its placed blocks. Setting disassemblyMode to TEMPLATE_BLOCKS in the config makes the classic behavior the default.");
+        add("ie.manual.entry.technologistsWrench.name", "Technologist's Wrench");
+        add("ie.manual.entry.technologistsWrench.subtext", "Righty tighty");
+        add("ie.manual.entry.technologistsWrench0", "The §6Technologist's Wrench§r forms and configures multiblocks. Anything the Engineer's Hammer does, it does too. It forms structures, rotates blocks, and switches control panels between normal and inverted redstone.");
         add("ie.manual.entry.clearingTanks.name", "Clearing Tanks");
         add("ie.manual.entry.clearingTanks.subtext", "Out with the wrong fluid");
         add("ie.manual.entry.clearingTanks0", "Fluid input ports accept any fluid piped into them, and a machine holding the wrong fluid will sit idle until that tank is emptied. Sneak and use the Engineer's Hammer on a fluid input port to empty it.<br>The fluid is discarded rather than returned, so the tank is free for the correct fluid immediately. This works on Immersive Engineering, Immersive Petroleum and Immersive Technology machines with a fluid input; output and storage tanks are never touched.");

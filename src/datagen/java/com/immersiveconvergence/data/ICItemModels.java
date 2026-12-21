@@ -1,6 +1,7 @@
 package com.immersiveconvergence.data;
 
 import com.immersiveconvergence.core.registration.ICBlocks;
+import com.immersiveconvergence.core.registration.ICItems;
 import com.immersiveconvergence.core.util.ICLib;
 
 import net.minecraft.data.PackOutput;
@@ -14,6 +15,7 @@ public class ICItemModels extends ItemModelProvider {
 
     @Override protected void registerModels() {
         generateBlockItem();
+        if (ICItems.FORMATION_TOOL != null) { getBuilder("formation_tool").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/formation_tool")); }
         getBuilder("manual").parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/manual")).texture("layer1", modLoc("item/manual_cover"));
         if (ICBlocks.CREATIVE_ENERGY_SOURCE != null) { generateBlockItem("creative_energy_source", "creative_energy_source_item", true, 0, 0, 0.625f); }
         generateBlockItem("rotor_creative", "dynamic/rotor_creative", false, -8, 4, 0.7f);

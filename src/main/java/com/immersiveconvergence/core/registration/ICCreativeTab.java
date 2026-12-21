@@ -18,6 +18,7 @@ public class ICCreativeTab {
             .displayItems((params, output) -> {
                 for (ICBlocks.ICBlockEntry<?> entry : ICBlocks.ICBlockEntry.ALL_ENTRIES) { output.accept(new ItemStack(entry.get())); }
                 if (ICItems.MANUAL != null) { output.accept(ICItems.MANUAL.get()); }
+                if (ICItems.FORMATION_TOOL != null) { output.accept(ICItems.FORMATION_TOOL.get()); }
             })
             .build()); }
 
