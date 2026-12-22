@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -279,9 +280,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
         }
     }
 
-    public static void refreshLight(ServerLevel level, BlockPos pos) {
+    @SuppressWarnings("ConstantConditions") public static void refreshLight(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = level.getChunkAt(pos);
-        chunk.getSkyLightSources().update(chunk, pos.getX() & 15, pos.getY(), pos.getZ() & 15);
+        ChunkSkyLightSources sources = chunk.getSkyLightSources();
+        if (sources != null) { sources.update(chunk, pos.getX() & 15, pos.getY(), pos.getZ() & 15); }
         level.getChunkSource().getLightEngine().checkBlock(pos);
     }
 
