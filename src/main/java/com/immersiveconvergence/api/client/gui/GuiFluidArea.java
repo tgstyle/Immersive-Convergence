@@ -92,18 +92,20 @@ public class GuiFluidArea extends GuiInfoArea {
         FluidStack fluid = tank.getFluid();
         float cap = (float) tank.getCapacity();
         graphics.pose().pushPose();
-        MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
-        if (!fluid.isEmpty()) {
-            int fluidHeight = (int) (area.getHeight() * ((float) fluid.getAmount() / cap));
-            FluidRender.drawRepeatedFluidSpriteGui(buffer, graphics.pose(), fluid, area.getX(), area.getY() + area.getHeight() - fluidHeight, area.getWidth(), fluidHeight);
+        try (ByteBufferBuilder bytes = new ByteBufferBuilder(1536)) {
+            MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate(bytes);
+            if (!fluid.isEmpty()) {
+                int fluidHeight = (int) (area.getHeight() * ((float) fluid.getAmount() / cap));
+                FluidRender.drawRepeatedFluidSpriteGui(buffer, graphics.pose(), fluid, area.getX(), area.getY() + area.getHeight() - fluidHeight, area.getWidth(), fluidHeight);
+            }
+            if (overlaySprite == null) {
+                int xOff = (area.getWidth() - overlayWidth) / 2;
+                int yOff = (area.getHeight() - overlayHeight) / 2;
+                RenderType renderType = RenderTypes.getGui(overlayTexture);
+                FluidRender.drawTexturedRect(buffer.getBuffer(renderType), graphics.pose(), area.getX() + xOff, area.getY() + yOff, overlayWidth, overlayHeight, 256.0F, overlayUMin, overlayUMin + overlayWidth, overlayVMin, overlayVMin + overlayHeight);
+            }
+            buffer.endBatch();
         }
-        if (overlaySprite == null) {
-            int xOff = (area.getWidth() - overlayWidth) / 2;
-            int yOff = (area.getHeight() - overlayHeight) / 2;
-            RenderType renderType = RenderTypes.getGui(overlayTexture);
-            FluidRender.drawTexturedRect(buffer.getBuffer(renderType), graphics.pose(), area.getX() + xOff, area.getY() + yOff, overlayWidth, overlayHeight, 256.0F, overlayUMin, overlayUMin + overlayWidth, overlayVMin, overlayVMin + overlayHeight);
-        }
-        buffer.endBatch();
         graphics.pose().popPose();
         if (overlaySprite != null) {
             int xOff = (area.getWidth() - spriteWidth) / 2;

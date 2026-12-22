@@ -71,7 +71,7 @@ public class ClientMultiblockProperties implements ClientMultiblocks.MultiblockM
 
         BlockPos master = this.multiblock.getMasterFromOriginOffset();
         matrix.translate(master.getX(), master.getY(), master.getZ());
-        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(this.multiblock.getBlock().defaultBlockState());
+        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(this.multiblock.getBlock().defaultBlockState().trySetValue(ModProperties.MULTIBLOCKSLAVE, false));
         VertexConsumer consumer = buffer.getBuffer(ICMods.immersiveEngineering() ? ICBridges.client().translucentFullbright() : RenderType.translucent());
         for (BakedQuad quad : model.getQuads(null, null, ICUtils.RANDOM_SOURCE, ModelData.EMPTY, null)) { consumer.putBulkData(matrix.last(), quad, 1, 1, 1, 1, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
         matrix.pushPose();
