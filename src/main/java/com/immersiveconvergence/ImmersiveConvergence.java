@@ -52,6 +52,7 @@ import net.neoforged.fml.loading.FMLLoader;
         modEventBus.addListener(this::enqueueIMC);
         modEventBus.addListener(ICBlockEntities::registerCapabilities);
         if (ICMods.computerCraft()) { ICComputerCraft.init(modEventBus); }
+        ICCommonConfig.logPairedOverrides();
         CommonProxy.modConstruction();
         MultiblockRegistry.init(modEventBus);
         ICBlocks.init(modEventBus);

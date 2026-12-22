@@ -13,6 +13,7 @@ import net.neoforged.fml.loading.FMLPaths;
 public final class ICMods {
     public static final String IMMERSIVE_ENGINEERING = "immersiveengineering";
     public static final String IMMERSIVE_FABRICATION = "immersivefabrication";
+    public static final String IMMERSIVE_TECHNOLOGY = "immersivetechnology";
     public static final String IMMERSIVE_PETROLEUM = "immersivepetroleum";
     public static final String COMPUTERCRAFT = "computercraft";
     public static final String OPENCOMPUTERS = "opencomputers";
@@ -53,6 +54,15 @@ public final class ICMods {
     public static boolean ieContent() { ensureInitialized(); return ieContent; }
 
     public static boolean immersivePetroleum() { ensureInitialized(); return immersivePetroleum; }
+
+    public static boolean paired() { return ModList.get().isLoaded(IMMERSIVE_TECHNOLOGY) || ModList.get().isLoaded(IMMERSIVE_FABRICATION); }
+
+    public static String pairedNames() {
+        boolean technology = ModList.get().isLoaded(IMMERSIVE_TECHNOLOGY);
+        boolean fabrication = ModList.get().isLoaded(IMMERSIVE_FABRICATION);
+        if (technology && fabrication) { return "Immersive Technology and Immersive Fabrication"; }
+        return fabrication ? "Immersive Fabrication" : "Immersive Technology";
+    }
 
     public static boolean computerCraft() { return ModList.get().isLoaded(COMPUTERCRAFT); }
 
