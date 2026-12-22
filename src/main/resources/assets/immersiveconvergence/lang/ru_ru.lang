@@ -5,7 +5,7 @@ gui.immersiveconvergence.rotor_creative.rpm=об/мин
 gui.immersiveconvergence.apply=Применить
 gui.immersiveconvergence.input_tank_cleared=Входной резервуар очищен
 gui.immersiveconvergence.input_tanks_cleared=Входные резервуары очищены
-gui.immersiveconvergence.multiblock_jei_tooltip=Проверьте руководство инженера для постройки
+gui.immersiveconvergence.multiblock_jei_tooltip=Смотрите руководство по постройке
 
 #MANUAL
 ie.manual.entry.multiblockDisassembly.name=Разборка мультиблоков
