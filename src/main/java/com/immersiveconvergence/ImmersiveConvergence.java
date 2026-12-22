@@ -59,6 +59,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
         modEventBus.addListener(ICCapabilities::register);
         if (ICMods.computerCraft()) { ICComputerCraft.init(); }
         ICLib.IC_LOGGER.info("Starting Proxy Mod Construction");
+        ICCommonConfig.logPairedOverrides();
         CommonProxy.modConstruction();
         MultiblockRegistry.init();
         ICBlocks.init(modEventBus);

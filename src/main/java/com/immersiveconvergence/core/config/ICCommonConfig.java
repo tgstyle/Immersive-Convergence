@@ -94,40 +94,40 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 
         BUILDER.comment("Creative content settings").push("creative");
         BUILDER
-                .comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .defineEnum("energySource", RegistrationMode.AUTO);
         BUILDER.pop();
 
         BUILDER.comment("Tool settings").push("tools");
         BUILDER
-                .comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed.")
+                .comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered.")
                 .worldRestart()
                 .define("formation_tool_enable", true);
         BUILDER.pop();
 
         BUILDER.comment("Manual settings").push("manual");
         BUILDER
-                .comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .defineEnum("registration", RegistrationMode.AUTO);
         BUILDER.pop();
 
         BUILDER.push("blocks").push("barrels");
         BUILDER
-                .comment("Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .define("barrel_creative_enable", true);
         BUILDER
-                .comment("Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .define("barrel_open_enable", true);
         BUILDER
-                .comment("Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .define("barrel_steel_enable", true);
         BUILDER
-                .comment("Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads. Read once at startup; a change needs a game restart.")
+                .comment("Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. Read once at startup; a change needs a game restart.")
                 .worldRestart()
                 .defineEnum("barrel_metal_registration", RegistrationMode.AUTO);
         BARREL_CREATIVE_OUTPUT_AMOUNT = BUILDER
@@ -168,14 +168,20 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
+    private static RegistrationMode mode(String path) {
+        String value = ICMods.earlyValue(ICLib.MODID + "-common.toml", path, RegistrationMode.AUTO.name());
+        return Enums.getIfPresent(RegistrationMode.class, value).or(RegistrationMode.AUTO);
+    }
+
+    private static boolean configured(String path) { return ICMods.earlyBoolean(ICLib.MODID + "-common.toml", path, true); }
+
     private static boolean registers(String path) {
         if (DatagenModLoader.isRunningDataGen()) {
             return true;
         }
-        String mode = ICMods.earlyValue(ICLib.MODID + "-common.toml", path, RegistrationMode.AUTO.name());
-        return switch (Enums.getIfPresent(RegistrationMode.class, mode).or(RegistrationMode.AUTO)) {
+        return switch (mode(path)) {
             case TRUE -> true;
-            case FALSE -> false;
+            case FALSE -> ICMods.paired() && !ICMods.immersiveEngineering();
             case AUTO -> !ICMods.immersiveEngineering();
         };
     }
@@ -188,13 +194,30 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
         return registers("manual.registration");
     }
 
-    public static boolean formationToolEnabled() { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "tools.formation_tool_enable", true); }
+    public static boolean formationToolEnabled() { return DatagenModLoader.isRunningDataGen() || ICMods.paired() || configured("tools.formation_tool_enable"); }
 
     public static boolean metalBarrelEnabled() {
         return registers("blocks.barrels.barrel_metal_registration");
     }
 
-    public static boolean barrelEnabled(String type) { return DatagenModLoader.isRunningDataGen() || ICMods.earlyBoolean(ICLib.MODID + "-common.toml", "blocks.barrels.barrel_" + type + "_enable", true); }
+    public static boolean barrelEnabled(String type) { return DatagenModLoader.isRunningDataGen() || ICMods.paired() || configured("blocks.barrels.barrel_" + type + "_enable"); }
+
+    public static void logPairedOverrides() {
+        if (!ICMods.paired()) { return; }
+        if (!configured("blocks.barrels.barrel_creative_enable")) { logOverride("Creative Barrel", "barrel_creative_enable", "false"); }
+        if (!configured("blocks.barrels.barrel_open_enable")) { logOverride("Open Barrel", "barrel_open_enable", "false"); }
+        if (!configured("blocks.barrels.barrel_steel_enable")) { logOverride("Steel Barrel", "barrel_steel_enable", "false"); }
+        if (!configured("tools.formation_tool_enable")) { logOverride("Formation Tool", "formation_tool_enable", "false"); }
+        if (!ICMods.immersiveEngineering()) {
+            if (mode("blocks.barrels.barrel_metal_registration") == RegistrationMode.FALSE) { logOverride("Metal Barrel", "barrel_metal_registration", "FALSE"); }
+            if (mode("creative.energySource") == RegistrationMode.FALSE) { logOverride("Creative Energy Source", "creative.energySource", "FALSE"); }
+            if (mode("manual.registration") == RegistrationMode.FALSE) { logOverride("Immersive Manual", "manual.registration", "FALSE"); }
+        }
+    }
+
+    private static void logOverride(String name, String setting, String value) {
+        ICLib.IC_LOGGER.warn("{} is required by {} and cannot be disabled; ignoring {}={} in the config.", name, ICMods.pairedNames(), setting, value);
+    }
 
     @SubscribeEvent public static void onConfig(final ModConfigEvent event) {
         if (event.getConfig().getSpec() == SPEC) {
