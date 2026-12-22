@@ -1,5 +1,6 @@
 package com.immersiveconvergence.common.blocks.types;
 
+import com.immersiveconvergence.api.ICMods;
 import com.immersiveconvergence.api.block.ICBlockBase;
 import com.immersiveconvergence.core.config.ICCommonConfig;
 
@@ -11,9 +12,9 @@ public enum ICBlockType_MetalBarrel implements ICBlockBase.IBlockEnum {
 
     public boolean enabled() {
         switch (this) {
-            case BARREL: { return ICCommonConfig.Blocks.barrels.barrel_creative_enable; }
-            case BARREL_OPEN: { return ICCommonConfig.Blocks.barrels.barrel_open_enable; }
-            case BARREL_STEEL: { return ICCommonConfig.Blocks.barrels.barrel_steel_enable; }
+            case BARREL: { return ICMods.paired() || ICCommonConfig.Blocks.barrels.barrel_creative_enable; }
+            case BARREL_OPEN: { return ICMods.paired() || ICCommonConfig.Blocks.barrels.barrel_open_enable; }
+            case BARREL_STEEL: { return ICMods.paired() || ICCommonConfig.Blocks.barrels.barrel_steel_enable; }
             default: { return ICCommonConfig.Blocks.barrels.barrel_metal_registration.registers(); }
         }
     }

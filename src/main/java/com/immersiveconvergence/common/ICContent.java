@@ -44,7 +44,7 @@ import java.util.List;
 
     public static void preInit() {
         if (ICCommonConfig.manual.registration.registers()) { itemManual = new ManualItem(ICBlockContext.CONTEXT); }
-        if (ICCommonConfig.tools.formationTool_enable) { itemFormationTool = new FormationToolItem(ICBlockContext.CONTEXT); }
+        if (ICCommonConfig.formationToolEnabled()) { itemFormationTool = new FormationToolItem(ICBlockContext.CONTEXT); }
         blockDevice = new ICBlockDevice();
         registerTile(ICTileEntitySlab.class);
         registerTile(TileEntityRotorCreative.class);

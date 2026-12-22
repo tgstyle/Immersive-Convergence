@@ -26,20 +26,22 @@ import net.minecraftforge.common.config.Config;
         public boolean registers() {
             switch (this) {
                 case TRUE: { return true; }
-                case FALSE: { return false; }
+                case FALSE: { return ICMods.paired() && !ICMods.immersiveEngineering(); }
                 default: { return !ICMods.immersiveEngineering(); }
             }
         }
     }
 
+    public static boolean formationToolEnabled() { return ICMods.paired() || tools.formationTool_enable; }
+
     public static class Blocks {
         public static Barrels barrels = new Barrels();
 
         public static class Barrels {
-            @Config.Comment({"Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_creative_enable = true;
-            @Config.Comment({"Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_open_enable = true;
-            @Config.Comment({"Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_steel_enable = true;
-            @Config.Comment({"Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads [Default=AUTO]"}) @Config.RequiresMcRestart public RegistrationMode barrel_metal_registration = RegistrationMode.AUTO;
+            @Config.Comment({"Whether the Creative Barrel is registered. When false it is not registered at all, and a placed Creative Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_creative_enable = true;
+            @Config.Comment({"Whether the Open Barrel is registered. When false it is not registered at all, and a placed Open Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_open_enable = true;
+            @Config.Comment({"Whether the Steel Barrel is registered. When false it is not registered at all, and a placed Steel Barrel and its fluid are removed when its chunk loads. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. [Default=true]"}) @Config.RequiresMcRestart public boolean barrel_steel_enable = true;
+            @Config.Comment({"Whether the Metal Barrel is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own metal barrel; TRUE always registers it and FALSE never does. When it is not registered, a placed Metal Barrel and its fluid are removed when its chunk loads. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. [Default=AUTO]"}) @Config.RequiresMcRestart public RegistrationMode barrel_metal_registration = RegistrationMode.AUTO;
             @Config.Comment({"How much fluid the Creative Barrel offers each neighbor per tick [Default=2147483647]"}) public int barrel_creative_outputAmount = Integer.MAX_VALUE;
             @Config.Comment({"The capacity of the tank for the Open Barrel [Default=12000]"}) public int barrel_open_tankSize = 12000;
             @Config.Comment({"How fast can the Open Barrel push fluids out, in mB [Default=1000]"}) public int barrel_open_transferSpeed = 1000;
@@ -51,15 +53,15 @@ import net.minecraftforge.common.config.Config;
     }
 
     public static class Creative {
-        @Config.Comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode energySource = RegistrationMode.AUTO;
+        @Config.Comment("Whether the Creative Energy Source block is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own creative capacitor; TRUE always registers it and FALSE never does. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode energySource = RegistrationMode.AUTO;
     }
 
     public static class Tools {
-        @Config.Comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed. [Default=true]") @Config.RequiresMcRestart public boolean formationTool_enable = true;
+        @Config.Comment("Off removes the Formation Tool and its recipes; tools in worlds are lost. Multiblocks then form only with the Engineer's Hammer, so without Immersive Engineering none can be formed. Only applies when Immersive Convergence runs without Immersive Technology and Immersive Fabrication; with either loaded it is always registered. [Default=true]") @Config.RequiresMcRestart public boolean formationTool_enable = true;
     }
 
     public static class Manual {
-        @Config.Comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode registration = RegistrationMode.AUTO;
+        @Config.Comment("Whether the Immersive Manual item is registered. AUTO registers it only when Immersive Engineering is not loaded, since Immersive Engineering has its own manual; TRUE always registers it and FALSE never does. With Immersive Technology or Immersive Fabrication loaded, FALSE works like AUTO. [Default=AUTO]") @Config.RequiresMcRestart public RegistrationMode registration = RegistrationMode.AUTO;
     }
 
     public static class Experimental {

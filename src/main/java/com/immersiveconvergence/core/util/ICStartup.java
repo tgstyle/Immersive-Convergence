@@ -27,6 +27,7 @@ public class ICStartup {
         ICBridges.install(new ICBridgeService());
         ConfigManager.sync(ImmersiveConvergence.MODID, Type.INSTANCE);
         ICMods.init(ICCommonConfig.experimental.disableImmersiveEngineering);
+        logPairedOverrides();
         if (ICCommonConfig.experimental.disableImmersiveEngineering) { ICLogger.logger.warn("Experimental: disableImmersiveEngineering is on, so Immersive Engineering and Immersive Petroleum are being treated as absent. Their recipes, multiblocks and placed blocks will not work. You said you can replace the needed recipes and NBT data yourself."); }
         if (ICResources.deferToRdpl()) { RdplBridge.registerDataFolders("recipes_multiblocks", "multiblocks"); }
         ICResources.migrateToRdpl();
@@ -37,10 +38,26 @@ public class ICStartup {
         QueueProcessor.queueEnabled = () -> ICCommonConfig.multiblocks.disassemblyMode == ICCommonConfig.DisassemblyMode.PROCESS_QUEUE;
         MinecraftForge.EVENT_BUS.register(ICRegistryRemaps.class);
         if (ICBlockType_MetalBarrel.anyEnabled()) { ICRegistryRemaps.renameBlockAndItem("immersivetech:metal_barrel", "immersiveconvergence:metal_barrel"); }
-        if (ICCommonConfig.tools.formationTool_enable) { ICRegistryRemaps.rename(ICRegistryRemaps.ITEMS, "immersivetech:formation_tool", "immersiveconvergence:formation_tool"); }
+        if (ICCommonConfig.formationToolEnabled()) { ICRegistryRemaps.rename(ICRegistryRemaps.ITEMS, "immersivetech:formation_tool", "immersiveconvergence:formation_tool"); }
         ICTileRemaps.register();
         ICTickingService ticking = new ICTickingService();
         ICTickingRegistry.install(ticking);
         MinecraftForge.EVENT_BUS.register(ticking);
+    }
+
+    private static void logPairedOverrides() {
+        if (ICMods.paired()) {
+            if (!ICCommonConfig.Blocks.barrels.barrel_creative_enable) { logOverride("Creative Barrel", "barrel_creative_enable", "false"); }
+            if (!ICCommonConfig.Blocks.barrels.barrel_open_enable) { logOverride("Open Barrel", "barrel_open_enable", "false"); }
+            if (!ICCommonConfig.Blocks.barrels.barrel_steel_enable) { logOverride("Steel Barrel", "barrel_steel_enable", "false"); }
+            if (!ICCommonConfig.tools.formationTool_enable) { logOverride("Formation Tool", "formationTool_enable", "false"); }
+        }
+        if (ICCommonConfig.Blocks.barrels.barrel_metal_registration == ICCommonConfig.RegistrationMode.FALSE && ICCommonConfig.Blocks.barrels.barrel_metal_registration.registers()) { logOverride("Metal Barrel", "barrel_metal_registration", "FALSE"); }
+        if (ICCommonConfig.creative.energySource == ICCommonConfig.RegistrationMode.FALSE && ICCommonConfig.creative.energySource.registers()) { logOverride("Creative Energy Source", "creative.energySource", "FALSE"); }
+        if (ICCommonConfig.manual.registration == ICCommonConfig.RegistrationMode.FALSE && ICCommonConfig.manual.registration.registers()) { logOverride("Immersive Manual", "manual.registration", "FALSE"); }
+    }
+
+    private static void logOverride(String name, String setting, String value) {
+        ICLogger.logger.warn("{} is required by {} and cannot be disabled; ignoring {}={} in the config.", name, ICMods.pairedNames(), setting, value);
     }
 }
