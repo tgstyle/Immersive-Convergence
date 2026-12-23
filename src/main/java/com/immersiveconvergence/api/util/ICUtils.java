@@ -57,6 +57,7 @@ import java.util.List;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.function.Predicate;
 
 @SuppressWarnings("unused") public class ICUtils {
     private static final String[] DYES = {"dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan", "dyeLightGray", "dyeGray", "dyePink", "dyeLime", "dyeYellow", "dyeLightBlue", "dyeMagenta", "dyeOrange", "dyeWhite"};
@@ -219,6 +220,13 @@ import java.util.Set;
         int id = OreDictionary.getOreID(ICLib.ORE_TOOL_TOGGLE);
         for (int oreId : OreDictionary.getOreIDs(stack)) { if (oreId == id) { return true; } }
         return false;
+    }
+
+    public static <T> boolean toggleUse(World world, BlockPos pos, ItemStack held, Class<T> type, Predicate<T> toggle) {
+        if (!isToggleTool(held)) { return false; }
+        if (world.isRemote) { return true; }
+        TileEntity tile = world.getTileEntity(pos);
+        return type.isInstance(tile) && toggle.test(type.cast(tile));
     }
 
     public static void modifyInvStackSize(NonNullList<ItemStack> inv, int slot, int amount) {

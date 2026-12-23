@@ -5,13 +5,20 @@ import com.immersiveconvergence.core.config.ICClientConfig;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.renderer.vertex.VertexFormat;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -38,6 +45,50 @@ import org.lwjgl.util.vector.Vector3f;
         renderModelTESRFancy(quads, buffer, world, pos, useCached);
         buffer.setTranslation(0, 0, 0);
         tessellator.draw();
+    }
+
+    public static void drawDoor(List<BakedQuad> quads, World world, BlockPos pos, double pivotX, double pivotY, double pivotZ, float angle) {
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder buffer = tessellator.getBuffer();
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(pivotX, pivotY, pivotZ);
+        GlStateManager.rotate(angle, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translate(-pivotX, -pivotY, -pivotZ);
+        RenderHelper.disableStandardItemLighting();
+        ICClientUtils.bindAtlas();
+        buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
+        renderModelTESRFancy(quads, buffer, world, pos, false);
+        tessellator.draw();
+        RenderHelper.enableStandardItemLighting();
+        GlStateManager.popMatrix();
+    }
+
+    public static void drawChamberItem(World world, ItemStack stack, double x, double y, double z, float scale, boolean glow) {
+        if (stack.isEmpty()) { return; }
+        float lastX = OpenGlHelper.lastBrightnessX;
+        float lastY = OpenGlHelper.lastBrightnessY;
+        if (glow) {
+            float pulse = 0.5F + 0.5F * MathHelper.sin((world.getTotalWorldTime() + Minecraft.getMinecraft().getRenderPartialTicks()) * 0.1F);
+            float light = 120.0F + 120.0F * pulse;
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light, light);
+        }
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(x, y, z);
+        GlStateManager.scale(scale, scale, scale);
+        ICClientUtils.bindAtlas();
+        RenderHelper.enableStandardItemLighting();
+        Minecraft.getMinecraft().getRenderItem().renderItem(stack, ItemCameraTransforms.TransformType.NONE);
+        GlStateManager.popMatrix();
+        if (glow) { OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lastX, lastY); }
+    }
+
+    public static float yRotation(EnumFacing facing) {
+        switch (facing) {
+            case SOUTH: return 180.0F;
+            case WEST: return 90.0F;
+            case EAST: return -90.0F;
+            default: return 0.0F;
+        }
     }
 
     public static void renderModelTESRFancy(List<BakedQuad> quads, BufferBuilder renderer, World world, BlockPos pos, boolean useCached) {
