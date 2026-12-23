@@ -1,4 +1,4 @@
-package com.immersiveconvergence.common.blocks.metal.barrel.logic;
+package com.immersiveconvergence.common.blocks.metal.logic;
 
 import com.immersiveconvergence.api.block.Enums.IOSideConfig;
 import com.immersiveconvergence.common.blocks.metal.barrel.BarrelSteelBlock;

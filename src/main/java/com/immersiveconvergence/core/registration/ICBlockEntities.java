@@ -2,10 +2,10 @@ package com.immersiveconvergence.core.registration;
 
 import com.immersiveconvergence.api.capability.HeatCapabilities;
 import com.immersiveconvergence.api.capability.MechanicalCapabilities;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelCreativeBlockEntity;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelMetalBlockEntity;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelCreativeBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelMetalBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelOpenBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelSteelBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.logic.CreativeEnergySourceBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.logic.HeatCreativeBlockEntity;
 import com.immersiveconvergence.common.blocks.metal.logic.RotorCreativeBlockEntity;

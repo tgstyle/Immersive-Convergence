@@ -1,7 +1,9 @@
 package com.immersiveconvergence.api.util;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -11,16 +13,16 @@ import java.util.function.Predicate;
 import javax.annotation.Nonnull;
 
 public class ConstrainedItemHandler implements IItemHandlerModifiable, Iterable<ItemStack> {
-    private final ItemStackHandler rawHandler;
+    private final RawHandler rawHandler;
     private final List<IOConstraint> slotConstraints;
 
     public ConstrainedItemHandler(List<IOConstraint> slotConstraints, Runnable onChanged) {
-        this.rawHandler = new ItemStackHandler(slotConstraints.size()) {
-            @Override protected void onContentsChanged(int slot) {
-                super.onContentsChanged(slot);
-                onChanged.run();
-            }
-        };
+        this.rawHandler = new RawHandler(NonNullList.withSize(slotConstraints.size(), ItemStack.EMPTY), false, onChanged);
+        this.slotConstraints = slotConstraints;
+    }
+
+    public ConstrainedItemHandler(NonNullList<ItemStack> stacks, List<IOConstraint> slotConstraints, Runnable onChanged) {
+        this.rawHandler = new RawHandler(stacks, true, onChanged);
         this.slotConstraints = slotConstraints;
     }
 
@@ -67,6 +69,29 @@ public class ConstrainedItemHandler implements IItemHandlerModifiable, Iterable<
 
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) { rawHandler.deserializeNBT(provider, nbt); }
 
+    @SuppressWarnings("unused") public ListTag saveItems(HolderLookup.Provider provider) {
+        NonNullList<ItemStack> slots = rawHandler.list();
+        ListTag list = new ListTag();
+        for (int i = 0; i < slots.size(); i++) {
+            ItemStack stack = slots.get(i);
+            if (stack.isEmpty()) { continue; }
+            CompoundTag itemTag = new CompoundTag();
+            itemTag.putByte("Slot", (byte) i);
+            list.add(stack.save(provider, itemTag));
+        }
+        return list;
+    }
+
+    @SuppressWarnings("unused") public void loadItems(HolderLookup.Provider provider, ListTag items) {
+        NonNullList<ItemStack> slots = rawHandler.list();
+        slots.clear();
+        for (int i = 0; i < items.size(); i++) {
+            CompoundTag itemTag = items.getCompound(i);
+            int slot = itemTag.getByte("Slot") & 255;
+            if (slot < slots.size()) { slots.set(slot, ItemStack.parseOptional(provider, itemTag)); }
+        }
+    }
+
     public ItemStackHandler getRawHandler() { return rawHandler; }
 
     @Nonnull @Override public Iterator<ItemStack> iterator() {
@@ -81,6 +106,29 @@ public class ConstrainedItemHandler implements IItemHandlerModifiable, Iterable<
                 return next;
             }
         };
+    }
+
+    private static final class RawHandler extends ItemStackHandler {
+        private final boolean keepsList;
+        private final Runnable onChanged;
+
+        private RawHandler(NonNullList<ItemStack> list, boolean keepsList, Runnable onChanged) {
+            super(list);
+            this.keepsList = keepsList;
+            this.onChanged = onChanged;
+        }
+
+        private NonNullList<ItemStack> list() { return stacks; }
+
+        @Override public void setSize(int size) {
+            if (keepsList) { stacks.clear(); }
+            else { super.setSize(size); }
+        }
+
+        @Override protected void onContentsChanged(int slot) {
+            super.onContentsChanged(slot);
+            onChanged.run();
+        }
     }
 
     public record IOConstraint(boolean allowExtract, Predicate<ItemStack> allowInsert) {

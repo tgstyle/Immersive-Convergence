@@ -11,15 +11,27 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import com.mojang.blaze3d.vertex.VertexFormatElement.Type;
 import com.mojang.blaze3d.vertex.VertexFormatElement.Usage;
+import com.mojang.math.Axis;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix3fc;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
@@ -31,6 +43,7 @@ public class RenderUtils {
     private static final Vector3f quadSide2 = new Vector3f();
     private static final Long2ObjectOpenHashMap<CachedLight> lightCache = new Long2ObjectOpenHashMap<>();
     private static final BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
+    private static final RandomSource doorRandom = RandomSource.create();
     private static final int LIGHT_REFRESH_TICKS = 4;
     private static final int LIGHT_CACHE_LIMIT = 256;
     private static CachedLight activeLight;
@@ -151,6 +164,43 @@ public class RenderUtils {
         }
         for (BakedQuad quad : quads) { renderer.putBulkData(transform.last(), quad, red, green, blue, 1.0F, light, overlay); }
     }
+
+    @SuppressWarnings("unused") public static void drawDoor(StandaloneModel model, BlockPos pos, Level level, double pivotX, double pivotY, double pivotZ, float angle, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        pushSwing(poseStack, pivotX, pivotY, pivotZ, angle);
+        renderModelTESRFancy(model.get().getQuads(null, null, doorRandom, ModelData.EMPTY, null), buffer.getBuffer(RenderType.cutout()), poseStack, level, pos, false, 0xffffff, packedLight);
+        poseStack.popPose();
+    }
+
+    @SuppressWarnings("unused") public static void drawChamberItem(ItemStack stack, Level level, BlockPos pos, double x, double y, double z, float scale, boolean glow, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        if (stack.isEmpty()) { return; }
+        int light = packedLight;
+        if (glow) {
+            float pulse = 0.5F + 0.5F * Mth.sin((level.getGameTime() + partialTicks) * 0.1F);
+            int lit = (int) ((120.0F + 120.0F * pulse) / 16.0F);
+            light = LightTexture.pack(lit, lit);
+        }
+        poseStack.pushPose();
+        poseStack.translate(x, y, z);
+        poseStack.scale(scale, scale, scale);
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, poseStack, buffer, level, (int) pos.asLong());
+        poseStack.popPose();
+    }
+
+    public static void pushSwing(PoseStack poseStack, double x, double y, double z, float angle) {
+        poseStack.pushPose();
+        poseStack.translate(x, y, z);
+        poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+        poseStack.translate(-x, -y, -z);
+    }
+
+    @SuppressWarnings("unused") public static TextureAtlasSprite blockSprite(ResourceLocation name) { return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(name); }
+
+    @SuppressWarnings("unused") public static void doubleSidedQuad(VertexConsumer consumer, PoseStack.Pose pose, float[][] quad) {
+        for (int i = 0; i < 4; i++) { vertex(consumer, pose, quad[i]); }
+        for (int i = 3; i >= 0; i--) { vertex(consumer, pose, quad[i]); }
+    }
+
+    private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float[] v) { consumer.addVertex(pose, v[0], v[1], v[2]).setColor(255, 255, 255, 255).setUv(v[3], v[4]).setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F); }
 
     private static int findOffset(Usage u) {
         int offset = 0;
