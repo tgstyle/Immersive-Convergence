@@ -1,10 +1,14 @@
 package com.immersiveconvergence.common.blocks.metal.barrel;
 
+import com.immersiveconvergence.api.block.Enums.IOSideConfig;
 import com.immersiveconvergence.api.block.IStateSideConfig;
 import com.immersiveconvergence.api.block.ModEntityBlock;
-import com.immersiveconvergence.api.block.Enums.IOSideConfig;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelSteelBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelSteelBlockEntity;
 
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.BiFunction;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -13,10 +17,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.function.BiFunction;
-import javax.annotation.Nonnull;
 
 public class BarrelSteelBlock extends ModEntityBlock<BarrelSteelBlockEntity> implements IStateSideConfig {
     public static final EnumProperty<IOSideConfig> TOP_CONFIG = EnumProperty.create("top_config", IOSideConfig.class);

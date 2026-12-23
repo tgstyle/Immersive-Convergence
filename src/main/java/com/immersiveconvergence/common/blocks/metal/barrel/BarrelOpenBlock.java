@@ -1,9 +1,11 @@
 package com.immersiveconvergence.common.blocks.metal.barrel;
 
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
-import com.immersiveconvergence.api.block.ModEntityBlock;
 import com.immersiveconvergence.api.block.Enums.IOSideConfig;
+import com.immersiveconvergence.api.block.ModEntityBlock;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelOpenBlockEntity;
 
+import java.util.function.BiFunction;
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -11,8 +13,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import java.util.function.BiFunction;
-import javax.annotation.Nonnull;
 
 public class BarrelOpenBlock extends ModEntityBlock<BarrelOpenBlockEntity> {
     public static final EnumProperty<IOSideConfig> BOTTOM_CONFIG = EnumProperty.create("bottom_config", IOSideConfig.class);

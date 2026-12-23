@@ -1,10 +1,11 @@
 package com.immersiveconvergence.client.renderer;
 
 import com.immersiveconvergence.api.client.BaseBlockEntityRenderer;
-import com.immersiveconvergence.common.blocks.metal.barrel.logic.BarrelOpenBlockEntity;
+import com.immersiveconvergence.common.blocks.metal.logic.BarrelOpenBlockEntity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import javax.annotation.Nonnull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -21,7 +22,6 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import javax.annotation.Nonnull;
 
 public class BarrelOpenRenderer extends BaseBlockEntityRenderer<BarrelOpenBlockEntity> {
     @Override public void render(BarrelOpenBlockEntity be, float partialTicks, @Nonnull PoseStack matrixStack, @Nonnull MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
