@@ -12,7 +12,7 @@ public final class MultiblockLookup {
     private MultiblockLookup() {}
 
     @Nullable public static IMultiblockBEHelper<?> helperAt(Level level, BlockPos pos) {
-        if (!(level.getBlockEntity(pos) instanceof IMultiblockBE<?> mbe)) { return null; }
+        if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof IMultiblockBE<?> mbe)) { return null; }
         return mbe.getHelper();
     }
 
