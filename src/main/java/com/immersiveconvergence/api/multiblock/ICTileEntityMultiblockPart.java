@@ -210,7 +210,7 @@ import javax.annotation.Nullable;
 
     @SuppressWarnings("unchecked") @Nullable public T master() {
         if (offset[0] == 0 && offset[1] == 0 && offset[2] == 0) { return (T)this; }
-        TileEntity te = world.getTileEntity(getPos().add(-offset[0], -offset[1], -offset[2]));
+        TileEntity te = ICUtils.getExistingTileEntity(world, getPos().add(-offset[0], -offset[1], -offset[2]));
         return this.getClass().isInstance(te) ? (T)te : null;
     }
 
@@ -243,8 +243,10 @@ import javax.annotation.Nullable;
 
     @Override public void invalidate() {
         super.invalidate();
-        if (formed && !isDummy() && hasWorld() && !world.isRemote) { disassemble(); }
+        if (formed && !isDummy() && hasWorld() && !world.isRemote) { ICUtils.addFutureServerTask(world, this::disassembleIfRemoved); }
     }
+
+    private void disassembleIfRemoved() { if (formed && isInvalid()) { disassemble(); } }
 
     @Override public boolean isLogicDummy() { return isDummy(); }
 
